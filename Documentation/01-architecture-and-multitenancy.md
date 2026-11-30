@@ -43,8 +43,17 @@ erDiagram
 
 ---
 
-## 3. Multi-Tenancy Isolation (`TenantScope` & `BelongsToTenant`)
+## 3. Multi-Tenancy Isolation (`TenantScope`, `BelongsToTenant` & Policies)
 
-*Status: Scheduled for Day 2 (`Module 1` completion).*
-- Global `TenantScope` will filter queries only when `auth()->hasUser()` is true (bypassing for `SuperAdmin`), while remaining safe for stateless contexts (Queues, Cron, `X-API-Key` API, Meta webhooks, `/w/{slug}`, and future MCP tools).
-- Explicit `#[Scope] forTenant()` and Laravel `Policy` classes (`LeadPolicy`, `CampaignPolicy`) will enforce authorization on every client route.
+1. **Global Scope (`App\Models\Scopes\TenantScope`):**
+   - Checks `if (! auth()->hasUser())` first so stateless contexts (Queues, Cron, `X-API-Key` API, Meta webhooks, `/w/{slug}`, and future MCP tools) never crash on `null` user.
+   - Bypasses filtering when `$user->isSuperAdmin()` is true.
+   - Qualifies the column via `$model->qualifyColumn('tenant_id')` to prevent ambiguous column SQL errors on joins.
+2. **Trait (`App\Models\Concerns\BelongsToTenant`):**
+   - Applied to `Campaign`, `Lead`, `AgencyUpdate`, and `AnalyticsStatDaily`.
+   - Boots `TenantScope` and auto-assigns `tenant_id` on `creating` only when `auth()->hasUser()` and the user is not a Super Admin.
+   - Exposes `#[Scope] forTenant(Builder $query, Tenant|int $tenant)` (bypassing global scope explicitly for stateless/admin queries).
+3. **Authorization & Middleware:**
+   - `LeadPolicy` (`#[UsePolicy(LeadPolicy::class)]` on `Lead`) and `CampaignPolicy` (`#[UsePolicy(CampaignPolicy::class)]` on `Campaign`) enforce strict `tenant_id` ownership or `SuperAdmin` role.
+   - `EnsureSuperAdmin` middleware guards `/admin/*` routes (`403 Forbidden` for non-super-admins).
+   - Verified by `tests/Feature/MultiTenancyIsolationTest.php` (3 tests, 6 assertions).

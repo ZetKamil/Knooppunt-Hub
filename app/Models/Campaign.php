@@ -6,18 +6,23 @@ namespace App\Models;
 
 use App\Enums\CampaignStatus;
 use App\Enums\CampaignType;
+use App\Models\Concerns\BelongsToTenant;
+use App\Policies\CampaignPolicy;
 use Database\Factories\CampaignFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable(['meta_campaign_id', 'name', 'type', 'status'])]
+
+#[UsePolicy(CampaignPolicy::class)]
+
 class Campaign extends Model
 {
     /** @use HasFactory<CampaignFactory> */
-    use HasFactory;
+    use BelongsToTenant, HasFactory;
 
     /**
      * @return array<string, string>
@@ -28,11 +33,6 @@ class Campaign extends Model
             'type' => CampaignType::class,
             'status' => CampaignStatus::class,
         ];
-    }
-
-    public function tenant(): BelongsTo
-    {
-        return $this->belongsTo(Tenant::class);
     }
 
     public function adStatsDaily(): HasMany

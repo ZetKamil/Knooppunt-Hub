@@ -5,8 +5,11 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Enums\LeadStatus;
+use App\Models\Concerns\BelongsToTenant;
+use App\Policies\LeadPolicy;
 use Database\Factories\LeadFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -25,10 +28,12 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'gdpr_talent_pool_consent',
     'whatsapp_opt_in',
 ])]
+#[UsePolicy(LeadPolicy::class)]
+
 class Lead extends Model
 {
     /** @use HasFactory<LeadFactory> */
-    use HasFactory;
+    use BelongsToTenant, HasFactory;
 
     /**
      * @return array<string, string>
@@ -45,11 +50,6 @@ class Lead extends Model
             'rejected_at' => 'immutable_datetime',
             'expires_at' => 'immutable_datetime',
         ];
-    }
-
-    public function tenant(): BelongsTo
-    {
-        return $this->belongsTo(Tenant::class);
     }
 
     public function campaign(): BelongsTo
