@@ -7,6 +7,7 @@ namespace App\Actions\Leads;
 use App\DTOs\CreateLeadData;
 use App\Enums\LeadActivityType;
 use App\Enums\LeadStatus;
+use App\Jobs\SendLeadAlertJob;
 use App\Models\Lead;
 use App\Models\LeadActivity;
 use App\Models\Tenant;
@@ -41,6 +42,8 @@ class CreateLeadAction
                 'type' => LeadActivityType::Note,
                 'content' => "Nieuwe lead ontvangen via {$data->source}.",
             ]);
+
+            SendLeadAlertJob::dispatch($lead->id)->afterCommit();
 
             return $lead;
         });

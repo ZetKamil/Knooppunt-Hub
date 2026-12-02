@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Models\Lead;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -23,5 +24,13 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
+
+Route::get('/magic/leads/{lead}', function (Lead $lead) {
+    return response()->json([
+        'id' => $lead->id,
+        'full_name' => $lead->full_name,
+        'phone' => $lead->phone,
+    ]);
+})->middleware(['signed', 'throttle:60,1'])->name('leads.magic-link');
 
 require __DIR__.'/auth.php';
