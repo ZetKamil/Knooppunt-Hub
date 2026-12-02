@@ -11,8 +11,14 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * Scopes queries and automatically assigns tenant_id for tenant-owned models.
+ */
 trait BelongsToTenant
 {
+    /**
+     * Register TenantScope and assign tenant_id on creation for authenticated client users.
+     */
     public static function bootBelongsToTenant(): void
     {
         static::addGlobalScope(new TenantScope);
@@ -22,6 +28,7 @@ trait BelongsToTenant
                 return;
             }
 
+            // Skip scoping/assignment in stateless contexts (queues, cron, API, public funnels).
             if (! auth()->hasUser()) {
                 return;
             }
@@ -34,11 +41,17 @@ trait BelongsToTenant
         });
     }
 
+    /**
+     * Get the tenant that owns this model.
+     */
     public function tenant(): BelongsTo
     {
         return $this->belongsTo(Tenant::class);
     }
 
+    /**
+     * Explicitly scope a query to a specific tenant without relying on session auth.
+     */
     #[Scope]
     protected function forTenant(Builder $query, Tenant|int $tenant): void
     {

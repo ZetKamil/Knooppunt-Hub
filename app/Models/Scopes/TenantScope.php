@@ -8,13 +8,17 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Scope;
 
+/**
+ * Global Eloquent scope enforcing row-level tenant isolation for authenticated client sessions.
+ */
 class TenantScope implements Scope
 {
     /**
-     * Apply the scope to a given Eloquent query builder.
+     * Apply tenant filtering only when a non-SuperAdmin user is authenticated.
      */
     public function apply(Builder $builder, Model $model): void
     {
+        // Guard against null auth()->user() in queues, cron jobs, API keys, and public funnels.
         if (! auth()->hasUser()) {
             return;
         }

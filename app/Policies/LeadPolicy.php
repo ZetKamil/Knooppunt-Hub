@@ -7,6 +7,9 @@ namespace App\Policies;
 use App\Models\Lead;
 use App\Models\User;
 
+/**
+ * Enforces defense-in-depth authorization for tenant lead access and mutations.
+ */
 class LeadPolicy
 {
     public function viewAny(User $user): bool

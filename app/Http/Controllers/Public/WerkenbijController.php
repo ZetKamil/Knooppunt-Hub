@@ -12,8 +12,14 @@ use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
 use Inertia\Response;
 
+/**
+ * Serves the public Zero-CV recruitment funnel (/w/{tenant:slug}) for each active tenant.
+ */
 class WerkenbijController extends Controller
 {
+    /**
+     * Render the tenant-branded Zero-CV application page without exposing internal tenant fields.
+     */
     public function show(Tenant $tenant): Response
     {
         abort_unless($tenant->is_active, 404);
@@ -28,6 +34,9 @@ class WerkenbijController extends Controller
         ]);
     }
 
+    /**
+     * Validate and store a public candidate application using the shared CreateLeadAction pipeline.
+     */
     public function store(
         StoreWerkenbijLeadRequest $request,
         Tenant $tenant,

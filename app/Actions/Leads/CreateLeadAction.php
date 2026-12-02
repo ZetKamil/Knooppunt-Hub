@@ -13,8 +13,14 @@ use App\Models\LeadActivity;
 use App\Models\Tenant;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * Central domain action for creating leads across all ingestion channels (werkenbij, API, webhooks).
+ */
 class CreateLeadAction
 {
+    /**
+     * Persist a lead with Belgian GBA/AVG retention defaults and queue Speed-to-Lead alerts after commit.
+     */
     public function execute(Tenant $tenant, CreateLeadData $data): Lead
     {
         return DB::transaction(function () use ($tenant, $data): Lead {
@@ -32,6 +38,7 @@ class CreateLeadAction
                 'whatsapp_opt_in' => $data->whatsappOptIn,
             ]);
 
+            // Set non-fillable ownership and compliance timestamps explicitly on the server.
             $lead->tenant_id = $tenant->id;
             $lead->gdpr_consented_at = now();
             $lead->expires_at = $data->gdprTalentPoolConsent ? now()->addMonths(6) : null;
@@ -43,6 +50,7 @@ class CreateLeadAction
                 'content' => "Nieuwe lead ontvangen via {$data->source}.",
             ]);
 
+            // Dispatch after DB commit so queued workers never read an uncommitted lead row.
             SendLeadAlertJob::dispatch($lead->id)->afterCommit();
 
             return $lead;

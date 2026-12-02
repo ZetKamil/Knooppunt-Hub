@@ -4,11 +4,15 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Contracts\AdPlatformServiceInterface;
+use App\Services\MockAdPlatformService;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
+use InvalidArgumentException;
+use RuntimeException;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -17,7 +21,15 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind(AdPlatformServiceInterface::class, function (): AdPlatformServiceInterface {
+            $driver = config('services.ad_stats.driver', 'mock');
+
+            return match ($driver) {
+                'mock', 'manual' => new MockAdPlatformService,
+                'meta' => throw new RuntimeException('MetaMarketingApiService is not implemented yet (scheduled for Week 2).'),
+                default => throw new InvalidArgumentException("Unsupported ad stats driver [{$driver}]."),
+            };
+        });
     }
 
     /**

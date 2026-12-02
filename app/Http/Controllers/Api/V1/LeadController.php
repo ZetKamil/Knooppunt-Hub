@@ -11,8 +11,14 @@ use App\Http\Resources\LeadResource;
 use App\Models\Tenant;
 use Illuminate\Http\JsonResponse;
 
+/**
+ * Handles external website lead submissions authenticated via X-API-Key.
+ */
 class LeadController extends Controller
 {
+    /**
+     * Persist a validated website lead for the authenticated tenant and return 201 Created.
+     */
     public function store(StoreLeadRequest $request, CreateLeadAction $action): JsonResponse
     {
         /** @var Tenant $tenant */

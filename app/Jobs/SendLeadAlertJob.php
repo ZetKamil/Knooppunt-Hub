@@ -15,6 +15,9 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\URL;
 
+/**
+ * Delivers immediate Speed-to-Lead alerts via Telegram and email with a 7-day signed Magic Link.
+ */
 #[Tries(3)]
 #[Backoff([10, 60, 300])]
 #[FailOnTimeout]
@@ -26,6 +29,9 @@ class SendLeadAlertJob implements ShouldQueue
         public readonly int $leadId,
     ) {}
 
+    /**
+     * Send Telegram first so transient SMTP failures do not block real-time phone notifications.
+     */
     public function handle(): void
     {
         $lead = Lead::with('tenant')->find($this->leadId);

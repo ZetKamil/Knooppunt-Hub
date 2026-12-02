@@ -39,4 +39,9 @@ return [
         'bot_token' => env('TELEGRAM_BOT_TOKEN'),
     ],
 
+    'ad_stats' => [
+        // Supported drivers: "mock", "manual", "meta" (Week 2).
+        'driver' => env('AD_STATS_DRIVER', 'mock'),
+    ],
+
 ];

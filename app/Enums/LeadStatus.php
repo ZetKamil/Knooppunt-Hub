@@ -12,12 +12,15 @@ enum LeadStatus: string
     case Won = 'won';
     case Lost = 'lost';
 
+    /**
+     * Get the human-readable Dutch label for the lead status.
+     */
     public function label(): string
     {
         return match ($this) {
-            self::New => 'Niuew',
+            self::New => 'Nieuw',
             self::Contacted => 'Gecontacteerd',
-            self::Qualified => 'Qualified',
+            self::Qualified => 'Afspraak',
             self::Won => 'Gewonnen',
             self::Lost => 'Verloren',
         };

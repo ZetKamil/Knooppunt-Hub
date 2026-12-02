@@ -11,13 +11,16 @@ enum CampaignStatus: string
     case Paused = 'paused';
     case Closed = 'closed';
 
+    /**
+     * Get the human-readable Dutch label for the campaign status.
+     */
     public function label(): string
     {
         return match ($this) {
-            self::Draft => 'Draft',
-            self::Active => 'Active',
-            self::Paused => 'Paused',
-            self::Closed => 'Closed',
+            self::Draft => 'Concept',
+            self::Active => 'Actief',
+            self::Paused => 'Gepauzeerd',
+            self::Closed => 'Gesloten',
         };
     }
 }
