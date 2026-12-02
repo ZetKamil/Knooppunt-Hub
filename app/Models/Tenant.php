@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 #[Fillable([
     'name',
@@ -63,5 +64,10 @@ class Tenant extends Model
     public function analyticsStatsDaily(): HasMany
     {
         return $this->hasMany(AnalyticsStatDaily::class);
+    }
+
+    public function reportSchedule(): HasOne
+    {
+        return $this->hasOne(ReportSchedule::class);
     }
 }

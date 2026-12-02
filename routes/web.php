@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Client\DashboardController;
 use App\Http\Controllers\Client\LeadController as ClientLeadController;
+use App\Http\Controllers\Client\ReportScheduleController;
 use App\Http\Controllers\Magic\MagicLeadController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Public\WerkenbijController;
@@ -46,5 +47,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/leads/{lead}/notes', [ClientLeadController::class, 'storeNote'])->name('leads.notes.store');
     Route::post('/leads/{lead}/quick-reply', [ClientLeadController::class, 'logQuickReply'])->name('leads.quick-reply');
 });
+
+Route::get('/settings/reports', [ReportScheduleController::class, 'edit'])->name('settings.reports.edit');
+Route::patch('/settings/reports', [ReportScheduleController::class, 'update'])->name('settings.reports.update');
 
 require __DIR__.'/auth.php';

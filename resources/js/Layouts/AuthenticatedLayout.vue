@@ -40,6 +40,9 @@ const showingNavigationDropdown = ref(false);
                                     Dashboard
                                 </NavLink>
                                 <NavLink :href="route('leads.index')" :active="route().current('leads.*')">Leads</NavLink>
+                                <NavLink :href="route('settings.reports.edit')" :active="route().current('settings.reports.*')">
+                                    Rapporten
+                                </NavLink>
                             </div>
                         </div>
 
@@ -146,6 +149,18 @@ const showingNavigationDropdown = ref(false);
                             :active="route().current('dashboard')"
                         >
                             Dashboard
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            :href="route('leads.index')"
+                            :active="route().current('leads.*')"
+                        >
+                            Leads
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            :href="route('settings.reports.edit')"
+                            :active="route().current('settings.reports.*')"
+                        >
+                            Rapporten
                         </ResponsiveNavLink>
                     </div>
 
