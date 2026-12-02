@@ -1,8 +1,9 @@
 <?php
 
+use App\Http\Controllers\Client\LeadController as ClientLeadController;
+use App\Http\Controllers\Magic\MagicLeadController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Public\WerkenbijController;
-use App\Models\Lead;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -31,12 +32,18 @@ Route::post('/w/{tenant:slug}', [WerkenbijController::class, 'store'])
     ->middleware('throttle:15,1')
     ->name('werkenbij.store');
 
-Route::get('/magic/leads/{lead}', function (Lead $lead) {
-    return response()->json([
-        'id' => $lead->id,
-        'full_name' => $lead->full_name,
-        'phone' => $lead->phone,
-    ]);
-})->middleware(['signed', 'throttle:60,1'])->name('leads.magic-link');
+Route::middleware(['signed', 'throttle:60,1'])->group(function () {
+    Route::get('/magic/leads/{lead}', [MagicLeadController::class, 'show'])->name('leads.magic-link');
+    Route::patch('/magic/leads/{lead}', [MagicLeadController::class, 'update'])->name('leads.magic-link.update');
+    Route::post('/magic/leads/{lead}/notes', [MagicLeadController::class, 'storeNote'])->name('leads.magic-link.note');
+});
+
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/leads', [ClientLeadController::class, 'index'])->name('leads.index');
+    Route::get('/leads/{lead}', [ClientLeadController::class, 'show'])->name('leads.show');
+    Route::patch('/leads/{lead}', [ClientLeadController::class, 'update'])->name('leads.update');
+    Route::post('/leads/{lead}/notes', [ClientLeadController::class, 'storeNote'])->name('leads.notes.store');
+    Route::post('/leads/{lead}/quick-reply', [ClientLeadController::class, 'logQuickReply'])->name('leads.quick-reply');
+});
 
 require __DIR__.'/auth.php';
