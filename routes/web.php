@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Public\WerkenbijController;
 use App\Models\Lead;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
@@ -24,6 +25,11 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
+
+Route::get('/w/{tenant:slug}', [WerkenbijController::class, 'show'])->name('werkenbij.show');
+Route::post('/w/{tenant:slug}', [WerkenbijController::class, 'store'])
+    ->middleware('throttle:15,1')
+    ->name('werkenbij.store');
 
 Route::get('/magic/leads/{lead}', function (Lead $lead) {
     return response()->json([
