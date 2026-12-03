@@ -52,3 +52,23 @@ Implemented in [`app/Http/Controllers/Client/DashboardController.php`](../app/Ht
   - Container resolution and deterministic output of `MockAdPlatformService`
   - Unauthenticated redirect to `/login`
   - Exact KPI calculations (spend, CPL, CAC, LTV, net return), `?days=999` fallback to `30`, cross-tenant isolation (`AdStatDaily`, `Lead`, `AgencyUpdate`), and `Inertia::defer()` loading via `loadDeferredProps()`.
+
+---
+
+## 4. Background Automation, Custom Report Schedules & PII Log Redaction (Day 5)
+
+### GDPR Retention Purge (`gdpr:purge-expired`)
+- Implemented in [`app/Console/Commands/PurgeExpiredLeadsCommand.php`](../app/Console/Commands/PurgeExpiredLeadsCommand.php) and scheduled daily at `02:00` (`withoutOverlapping()`) in [`routes/console.php`](../routes/console.php).
+- Uses `chunkById(100)` (never offset `chunk()` or unbounded `get()`) with `select(['id'])` and per-batch `DB::transaction()` to delete `LeadActivity` and `Lead` rows where `expires_at <= now()`.
+- Supports `--dry-run` and logs only `purged_leads_count` (zero PII).
+
+### Scheduled Executive Digests (`reports:weekly-digest`) & Tenant Preferences
+- **Schema & Policy:** `report_schedules` (`unique('tenant_id')`, composite index `['is_enabled', 'send_hour']`), [`app/Models/ReportSchedule.php`](../app/Models/ReportSchedule.php) (`BelongsToTenant`), and [`app/Policies/ReportSchedulePolicy.php`](../app/Policies/ReportSchedulePolicy.php).
+- **Client UI:** `GET/PATCH /settings/reports` via [`ReportScheduleController`](../app/Http/Controllers/Client/ReportScheduleController.php), [`UpdateReportScheduleRequest`](../app/Http/Requests/Client/UpdateReportScheduleRequest.php), and [`resources/js/Pages/Client/Settings/Reports.vue`](../resources/js/Pages/Client/Settings/Reports.vue) allows each tenant to customize delivery days (`mon`–`sun`), hour (`00:00`–`23:00`), up to 10 email recipients, and included sections (`kpis`, `urgent_leads`, `agency_updates`).
+- **Command & Queued Mail:** [`SendWeeklyDigestCommand`](../app/Console/Commands/SendWeeklyDigestCommand.php) runs hourly (`withoutOverlapping()`), defaults unconfigured tenants to Monday `08:00`, enforces hourly idempotency via `last_sent_at`, computes 7-day metrics using single-pass conditional SQL aggregation (`SUM(CASE WHEN ...)`), and queues [`WeeklyDigestMail`](../app/Mail/WeeklyDigestMail.php) (`ShouldQueue`, `#[Tries(3)]`, `#[Backoff([60, 300])]`, `#[FailOnTimeout]`).
+
+### Queue Failure Logging & Monolog PII Scrubbing
+- [`app/Logging/MaskPiiProcessor.php`](../app/Logging/MaskPiiProcessor.php) is attached via `'tap'` to `single` and `daily` channels in [`config/logging.php`](../config/logging.php), redacting email addresses in log messages and sensitive keys (`phone`, `email`, `api_key`, `token`, `password`, `secret`, `authorization`) in context/extra arrays.
+- `Queue::failing()` in [`AppServiceProvider`](../app/Providers/AppServiceProvider.php) logs opaque job metadata (`connection`, `queue`, `job`, `exception`) without dumping serialized payloads.
+- Verified in [`tests/Feature/AutomationAndReportsTest.php`](../tests/Feature/AutomationAndReportsTest.php).
+
