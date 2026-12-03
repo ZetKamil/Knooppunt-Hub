@@ -8,6 +8,7 @@ use App\Enums\LeadStatus;
 use App\Http\Controllers\Controller;
 use App\Models\AdStatDaily;
 use App\Models\AgencyUpdate;
+use App\Models\AnalyticsStatDaily;
 use App\Models\Campaign;
 use App\Models\Lead;
 use Carbon\CarbonImmutable;
@@ -58,6 +59,7 @@ class DashboardController extends Controller
             'days' => $days,
             'kpis' => $this->buildKpis($from, $to),
             'urgentLeads' => $urgentLeads,
+            'analyticsSeries' => Inertia::defer(fn (): array => $this->buildAnalyticsSeries($from, $to)),
             'chartSeries' => Inertia::defer(fn (): array => $this->buildChartSeries($from, $to)),
             'agencyUpdates' => Inertia::defer(fn (): array => $this->fetchAgencyUpdates()),
         ]);
@@ -197,6 +199,43 @@ class DashboardController extends Controller
             ])
             ->values()
             ->all();
+    }
+
+    /**
+     * Build a continuous daily series of GA4 website traffic for the current tenant.
+     *
+     * @return list<array{date: string, label: string, users: int, sessions: int, conversions: int}>
+     */
+    private function buildAnalyticsSeries(CarbonImmutable $from, CarbonImmutable $to): array
+    {
+        $daily = AnalyticsStatDaily::query()
+            ->whereDate('date', '>=', $from->toDateString())
+            ->whereDate('date', '<=', $to->toDateString())
+            ->selectRaw('DATE(date) as stat_date, COALESCE(SUM(users), 0) as total_users, COALESCE(SUM(sessions), 0) as total_sessions, COALESCE(SUM(conversions), 0) as total_conversions')
+            ->groupBy('stat_date')
+            ->get()
+            ->keyBy('stat_date');
+
+        $series = [];
+        $current = $from->startOfDay();
+        $end = $to->startOfDay();
+
+        while ($current->lessThanOrEqualTo($end)) {
+            $dateKey = $current->toDateString();
+            $row = $daily->get($dateKey);
+
+            $series[] = [
+                'date' => $dateKey,
+                'label' => $current->format('d/m'),
+                'users' => (int) ($row?->total_users ?? 0),
+                'sessions' => (int) ($row?->total_sessions ?? 0),
+                'conversions' => (int) ($row?->total_conversions ?? 0),
+            ];
+
+            $current = $current->addDay();
+        }
+
+        return $series;
     }
 
     /**

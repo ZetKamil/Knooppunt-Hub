@@ -7,6 +7,7 @@ namespace App\Providers;
 use App\Contracts\AdPlatformServiceInterface;
 use App\Contracts\AnalyticsServiceInterface;
 use App\Services\Ga4AnalyticsService;
+use App\Services\MetaMarketingApiService;
 use App\Services\MockAdPlatformService;
 use App\Services\MockAnalyticsService;
 use Carbon\CarbonImmutable;
@@ -18,7 +19,6 @@ use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 use InvalidArgumentException;
-use RuntimeException;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -32,7 +32,7 @@ class AppServiceProvider extends ServiceProvider
 
             return match ($driver) {
                 'mock', 'manual' => new MockAdPlatformService,
-                'meta' => throw new RuntimeException('MetaMarketingApiService is not implemented yet (scheduled for Week 2).'),
+                'meta' => new MetaMarketingApiService,
                 default => throw new InvalidArgumentException("Unsupported ad stats driver [{$driver}]."),
             };
 

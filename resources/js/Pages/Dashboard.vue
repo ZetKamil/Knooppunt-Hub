@@ -2,7 +2,8 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { useDashboardChart } from '@/composables/useDashboardChart';
 import { Deferred, Head, Link, router } from '@inertiajs/vue3';
-import { Bar } from 'vue-chartjs';
+import { Bar, Line } from 'vue-chartjs';
+import { useAnalyticsChart } from '@/composables/useAnalyticsChart';
 import { computed } from 'vue';
 import {
     Banknote,
@@ -34,6 +35,10 @@ const props = defineProps({
         type: Array,
         default: () => [],
     },
+        analyticsSeries: {
+        type: Array,
+        default: () => [],
+    },
 });
 
 const periodOptions = [7, 14, 30];
@@ -41,6 +46,12 @@ const periodOptions = [7, 14, 30];
 // Keep chart reactive when Inertia resolves the deferred chartSeries prop or switches period.
 const seriesRef = computed(() => props.chartSeries ?? []);
 const { chartData, chartOptions } = useDashboardChart(seriesRef);
+
+const analyticsRef = computed(() => props.analyticsSeries ?? []);
+const { analyticsChartData, analyticsChartOptions } = useAnalyticsChart(analyticsRef);
+const hasAnalyticsTraffic = computed(() =>
+    analyticsRef.value.some((item) => item.users > 0 || item.sessions > 0),
+);
 
 function switchPeriod(selectedDays) {
     if (selectedDays === props.days) {
@@ -232,6 +243,29 @@ function switchPeriod(selectedDays) {
                         </ul>
                     </div>
                 </div>
+
+             <!-- Deferred GA4 Website Traffic -->
+             <div class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-gray-100">
+                 <h3 class="text-base font-semibold text-gray-900">
+                     Websiteverkeer (Google Analytics 4)
+                 </h3>
+                 <p class="mb-4 text-xs text-gray-500">
+                     Dagelijkse bezoekers en sessies op uw website en werkenbij-pagina
+                 </p>
+
+                 <Deferred data="analyticsSeries">
+                     <template #fallback>
+                         <div class="h-64 w-full animate-pulse rounded-lg bg-gray-100" />
+                     </template>
+
+                     <div v-if="!hasAnalyticsTraffic" class="text-sm text-gray-500">
+                         Nog geen GA4-verkeersgegevens beschikbaar voor deze periode.
+                     </div>
+                     <div v-else class="h-64 w-full">
+                         <Line :data="analyticsChartData" :options="analyticsChartOptions" />
+                     </div>
+                 </Deferred>
+             </div>
 
                 <!-- Deferred Agency Updates ("Wat wij deze week voor jou deden") -->
                 <div class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-gray-100">

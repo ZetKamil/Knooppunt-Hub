@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Contracts\AdPlatformServiceInterface;
 use App\Contracts\AnalyticsServiceInterface;
 use App\Enums\CampaignStatus;
 use App\Jobs\SyncTenantStatsJob;
@@ -14,6 +15,7 @@ use App\Services\Ga4AnalyticsService;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Queue;
 use RuntimeException;
 use Tests\TestCase;
@@ -88,5 +90,49 @@ class AnalyticsAndStatsSyncTest extends TestCase
 
         $this->assertSame(2, AnalyticsStatDaily::query()->forTenant($activeTenant)->count());
         $this->assertDatabaseCount('ad_stats_daily', 2);
+    }
+
+    /**
+     * Ensure MetaMarketingApiService parses Graph API daily insights into integer cents and lead counts.
+     */
+    public function test_meta_marketing_api_service_parses_graph_insights(): void
+    {
+        Config::set('services.ad_stats.driver', 'meta');
+        Config::set('services.meta.access_token', 'fake-token');
+
+        Http::fake([
+            'graph.facebook.com/*' => Http::response([
+                'data' => [
+                    [
+                        'date_start' => '2026-12-02',
+                        'spend' => '42.75',
+                        'impressions' => '1850',
+                        'clicks' => '44',
+                        'actions' => [
+                            ['action_type' => 'link_click', 'value' => '44'],
+                            ['action_type' => 'lead', 'value' => '3'],
+                        ],
+                    ],
+                ],
+            ], 200),
+        ]);
+
+        $tenant = Tenant::factory()->create();
+        $campaign = Campaign::factory()->create([
+            'tenant_id' => $tenant->id,
+            'meta_campaign_id' => 'camp_123',
+        ]);
+
+        $stats = app(AdPlatformServiceInterface::class)->fetchDailyStats(
+            $campaign,
+            CarbonImmutable::parse('2026-12-02'),
+            CarbonImmutable::parse('2026-12-02'),
+        );
+
+        $this->assertCount(1, $stats);
+        $this->assertSame(4275, $stats[0]['spend_cents']);
+        $this->assertSame(1850, $stats[0]['impressions']);
+        $this->assertSame(44, $stats[0]['clicks']);
+        $this->assertSame(3, $stats[0]['leads_count']);
     }
 }

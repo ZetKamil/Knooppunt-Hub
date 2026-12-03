@@ -35,3 +35,11 @@ All routes under `/admin/*` are guarded by `['auth', 'verified', 'superadmin']` 
 - [`app/Actions/Prospects/ConvertProspectToTenantAction.php`](../app/Actions/Prospects/ConvertProspectToTenantAction.php):
   - Converts a `Prospect` into a `Tenant` + owner `User` in `DB::transaction()` (reusing `CreateTenantWithOwnerAction`) and marks `status = ProspectStatus::Converted`.
 - Verified in [`tests/Feature/AdminPanelAndProspectsTest.php`](../tests/Feature/AdminPanelAndProspectsTest.php).
+
+---
+
+## 3. Google Places Discovery & AI Website Audit (Week 2)
+
+- **ToS 3.2.3 Discovery (`prospects:discover`):** [`DiscoverProspectsCommand`](../app/Console/Commands/DiscoverProspectsCommand.php) (scheduled daily at `07:00`) queries Google Places API (New) with `X-Goog-FieldMask: places.id`, storing only `google_place_id` and internal search metadata (`industry`, `city`).
+- **SSRF & OWASP LLM01 Hardened Audit:** [`AuditProspectJob`](../app/Jobs/AuditProspectJob.php) validates URL scheme (`http`/`https`), blocks private/loopback/link-local IPs (`FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE`), pins resolved IPs via `CURLOPT_RESOLVE`, disables redirects (`withoutRedirecting()`), strips scripts/styles/tags, wraps untrusted text in `<untrusted_website_content>` delimiters, and injects monthly seasonal context from [`config/seasonality.php`](../config/seasonality.php) for Gemini Flash.
+- Verified in [`tests/Feature/ProspectDiscoveryAndAuditTest.php`](../tests/Feature/ProspectDiscoveryAndAuditTest.php).
