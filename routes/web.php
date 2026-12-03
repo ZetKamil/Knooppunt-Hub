@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\ProspectController;
+use App\Http\Controllers\Admin\TenantController as AdminTenantController;
+use App\Http\Controllers\Admin\TenantOperationsController;
 use App\Http\Controllers\Client\DashboardController;
 use App\Http\Controllers\Client\LeadController as ClientLeadController;
 use App\Http\Controllers\Client\ReportScheduleController;
@@ -46,9 +49,32 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::patch('/leads/{lead}', [ClientLeadController::class, 'update'])->name('leads.update');
     Route::post('/leads/{lead}/notes', [ClientLeadController::class, 'storeNote'])->name('leads.notes.store');
     Route::post('/leads/{lead}/quick-reply', [ClientLeadController::class, 'logQuickReply'])->name('leads.quick-reply');
+
+    Route::get('/settings/reports', [ReportScheduleController::class, 'edit'])->name('settings.reports.edit');
+    Route::patch('/settings/reports', [ReportScheduleController::class, 'update'])->name('settings.reports.update');
 });
 
-Route::get('/settings/reports', [ReportScheduleController::class, 'edit'])->name('settings.reports.edit');
-Route::patch('/settings/reports', [ReportScheduleController::class, 'update'])->name('settings.reports.update');
+Route::middleware(['auth', 'verified', 'superadmin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/tenants', [AdminTenantController::class, 'index'])->name('tenants.index');
+    Route::post('/tenants', [AdminTenantController::class, 'store'])->name('tenants.store');
+    Route::get('/tenants/{tenant}', [AdminTenantController::class, 'show'])->name('tenants.show');
+    Route::patch('/tenants/{tenant}', [AdminTenantController::class, 'update'])->name('tenants.update');
+    Route::post('/tenants/{tenant}/rotate-api-key', [AdminTenantController::class, 'rotateApiKey'])->name('tenants.rotate-api-key');
+    Route::patch('/tenants/{tenant}/toggle-active', [AdminTenantController::class, 'toggleActive'])->name('tenants.toggle-active');
+
+    Route::post('/tenants/{tenant}/campaigns', [TenantOperationsController::class, 'storeCampaign'])->name('tenants.campaigns.store');
+    Route::post('/tenants/{tenant}/campaigns/{campaign}/stats', [TenantOperationsController::class, 'storeAdStat'])
+        ->scopeBindings()
+        ->name('tenants.campaigns.stats.store');
+    Route::post('/tenants/{tenant}/agency-updates', [TenantOperationsController::class, 'storeAgencyUpdate'])->name('tenants.agency-updates.store');
+    Route::post('/tenants/{tenant}/sync-stats', [TenantOperationsController::class, 'syncStats'])->name('tenants.sync-stats');
+
+    Route::get('/prospects', [ProspectController::class, 'index'])->name('prospects.index');
+    Route::post('/prospects', [ProspectController::class, 'store'])->name('prospects.store');
+    Route::patch('/prospects/{prospect}', [ProspectController::class, 'update'])->name('prospects.update');
+    Route::post('/prospects/{prospect}/convert', [ProspectController::class, 'convert'])->name('prospects.convert');
+    Route::post('/prospects/import-csv', [ProspectController::class, 'importCsv'])->name('prospects.import');
+    Route::get('/prospects/export-csv', [ProspectController::class, 'exportCsv'])->name('prospects.export');
+});
 
 require __DIR__.'/auth.php';

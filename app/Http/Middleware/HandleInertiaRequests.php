@@ -43,6 +43,7 @@ class HandleInertiaRequests extends Middleware
             'flash' => fn () => [
                 'submitted' => $request->session()->get('submitted'),
                 'success' => $request->session()->get('success'),
+                'generated_secrets' => $request->session()->get('generated_secrets'),
             ],
         ];
     }
