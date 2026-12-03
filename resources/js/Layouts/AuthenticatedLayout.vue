@@ -40,8 +40,26 @@ const showingNavigationDropdown = ref(false);
                                     Dashboard
                                 </NavLink>
                                 <NavLink :href="route('leads.index')" :active="route().current('leads.*')">Leads</NavLink>
-                                <NavLink :href="route('settings.reports.edit')" :active="route().current('settings.reports.*')">
+                                <NavLink
+                                    v-if="$page.props.auth.user?.tenant_id !== null"
+                                    :href="route('settings.reports.edit')"
+                                    :active="route().current('settings.reports.*')"
+                                >
                                     Rapporten
+                                </NavLink>
+                                <NavLink
+                                    v-if="$page.props.auth.user?.role === 'super_admin'"
+                                    :href="route('admin.tenants.index')"
+                                    :active="route().current('admin.tenants.*')"
+                                >
+                                    Klanten
+                                </NavLink>
+                                <NavLink
+                                    v-if="$page.props.auth.user?.role === 'super_admin'"
+                                    :href="route('admin.prospects.index')"
+                                    :active="route().current('admin.prospects.*')"
+                                >
+                                    Prospects
                                 </NavLink>
                             </div>
                         </div>
@@ -157,10 +175,25 @@ const showingNavigationDropdown = ref(false);
                             Leads
                         </ResponsiveNavLink>
                         <ResponsiveNavLink
+                            v-if="$page.props.auth.user?.tenant_id !== null"
                             :href="route('settings.reports.edit')"
                             :active="route().current('settings.reports.*')"
                         >
                             Rapporten
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            v-if="$page.props.auth.user?.role === 'super_admin'"
+                            :href="route('admin.tenants.index')"
+                            :active="route().current('admin.tenants.*')"
+                        >
+                            Klanten
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            v-if="$page.props.auth.user?.role === 'super_admin'"
+                            :href="route('admin.prospects.index')"
+                            :active="route().current('admin.prospects.*')"
+                        >
+                            Prospects
                         </ResponsiveNavLink>
                     </div>
 

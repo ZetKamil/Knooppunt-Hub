@@ -72,3 +72,11 @@ Implemented in [`app/Http/Controllers/Client/DashboardController.php`](../app/Ht
 - `Queue::failing()` in [`AppServiceProvider`](../app/Providers/AppServiceProvider.php) logs opaque job metadata (`connection`, `queue`, `job`, `exception`) without dumping serialized payloads.
 - Verified in [`tests/Feature/AutomationAndReportsTest.php`](../tests/Feature/AutomationAndReportsTest.php).
 
+---
+
+## 5. Website Analytics Strategy & Hourly Stats Sync (Week 2)
+
+- **Contract & Adapters:** [`AnalyticsServiceInterface`](../app/Contracts/AnalyticsServiceInterface.php) with [`MockAnalyticsService`](../app/Services/MockAnalyticsService.php) and [`Ga4AnalyticsService`](../app/Services/Ga4AnalyticsService.php), bound via `ANALYTICS_DRIVER` (`config/services.php`).
+- **Hourly Sync:** [`SyncExternalStatsCommand`](../app/Console/Commands/SyncExternalStatsCommand.php) (`stats:sync`, scheduled `->hourly()->withoutOverlapping()`) dispatches unique [`SyncTenantStatsJob`](../app/Jobs/SyncTenantStatsJob.php) (`ShouldBeUnique`, `#[Tries(3)]`, `#[FailOnTimeout]`) per active tenant to upsert `AdStatDaily` and `AnalyticsStatDaily`.
+- Verified in [`tests/Feature/AnalyticsAndStatsSyncTest.php`](../tests/Feature/AnalyticsAndStatsSyncTest.php).
+

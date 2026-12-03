@@ -44,4 +44,17 @@ return [
         'driver' => env('AD_STATS_DRIVER', 'mock'),
     ],
 
+    'meta' => [
+        'app_secret' => env('META_APP_SECRET'),
+        'webhook_verify_token' => env('META_WEBHOOK_VERIFY_TOKEN'),
+        'access_token' => env('META_SYSTEM_USER_TOKEN'),
+        'graph_version' => env('META_GRAPH_VERSION', 'v21.0'),
+    ],
+
+    'analytics' => [
+        // Supported drivers: "mock", "ga4".
+        'driver' => env('ANALYTICS_DRIVER', 'mock'),
+        'ga4_credentials_path' => env('GA4_CREDENTIALS_PATH'),
+    ],
+
 ];

@@ -25,8 +25,11 @@ Covered by `tests/Feature/Api/LeadApiIngestionTest.php` (`401`, `403`, `422` GDP
 
 ---
 
-## 2. Meta Lead Ads Webhook (`/api/v1/webhooks/meta-leadgen`)
+## 2. Meta Lead Ads Webhook (`/api/webhooks/meta`)
 
-*Status: Scheduled for Week 2 (`Meta App Review`).*
-- `GET`: Hub verification challenge (`hub.mode`, `hub.verify_token`).
-- `POST`: `X-Hub-Signature-256` HMAC-SHA256 verification against raw `$request->getContent()` + `leadgen_id` replay deduplication.
+*Status: `Completed (Module 2 — Week 2)`*
+- **Controller:** [`app/Http/Controllers/Api/MetaWebhookController.php`](../app/Http/Controllers/Api/MetaWebhookController.php)
+- **Job:** [`app/Jobs/ProcessMetaLeadWebhookJob.php`](../app/Jobs/ProcessMetaLeadWebhookJob.php) (`ShouldQueue`, `#[Tries(3)]`, `#[Backoff([30, 120])]`, `#[FailOnTimeout]`)
+- `GET /api/webhooks/meta`: Verifies `hub.mode=subscribe` and `hub.verify_token` using `hash_equals()`, returning `hub.challenge` as `text/plain`.
+- `POST /api/webhooks/meta`: Verifies `X-Hub-Signature-256` HMAC-SHA256 against raw `$request->getContent()` using `hash_equals()`, dispatches `ProcessMetaLeadWebhookJob` (`throttle:120,1`), fetches `field_data` from Meta Graph API, and deduplicates by `external_lead_id` (`leadgen_id`).
+- Verified in [`tests/Feature/Api/MetaWebhookTest.php`](../tests/Feature/Api/MetaWebhookTest.php).

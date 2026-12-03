@@ -17,3 +17,8 @@ Schedule::command('gdpr:purge-expired')
 Schedule::command('reports:weekly-digest')
     ->hourly()
     ->withoutOverlapping();
+
+// Sync external ad and analytics stats hourly for active tenants.
+Schedule::command('stats:sync')
+    ->hourly()
+    ->withoutOverlapping();

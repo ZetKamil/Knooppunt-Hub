@@ -5,7 +5,10 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Contracts\AdPlatformServiceInterface;
+use App\Contracts\AnalyticsServiceInterface;
+use App\Services\Ga4AnalyticsService;
 use App\Services\MockAdPlatformService;
+use App\Services\MockAnalyticsService;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Queue\Events\JobFailed;
@@ -31,6 +34,17 @@ class AppServiceProvider extends ServiceProvider
                 'mock', 'manual' => new MockAdPlatformService,
                 'meta' => throw new RuntimeException('MetaMarketingApiService is not implemented yet (scheduled for Week 2).'),
                 default => throw new InvalidArgumentException("Unsupported ad stats driver [{$driver}]."),
+            };
+
+        });
+
+        $this->app->bind(AnalyticsServiceInterface::class, function (): AnalyticsServiceInterface {
+            $driver = config('services.analytics.driver', 'mock');
+
+            return match ($driver) {
+                'mock' => new MockAnalyticsService,
+                'ga4' => new Ga4AnalyticsService,
+                default => throw new InvalidArgumentException("Unsupported analytics driver [{$driver}]."),
             };
         });
     }
