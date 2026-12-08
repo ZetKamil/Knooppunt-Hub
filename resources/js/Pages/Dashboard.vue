@@ -19,6 +19,22 @@ const props = defineProps({
         type: Number,
         required: true,
     },
+    selectedPlatform: {
+        type: String,
+        default: null,
+    },
+    selectedCampaignId: {
+        type: Number,
+        default: null,
+    },
+    platforms: {
+        type: Array,
+        default: () => [],
+    },
+    campaigns: {
+        type: Array,
+        default: () => [],
+    },
     kpis: {
         type: Object,
         required: true,
@@ -53,14 +69,20 @@ const hasAnalyticsTraffic = computed(() =>
     analyticsRef.value.some((item) => item.users > 0 || item.sessions > 0),
 );
 
-function switchPeriod(selectedDays) {
-    if (selectedDays === props.days) {
-        return;
-    }
+function applyDashboardFilters(overrides = {}) {
+    const params = {
+        days: overrides.days ?? props.days,
+        platform: overrides.platform !== undefined ? overrides.platform : props.selectedPlatform,
+        campaign_id: overrides.campaign_id !== undefined ? overrides.campaign_id : props.selectedCampaignId,
+    };
 
     router.get(
         route('dashboard'),
-        { days: selectedDays },
+        {
+            days: params.days,
+            platform: params.platform || undefined,
+            campaign_id: params.campaign_id || undefined,
+        },
         { preserveState: true, preserveScroll: true },
     );
 }
@@ -81,22 +103,63 @@ function switchPeriod(selectedDays) {
                     </p>
                 </div>
 
-                <!-- Period switcher (7 / 14 / 30 days) -->
-                <div class="inline-flex rounded-lg bg-gray-100 p-1">
-                    <button
-                        v-for="option in periodOptions"
-                        :key="option"
-                        type="button"
-                        @click="switchPeriod(option)"
-                        :class="[
-                            'rounded-md px-3 py-1.5 text-sm font-medium transition',
-                            days === option
-                                ? 'bg-white text-indigo-600 shadow-sm'
-                                : 'text-gray-600 hover:text-gray-900',
-                        ]"
+                <div class="flex flex-wrap items-center gap-2">
+                    <!-- Platform switcher (visible when tenant uses 2+ platforms) -->
+                    <div v-if="platforms.length > 1 || selectedPlatform" class="inline-flex rounded-lg bg-gray-100 p-1">
+                        <button
+                            type="button"
+                            @click="applyDashboardFilters({ platform: null, campaign_id: null })"
+                            :class="[
+                                'rounded-md px-3 py-1.5 text-xs font-medium transition',
+                                !selectedPlatform ? 'bg-white text-indigo-600 shadow-sm' : 'text-gray-600 hover:text-gray-900',
+                            ]"
+                        >
+                            Alle kanalen
+                        </button>
+                        <button
+                            v-for="p in platforms"
+                            :key="p.value"
+                            type="button"
+                            @click="applyDashboardFilters({ platform: p.value, campaign_id: null })"
+                            :class="[
+                                'rounded-md px-3 py-1.5 text-xs font-medium transition',
+                                selectedPlatform === p.value ? 'bg-white text-indigo-600 shadow-sm' : 'text-gray-600 hover:text-gray-900',
+                            ]"
+                        >
+                            {{ p.label }}
+                        </button>
+                    </div>
+
+                    <!-- Campaign selector -->
+                    <select
+                        v-if="campaigns.length > 0"
+                        :value="selectedCampaignId ?? ''"
+                        @change="applyDashboardFilters({ campaign_id: $event.target.value ? Number($event.target.value) : null })"
+                        class="rounded-lg border-gray-300 bg-white py-1.5 text-xs font-medium text-gray-700 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
                     >
-                        {{ option }} dagen
-                    </button>
+                        <option value="">Alle campagnes</option>
+                        <option v-for="c in campaigns" :key="c.id" :value="c.id">
+                            {{ c.name }} ({{ c.platform_label }})
+                        </option>
+                    </select>
+
+                    <!-- Period switcher (7 / 14 / 30 days) -->
+                    <div class="inline-flex rounded-lg bg-gray-100 p-1">
+                        <button
+                            v-for="option in periodOptions"
+                            :key="option"
+                            type="button"
+                            @click="applyDashboardFilters({ days: option })"
+                            :class="[
+                                'rounded-md px-3 py-1.5 text-sm font-medium transition',
+                                days === option
+                                    ? 'bg-white text-indigo-600 shadow-sm'
+                                    : 'text-gray-600 hover:text-gray-900',
+                            ]"
+                        >
+                            {{ option }} dagen
+                        </button>
+                    </div>
                 </div>
             </div>
         </template>

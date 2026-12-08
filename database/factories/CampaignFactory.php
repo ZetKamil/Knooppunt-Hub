@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
+use App\Enums\AdPlatform;
 use App\Enums\CampaignStatus;
 use App\Enums\CampaignType;
 use App\Models\Campaign;
@@ -21,6 +22,7 @@ class CampaignFactory extends Factory
     public function definition(): array
     {
         return [
+            'platform' => AdPlatform::Meta,
             'tenant_id' => Tenant::factory(),
             'name' => fake()->randomElement(['Werving Metser Roeselare', 'Chauffeur CE Waregem', 'Klantenwerving Renovatie']),
             'type' => CampaignType::Recruitment,

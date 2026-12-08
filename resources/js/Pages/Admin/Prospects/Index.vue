@@ -222,23 +222,23 @@ function convertProspect(prospect) {
                         :key="prospect.id"
                         class="rounded-xl bg-white p-4 shadow-sm ring-1 ring-gray-100"
                     >
-                        <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-                            <div>
+                        <div class="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+                            <div class="min-w-0 flex-1">
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <span class="text-sm font-bold text-gray-900">{{ prospect.company_name }}</span>
-                                    <span v-if="prospect.city" class="rounded bg-gray-100 px-2 py-0.5 text-xs text-gray-600">{{ prospect.city }}</span>
-                                    <span v-if="prospect.industry" class="rounded bg-indigo-50 px-2 py-0.5 text-xs text-indigo-700">{{ prospect.industry }}</span>
+                                    <span class="truncate text-sm font-bold text-gray-900">{{ prospect.company_name }}</span>
+                                    <span v-if="prospect.city" class="shrink-0 rounded bg-gray-100 px-2 py-0.5 text-xs text-gray-600">{{ prospect.city }}</span>
+                                    <span v-if="prospect.industry" class="shrink-0 rounded bg-indigo-50 px-2 py-0.5 text-xs text-indigo-700">{{ prospect.industry }}</span>
                                 </div>
-                                <p class="mt-1 text-xs text-gray-500">
+                                <p class="mt-1 truncate text-xs text-gray-500">
                                     Zaakvoerder: {{ prospect.owner_name ?? '—' }} &middot; {{ prospect.email ?? 'geen e-mail' }}
                                 </p>
                             </div>
 
-                            <div class="flex flex-wrap items-center gap-2">
+                            <div class="flex flex-wrap items-center gap-2 xl:shrink-0 xl:flex-nowrap">
                                 <a
                                     v-if="prospect.phone"
                                     :href="`tel:${prospect.phone}`"
-                                    class="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"
+                                    class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"
                                 >
                                     <Phone class="h-3.5 w-3.5" />
                                     {{ prospect.phone }}
@@ -250,12 +250,12 @@ function convertProspect(prospect) {
 
                                 <input v-model="drafts[prospect.id].next_follow_up_at" type="date" class="rounded-lg border-gray-300 text-xs" />
 
-                                <input v-model="drafts[prospect.id].notes" type="text" placeholder="Notitie..." class="w-40 rounded-lg border-gray-300 text-xs" />
+                                <input v-model="drafts[prospect.id].notes" type="text" placeholder="Notitie..." class="w-32 rounded-lg border-gray-300 text-xs xl:w-36" />
 
                                 <button
                                     type="button"
                                     @click="saveRow(prospect.id)"
-                                    class="rounded-lg bg-gray-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-gray-800"
+                                    class="shrink-0 whitespace-nowrap rounded-lg bg-gray-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-gray-800"
                                 >
                                     Opslaan
                                 </button>
@@ -264,7 +264,7 @@ function convertProspect(prospect) {
                                     v-if="prospect.status !== 'converted'"
                                     type="button"
                                     @click="convertProspect(prospect)"
-                                    class="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
+                                    class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
                                 >
                                     <UserCheck class="h-3.5 w-3.5" />
                                     Converteer naar Klant

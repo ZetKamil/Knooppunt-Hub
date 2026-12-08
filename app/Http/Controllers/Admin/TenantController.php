@@ -80,7 +80,7 @@ class TenantController extends Controller
     public function show(Tenant $tenant): Response
     {
         $campaigns = $tenant->campaigns()
-            ->select(['id', 'tenant_id', 'meta_campaign_id', 'name', 'type', 'status', 'created_at'])
+            ->select(['id', 'tenant_id', 'meta_campaign_id', 'name', 'platform', 'type', 'status', 'created_at'])
             ->latest()
             ->get();
 

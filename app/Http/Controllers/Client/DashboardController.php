@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Client;
 
+use App\Enums\AdPlatform;
 use App\Enums\LeadStatus;
 use App\Http\Controllers\Controller;
 use App\Models\AdStatDaily;
@@ -12,6 +13,7 @@ use App\Models\AnalyticsStatDaily;
 use App\Models\Campaign;
 use App\Models\Lead;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Number;
@@ -34,13 +36,44 @@ class DashboardController extends Controller
         // Whitelist period options to prevent unbounded date-range loops from crafted query strings.
         $days = in_array($requestedDays, [7, 14, 30], true) ? $requestedDays : 30;
 
+        $selectedPlatform = AdPlatform::tryFrom($request->string('platform')->value())?->value;
+        $selectedCampaignId = $request->integer('campaign_id') ?: null;
+
         $to = CarbonImmutable::today();
         $from = $to->subDays($days - 1);
+
+        $availablePlatforms = Campaign::query()
+            ->select('platform')
+            ->distinct()
+            ->pluck('platform')
+            ->filter()
+            ->map(fn (AdPlatform $platform): array => [
+                'value' => $platform->value,
+                'label' => $platform->label(),
+            ])
+            ->values()
+            ->all();
+
+        $campaigns = Campaign::query()
+            ->select(['id', 'name', 'platform'])
+            ->orderBy('name')
+            ->get()
+            ->map(fn (Campaign $campaign): array => [
+                'id' => $campaign->id,
+                'name' => $campaign->name,
+                'platform_label' => $campaign->platform?->label(),
+            ])
+            ->values()
+            ->all();
 
         $urgentLeads = Lead::query()
             ->select(['id', 'tenant_id', 'campaign_id', 'full_name', 'phone', 'email', 'source', 'created_at'])
             ->with(['campaign:id,name'])
             ->where('status', LeadStatus::New)
+            ->when(
+                $selectedPlatform !== null || $selectedCampaignId !== null,
+                fn ($q) => $q->whereIn('campaign_id', $this->filteredCampaignIds($selectedPlatform, $selectedCampaignId)),
+            )
             ->latest()
             ->limit(5)
             ->get()
@@ -57,10 +90,14 @@ class DashboardController extends Controller
 
         return Inertia::render('Dashboard', [
             'days' => $days,
-            'kpis' => $this->buildKpis($from, $to),
+            'selectedPlatform' => $selectedPlatform,
+            'selectedCampaignId' => $selectedCampaignId,
+            'platforms' => $availablePlatforms,
+            'campaigns' => $campaigns,
+            'kpis' => $this->buildKpis($from, $to, $selectedPlatform, $selectedCampaignId),
             'urgentLeads' => $urgentLeads,
+            'chartSeries' => Inertia::defer(fn (): array => $this->buildChartSeries($from, $to, $selectedPlatform, $selectedCampaignId)),
             'analyticsSeries' => Inertia::defer(fn (): array => $this->buildAnalyticsSeries($from, $to)),
-            'chartSeries' => Inertia::defer(fn (): array => $this->buildChartSeries($from, $to)),
             'agencyUpdates' => Inertia::defer(fn (): array => $this->fetchAgencyUpdates()),
         ]);
     }
@@ -84,10 +121,14 @@ class DashboardController extends Controller
      *     net_return_formatted: string,
      * }
      */
-    private function buildKpis(CarbonImmutable $from, CarbonImmutable $to): array
-    {
+    private function buildKpis(
+        CarbonImmutable $from,
+        CarbonImmutable $to,
+        ?string $platform,
+        ?int $campaignId,
+    ): array {
         // Subquery inherits Campaign's TenantScope so ad_stats_daily stays strictly tenant-isolated.
-        $tenantCampaignIds = Campaign::query()->select('id');
+        $tenantCampaignIds = $this->filteredCampaignIds($platform, $campaignId);
 
         $totalSpendCents = (int) AdStatDaily::query()
             ->whereIn('campaign_id', $tenantCampaignIds)
@@ -96,7 +137,11 @@ class DashboardController extends Controller
             ->sum('spend_cents');
 
         $periodLeads = Lead::query()
-            ->whereBetween('created_at', [$from->startOfDay(), $to->endOfDay()]);
+            ->whereBetween('created_at', [$from->startOfDay(), $to->endOfDay()])
+            ->when(
+                $platform !== null || $campaignId !== null,
+                fn (Builder $q) => $q->whereIn('campaign_id', $this->filteredCampaignIds($platform, $campaignId)),
+            );
 
         $leadsCount = (clone $periodLeads)->count();
         $contactedCount = (clone $periodLeads)
@@ -137,9 +182,13 @@ class DashboardController extends Controller
      *
      * @return list<array{date: string, label: string, spend_cents: int, leads_count: int}>
      */
-    private function buildChartSeries(CarbonImmutable $from, CarbonImmutable $to): array
-    {
-        $tenantCampaignIds = Campaign::query()->select('id');
+    private function buildChartSeries(
+        CarbonImmutable $from,
+        CarbonImmutable $to,
+        ?string $platform,
+        ?int $campaignId,
+    ): array {
+        $tenantCampaignIds = $this->filteredCampaignIds($platform, $campaignId);
 
         $dailySpend = AdStatDaily::query()
             ->whereIn('campaign_id', $tenantCampaignIds)
@@ -151,6 +200,10 @@ class DashboardController extends Controller
 
         $dailyLeads = Lead::query()
             ->whereBetween('created_at', [$from->startOfDay(), $to->endOfDay()])
+            ->when(
+                $platform !== null || $campaignId !== null,
+                fn (Builder $q) => $q->whereIn('campaign_id', $this->filteredCampaignIds($platform, $campaignId)),
+            )
             ->selectRaw('DATE(created_at) as lead_date, COUNT(*) as total_leads')
             ->groupBy('lead_date')
             ->pluck('total_leads', 'lead_date');
@@ -174,6 +227,17 @@ class DashboardController extends Controller
         }
 
         return $series;
+    }
+
+    /**
+     * Build a tenant-scoped campaign ID subquery filtered by optional platform and campaign ID.
+     */
+    private function filteredCampaignIds(?string $platform, ?int $campaignId): Builder
+    {
+        return Campaign::query()
+            ->select('id')
+            ->when($platform !== null, fn (Builder $q) => $q->where('platform', $platform))
+            ->when($campaignId !== null, fn (Builder $q) => $q->where('id', $campaignId));
     }
 
     /**

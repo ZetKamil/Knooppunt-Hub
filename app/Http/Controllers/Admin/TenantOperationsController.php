@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Admin;
 
 use App\Contracts\AdPlatformServiceInterface;
+use App\Enums\AdPlatform;
 use App\Enums\CampaignStatus;
 use App\Enums\CampaignType;
 use App\Http\Controllers\Controller;
@@ -30,6 +31,7 @@ class TenantOperationsController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'meta_campaign_id' => ['nullable', 'string', 'max:64'],
+            'platform' => ['required', 'string', Rule::enum(AdPlatform::class)],
             'type' => ['required', 'string', Rule::enum(CampaignType::class)],
             'status' => ['required', 'string', Rule::enum(CampaignStatus::class)],
         ]);

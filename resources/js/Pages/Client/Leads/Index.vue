@@ -136,20 +136,29 @@ function formatEuro(cents) {
                 </div>
 
                 <!-- Pagination -->
-                <div v-if="leads.links?.length > 3" class="flex flex-wrap gap-1">
-                    <Link
-                        v-for="link in leads.links"
-                        :key="link.label"
-                        :href="link.url ?? ''"
-                        :class="[
-                            'rounded-lg px-3 py-1.5 text-xs font-medium',
-                            link.active ? 'bg-blue-700 text-white' : 'bg-white text-gray-700 hover:bg-gray-100',
-                            !link.url ? 'pointer-events-none opacity-40' : '',
-                        ]"
-                    >
-                        {{ link.label.replace('&laquo;', '«').replace('&raquo;', '»') }}
-                    </Link>
-                </div>
+                <nav v-if="leads.links?.length > 3" aria-label="Paginatie" class="flex flex-wrap items-center gap-1.5">
+                    <template v-for="link in leads.links" :key="link.label">
+                        <span
+                            v-if="!link.url"
+                            class="cursor-not-allowed rounded-lg border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-medium text-gray-400"
+                        >
+                            {{ link.label.replace('&laquo; Previous', '« Vorige').replace('Next &raquo;', 'Volgende »') }}
+                        </span>
+                        <Link
+                            v-else
+                            :href="link.url"
+                            preserve-scroll
+                            :class="[
+                                'rounded-lg border px-3 py-1.5 text-xs font-medium transition',
+                                link.active
+                                    ? 'border-blue-700 bg-blue-700 text-white shadow-sm'
+                                    : 'border-gray-200 bg-white text-gray-700 hover:bg-gray-50',
+                            ]"
+                        >
+                            {{ link.label.replace('&laquo; Previous', '« Vorige').replace('Next &raquo;', 'Volgende »') }}
+                        </Link>
+                    </template>
+                </nav>
             </div>
         </div>
     </AuthenticatedLayout>

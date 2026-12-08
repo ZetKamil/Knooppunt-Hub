@@ -269,6 +269,11 @@ Body:
                         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                             <input v-model="campaignForm.name" type="text" required placeholder="Campagnenaam" class="rounded-lg border-gray-300 text-sm" />
                             <input v-model="campaignForm.meta_campaign_id" type="text" placeholder="Meta Campaign ID (optioneel)" class="rounded-lg border-gray-300 text-sm" />
+                            <select v-model="campaignForm.platform" class="rounded-lg border-gray-300 text-sm">
+                                <option value="meta">Meta Ads</option>
+                                <option value="google_ads">Google Ads</option>
+                                <option value="manual">Handmatig</option>
+                            </select>
                             <select v-model="campaignForm.type" class="rounded-lg border-gray-300 text-sm">
                                 <option value="recruitment">Rekrutering</option>
                                 <option value="lead_generation">Klantenwerving</option>
@@ -288,7 +293,7 @@ Body:
                         <ul v-if="campaigns.length > 0" class="divide-y divide-gray-100 pt-2 text-sm">
                             <li v-for="c in campaigns" :key="c.id" class="flex items-center justify-between py-2">
                                 <span class="font-medium text-gray-800">{{ c.name }}</span>
-                                <span class="text-xs text-gray-500">{{ c.type }} &middot; {{ c.status }}</span>
+                                <span class="text-xs text-gray-500">{{ c.platform }} &middot; {{ c.type }} &middot; {{ c.status }}</span>
                             </li>
                         </ul>
                     </form>

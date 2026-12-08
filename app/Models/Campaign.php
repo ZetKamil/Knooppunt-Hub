@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Enums\AdPlatform;
 use App\Enums\CampaignStatus;
 use App\Enums\CampaignType;
 use App\Models\Concerns\BelongsToTenant;
@@ -15,7 +16,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['meta_campaign_id', 'name', 'type', 'status'])]
+#[Fillable(['meta_campaign_id', 'name', 'platform', 'type', 'status'])]
 
 #[UsePolicy(CampaignPolicy::class)]
 
@@ -30,6 +31,7 @@ class Campaign extends Model
     protected function casts(): array
     {
         return [
+            'platform' => AdPlatform::class,
             'type' => CampaignType::class,
             'status' => CampaignStatus::class,
         ];
