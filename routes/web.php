@@ -37,6 +37,9 @@ Route::post('/w/{tenant:slug}', [WerkenbijController::class, 'store'])
     ->middleware('throttle:15,1')
     ->name('werkenbij.store');
 
+Route::get('/privacy', fn () => Inertia::render('Public/Privacy'))->name('privacy');
+Route::get('/data-deletion', fn () => Inertia::render('Public/DataDeletion'))->name('data-deletion');
+
 Route::middleware(['signed', 'throttle:60,1'])->group(function () {
     Route::get('/magic/leads/{lead}', [MagicLeadController::class, 'show'])->name('leads.magic-link');
     Route::patch('/magic/leads/{lead}', [MagicLeadController::class, 'update'])->name('leads.magic-link.update');

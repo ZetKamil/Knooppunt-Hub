@@ -145,6 +145,13 @@ function submit() {
                     >
                         {{ form.processing ? 'Bezig met verzenden...' : 'Sollicitatie verzenden' }}
                     </button>
+
+                                        <p class="pt-1 text-center text-[11px] text-slate-400">
+                        <a :href="route('privacy')" target="_blank" class="underline hover:text-slate-600">Privacybeleid</a>
+                        &middot;
+                        <a :href="route('data-deletion')" target="_blank" class="underline hover:text-slate-600">Gegevensverwijdering</a>
+                    </p>
+                    
                 </div>
             </form>
         </div>
