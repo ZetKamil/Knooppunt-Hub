@@ -129,8 +129,12 @@ class TenantController extends Controller
             'meta_ad_account_id' => $validated['meta_ad_account_id'] ?? null,
             'fb_page_id' => $validated['fb_page_id'] ?? null,
             'ga4_property_id' => $validated['ga4_property_id'] ?? null,
-            'werkenbij_config' => $validated['werkenbij_config'] ?? null,
         ]);
+
+        // Preserve existing werkenbij_config unless the form explicitly submitted an updated payload.
+        if (array_key_exists('werkenbij_config', $validated)) {
+            $tenant->werkenbij_config = $validated['werkenbij_config'];
+        }
 
         if (array_key_exists('is_active', $validated)) {
             $tenant->is_active = (bool) $validated['is_active'];

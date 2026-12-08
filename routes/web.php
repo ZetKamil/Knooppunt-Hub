@@ -75,6 +75,7 @@ Route::middleware(['auth', 'verified', 'superadmin'])->prefix('admin')->name('ad
     Route::get('/prospects', [ProspectController::class, 'index'])->name('prospects.index');
     Route::post('/prospects', [ProspectController::class, 'store'])->name('prospects.store');
     Route::patch('/prospects/{prospect}', [ProspectController::class, 'update'])->name('prospects.update');
+    Route::post('/prospects/{prospect}/audit', [ProspectController::class, 'audit'])->name('prospects.audit');
     Route::post('/prospects/{prospect}/convert', [ProspectController::class, 'convert'])->name('prospects.convert');
     Route::post('/prospects/import-csv', [ProspectController::class, 'importCsv'])->name('prospects.import');
     Route::get('/prospects/export-csv', [ProspectController::class, 'exportCsv'])->name('prospects.export');

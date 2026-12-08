@@ -97,6 +97,7 @@ class DashboardController extends Controller
             'kpis' => $this->buildKpis($from, $to, $selectedPlatform, $selectedCampaignId),
             'urgentLeads' => $urgentLeads,
             'chartSeries' => Inertia::defer(fn (): array => $this->buildChartSeries($from, $to, $selectedPlatform, $selectedCampaignId)),
+            'hasGa4' => $request->user()?->tenant?->ga4_property_id !== null || ($request->user()?->isSuperAdmin() ?? false),
             'analyticsSeries' => Inertia::defer(fn (): array => $this->buildAnalyticsSeries($from, $to)),
             'agencyUpdates' => Inertia::defer(fn (): array => $this->fetchAgencyUpdates()),
         ]);

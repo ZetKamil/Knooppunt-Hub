@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Admin;
 use App\Actions\Prospects\ConvertProspectToTenantAction;
 use App\Enums\ProspectStatus;
 use App\Http\Controllers\Controller;
+use App\Jobs\AuditProspectJob;
 use App\Models\Prospect;
 use DomainException;
 use Illuminate\Database\Eloquent\Collection;
@@ -47,6 +48,7 @@ class ProspectController extends Controller
                 'website_url',
                 'vdab_vacancy_url',
                 'status',
+                'ai_audit_summary',
                 'next_follow_up_at',
                 'notes',
             ])
@@ -108,6 +110,22 @@ class ProspectController extends Controller
         return redirect()
             ->route('admin.prospects.index')
             ->with('success', 'Prospect został dodany.');
+    }
+
+    /**
+     * Dispatch an asynchronous SSRF-hardened AI website audit for the prospect.
+     */
+    public function audit(Prospect $prospect): RedirectResponse
+    {
+        if (! $prospect->website_url) {
+            return redirect()->back()->withErrors(['audit' => 'Najpierw podaj adres WWW (website_url) firmy.']);
+        }
+
+        AuditProspectJob::dispatch($prospect->id);
+
+        return redirect()
+            ->back()
+            ->with('success', "Audyt AI dla {$prospect->company_name} został zakolejkowany.");
     }
 
     /**

@@ -11,6 +11,7 @@ const props = defineProps({
 
 const page = usePage();
 const step = ref(1);
+const step1Error = ref('');
 const questions = computed(() => props.tenant.config?.questions ?? []);
 const primaryColor = computed(() => props.tenant.config?.primary_color ?? '#1E40AF');
 
@@ -32,6 +33,16 @@ const form = useForm({
 const isSubmitted = computed(() => Boolean(page.props.flash?.submitted || form.wasSuccessful));
 
 function nextStep() {
+    step1Error.value = '';
+
+    for (let idx = 0; idx < questions.value.length; idx++) {
+        const answer = String(form.extra_data[`vraag_${idx + 1}`] ?? '').trim();
+        if (answer === '') {
+            step1Error.value = 'Gelieve eerst alle korte vragen te beantwoorden.';
+            return;
+        }
+    }
+
     if (step.value < 2) {
         step.value += 1;
     }
@@ -50,6 +61,12 @@ function submit() {
 
         <div class="mx-auto max-w-lg rounded-2xl bg-white p-6 shadow-md sm:p-8">
             <div class="mb-6 border-b border-slate-100 pb-4">
+                <img
+                    v-if="tenant.logo_path"
+                    :src="tenant.logo_path"
+                    :alt="tenant.name"
+                    class="mb-3 h-10 w-auto object-contain"
+                />
                 <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
                     Solliciteren zonder CV (60 sec)
                 </p>
@@ -82,6 +99,8 @@ function submit() {
                             placeholder="Jouw antwoord..."
                         />
                     </div>
+
+                    <p v-if="step1Error" class="text-xs font-medium text-red-600">{{ step1Error }}</p>
 
                     <button
                         type="button"

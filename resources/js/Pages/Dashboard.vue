@@ -35,6 +35,10 @@ const props = defineProps({
         type: Array,
         default: () => [],
     },
+    hasGa4: {
+        type: Boolean,
+        default: false,
+    },
     kpis: {
         type: Object,
         required: true,
@@ -308,7 +312,7 @@ function applyDashboardFilters(overrides = {}) {
                 </div>
 
              <!-- Deferred GA4 Website Traffic -->
-             <div class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-gray-100">
+             <div v-if="hasGa4" class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-gray-100">
                  <h3 class="text-base font-semibold text-gray-900">
                      Websiteverkeer (Google Analytics 4)
                  </h3>

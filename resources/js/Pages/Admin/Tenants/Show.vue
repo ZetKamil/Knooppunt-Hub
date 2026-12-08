@@ -35,12 +35,22 @@ const tenantForm = useForm({
     meta_ad_account_id: props.tenant.meta_ad_account_id ?? '',
     fb_page_id: props.tenant.fb_page_id ?? '',
     ga4_property_id: props.tenant.ga4_property_id ?? '',
+    werkenbij_config: {
+        job_title: props.tenant.werkenbij_config?.job_title ?? '',
+        primary_color: props.tenant.werkenbij_config?.primary_color ?? '#1E40AF',
+        questions: [
+            props.tenant.werkenbij_config?.questions?.[0] ?? '',
+            props.tenant.werkenbij_config?.questions?.[1] ?? '',
+            props.tenant.werkenbij_config?.questions?.[2] ?? '',
+        ],
+    },
     is_active: props.tenant.is_active,
 });
 
 const campaignForm = useForm({
     name: '',
     meta_campaign_id: '',
+    platform: 'meta',
     type: 'recruitment',
     status: 'active',
 });
@@ -60,7 +70,16 @@ const updateForm = useForm({
 });
 
 function saveTenant() {
-    tenantForm.patch(route('admin.tenants.update', props.tenant.id), { preserveScroll: true });
+    tenantForm
+        .transform((data) => ({
+            ...data,
+            werkenbij_config: {
+                job_title: data.werkenbij_config.job_title || null,
+                primary_color: data.werkenbij_config.primary_color || '#1E40AF',
+                questions: data.werkenbij_config.questions.map((q) => q.trim()).filter(Boolean),
+            },
+        }))
+        .patch(route('admin.tenants.update', props.tenant.id), { preserveScroll: true });
 }
 
 function rotateApiKey() {
@@ -213,6 +232,33 @@ function publishAgencyUpdate() {
                             <div>
                                 <label class="block text-xs font-medium text-gray-700">GA4 Property ID</label>
                                 <input v-model="tenantForm.ga4_property_id" type="text" class="mt-1 block w-full rounded-lg border-gray-300 text-sm" />
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 border-t border-gray-100 pt-4">
+                            <h4 class="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                                Werkenbij-pagina (/w/{{ tenant.slug }})
+                            </h4>
+                            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                <div>
+                                    <label class="block text-xs font-medium text-gray-700">Functietitel</label>
+                                    <input v-model="tenantForm.werkenbij_config.job_title" type="text" placeholder="Ervaren Dakwerker" class="mt-1 block w-full rounded-lg border-gray-300 text-sm" />
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-gray-700">Hoofdkleur (Hex)</label>
+                                    <input v-model="tenantForm.werkenbij_config.primary_color" type="text" placeholder="#1E40AF" class="mt-1 block w-full rounded-lg border-gray-300 text-sm" />
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="block text-xs font-medium text-gray-700">3 Kwalificatievragen</label>
+                                <input
+                                    v-for="idx in 3"
+                                    :key="idx"
+                                    v-model="tenantForm.werkenbij_config.questions[idx - 1]"
+                                    type="text"
+                                    :placeholder="`Vraag ${idx}...`"
+                                    class="block w-full rounded-lg border-gray-300 text-sm"
+                                />
                             </div>
                         </div>
 

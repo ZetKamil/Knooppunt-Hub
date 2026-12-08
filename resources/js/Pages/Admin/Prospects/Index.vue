@@ -1,8 +1,8 @@
 <script setup>
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import { Head, router, useForm } from '@inertiajs/vue3';
+import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import { reactive, ref, watch } from 'vue';
-import { Download, Phone, Plus, Upload, UserCheck } from '@lucide/vue';
+import { Download, Phone, Plus, Sparkles, Upload, UserCheck } from '@lucide/vue';
 
 const props = defineProps({
     prospects: {
@@ -54,6 +54,7 @@ const createForm = useForm({
     owner_name: '',
     phone: '',
     email: '',
+    website_url: '',
     vdab_vacancy_url: '',
     next_follow_up_at: '',
     notes: '',
@@ -63,19 +64,25 @@ const csvForm = useForm({
     file: null,
 });
 
-// Track inline quick-edit drafts per prospect ID without mutating prop objects directly.
-const drafts = reactive(
-    Object.fromEntries(
-        (props.prospects.data ?? []).map((p) => [
-            p.id,
-            {
-                status: p.status,
-                next_follow_up_at: p.next_follow_up_at ? String(p.next_follow_up_at).slice(0, 10) : '',
-                notes: p.notes ?? '',
-            },
-        ]),
-    ),
-);
+// Sync inline quick-edit drafts whenever paginated or filtered prospects change.
+const drafts = reactive({});
+
+function syncDrafts(items) {
+    for (const p of items ?? []) {
+        drafts[p.id] = {
+            status: p.status,
+            next_follow_up_at: p.next_follow_up_at ? String(p.next_follow_up_at).slice(0, 10) : '',
+            notes: p.notes ?? '',
+        };
+    }
+}
+
+syncDrafts(props.prospects.data);
+watch(() => props.prospects.data, syncDrafts, { deep: true });
+
+function runAiAudit(prospectId) {
+    router.post(route('admin.prospects.audit', prospectId), {}, { preserveScroll: true });
+}
 
 function submitCreate() {
     createForm.post(route('admin.prospects.store'), {
@@ -189,6 +196,7 @@ function convertProspect(prospect) {
                         <input v-model="createForm.owner_name" type="text" placeholder="Zaakvoerder (KBO)" class="rounded-lg border-gray-300 text-sm" />
                         <input v-model="createForm.phone" type="text" placeholder="Telefoon (+32...)" class="rounded-lg border-gray-300 text-sm" />
                         <input v-model="createForm.email" type="email" placeholder="E-mail" class="rounded-lg border-gray-300 text-sm" />
+                        <input v-model="createForm.website_url" type="url" placeholder="Website URL (https://...)" class="rounded-lg border-gray-300 text-sm" />
                         <input v-model="createForm.vdab_vacancy_url" type="url" placeholder="VDAB vacature URL" class="rounded-lg border-gray-300 text-sm" />
                         <input v-model="createForm.next_follow_up_at" type="date" class="rounded-lg border-gray-300 text-sm" />
                         <input v-model="createForm.notes" type="text" placeholder="Notities" class="rounded-lg border-gray-300 text-sm" />
@@ -232,6 +240,9 @@ function convertProspect(prospect) {
                                 <p class="mt-1 truncate text-xs text-gray-500">
                                     Zaakvoerder: {{ prospect.owner_name ?? '—' }} &middot; {{ prospect.email ?? 'geen e-mail' }}
                                 </p>
+                                <p v-if="prospect.ai_audit_summary" class="mt-1.5 rounded bg-amber-50 px-2.5 py-1 text-xs text-amber-900">
+                                    <strong>AI Audit:</strong> {{ prospect.ai_audit_summary }}
+                                </p>
                             </div>
 
                             <div class="flex flex-wrap items-center gap-2 xl:shrink-0 xl:flex-nowrap">
@@ -261,6 +272,16 @@ function convertProspect(prospect) {
                                 </button>
 
                                 <button
+                                    v-if="prospect.website_url"
+                                    type="button"
+                                    @click="runAiAudit(prospect.id)"
+                                    class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-xs font-semibold text-amber-800 hover:bg-amber-100"
+                                >
+                                    <Sparkles class="h-3.5 w-3.5" />
+                                    AI Audit
+                                </button>
+
+                                <button
                                     v-if="prospect.status !== 'converted'"
                                     type="button"
                                     @click="convertProspect(prospect)"
@@ -273,6 +294,31 @@ function convertProspect(prospect) {
                         </div>
                     </div>
                 </div>
+
+                <!-- Pagination -->
+                <nav v-if="prospects.links?.length > 3" aria-label="Paginatie" class="flex flex-wrap items-center gap-1.5">
+                    <template v-for="link in prospects.links" :key="link.label">
+                        <span
+                            v-if="!link.url"
+                            class="cursor-not-allowed rounded-lg border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-medium text-gray-400"
+                        >
+                            {{ link.label.replace('&laquo; Previous', '« Vorige').replace('Next &raquo;', 'Volgende »') }}
+                        </span>
+                        <Link
+                            v-else
+                            :href="link.url"
+                            preserve-scroll
+                            :class="[
+                                'rounded-lg border px-3 py-1.5 text-xs font-medium transition',
+                                link.active
+                                    ? 'border-indigo-600 bg-indigo-600 text-white shadow-sm'
+                                    : 'border-gray-200 bg-white text-gray-700 hover:bg-gray-50',
+                            ]"
+                        >
+                            {{ link.label.replace('&laquo; Previous', '« Vorige').replace('Next &raquo;', 'Volgende »') }}
+                        </Link>
+                    </template>
+                </nav>
             </div>
         </div>
     </AuthenticatedLayout>
