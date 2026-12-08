@@ -13,6 +13,8 @@ const page = usePage();
 const step = ref(1);
 const step1Error = ref('');
 const questions = computed(() => props.tenant.config?.questions ?? []);
+const chips = computed(() => props.tenant.config?.chips ?? []);
+const benefits = computed(() => props.tenant.config?.benefits ?? []);
 const primaryColor = computed(() => props.tenant.config?.primary_color ?? '#1E40AF');
 
 const initialAnswers = {};
@@ -71,9 +73,16 @@ function submit() {
                     Solliciteren zonder CV (60 sec)
                 </p>
                 <h1 class="mt-1 text-2xl font-bold text-slate-900">
-                    {{ tenant.config?.job_title ?? 'Nieuwe vacature' }}
+                    {{ tenant.config?.headline ?? tenant.config?.job_title ?? 'Nieuwe vacature' }}
                 </h1>
-                <p class="text-sm text-slate-600">{{ tenant.name }}</p>
+                <p class="text-sm text-slate-600">{{ tenant.config?.subheadline ?? tenant.name }}</p>
+
+                <ul v-if="benefits.length > 0" class="mt-3 space-y-1 rounded-xl bg-slate-50 p-3 text-xs text-slate-700">
+                    <li v-for="(benefit, idx) in benefits" :key="idx" class="flex items-start gap-2">
+                        <span class="font-bold text-emerald-600">✓</span>
+                        <span>{{ benefit }}</span>
+                    </li>
+                </ul>
             </div>
 
             <div v-if="isSubmitted" class="rounded-xl bg-emerald-50 p-6 text-center text-emerald-900">
@@ -88,9 +97,25 @@ function submit() {
                     <p class="text-sm font-medium text-slate-700">Stap 1 van 2 — Korte vragen</p>
 
                     <div v-for="(question, idx) in questions" :key="idx">
-                        <label class="mb-1 block text-sm font-medium text-slate-800">
+                        <label class="mb-1.5 block text-sm font-medium text-slate-800">
                             {{ question }}
                         </label>
+                        <div v-if="chips[idx]?.length" class="mb-2 flex flex-wrap gap-1.5">
+                            <button
+                                v-for="chip in chips[idx]"
+                                :key="chip"
+                                type="button"
+                                @click="form.extra_data[`vraag_${idx + 1}`] = chip"
+                                :class="[
+                                    'rounded-lg border px-3 py-1.5 text-xs font-medium transition',
+                                    form.extra_data[`vraag_${idx + 1}`] === chip
+                                        ? 'border-indigo-600 bg-indigo-50 text-indigo-700'
+                                        : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50',
+                                ]"
+                            >
+                                {{ chip }}
+                            </button>
+                        </div>
                         <input
                             v-model="form.extra_data[`vraag_${idx + 1}`]"
                             type="text"

@@ -8,6 +8,7 @@ use App\Actions\Prospects\ConvertProspectToTenantAction;
 use App\Enums\ProspectStatus;
 use App\Http\Controllers\Controller;
 use App\Jobs\AuditProspectJob;
+use App\Models\NicheBlueprint;
 use App\Models\Prospect;
 use DomainException;
 use Illuminate\Database\Eloquent\Collection;
@@ -48,6 +49,8 @@ class ProspectController extends Controller
                 'website_url',
                 'vdab_vacancy_url',
                 'status',
+                'pitch_token',
+                'niche_blueprint_id',
                 'ai_audit_summary',
                 'next_follow_up_at',
                 'notes',
@@ -79,6 +82,11 @@ class ProspectController extends Controller
                 'value' => $s->value,
                 'label' => $s->label(),
             ])->all(),
+            'blueprints' => NicheBlueprint::query()
+                ->select(['id', 'name'])
+                ->where('is_active', true)
+                ->orderBy('name')
+                ->get(),
         ]);
     }
 

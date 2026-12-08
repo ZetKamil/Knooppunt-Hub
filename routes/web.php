@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\ProspectController;
+use App\Http\Controllers\Admin\ProspectPitchController;
 use App\Http\Controllers\Admin\TenantController as AdminTenantController;
 use App\Http\Controllers\Admin\TenantOperationsController;
 use App\Http\Controllers\Client\DashboardController;
@@ -8,6 +9,7 @@ use App\Http\Controllers\Client\LeadController as ClientLeadController;
 use App\Http\Controllers\Client\ReportScheduleController;
 use App\Http\Controllers\Magic\MagicLeadController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Public\ProspectDemoController;
 use App\Http\Controllers\Public\WerkenbijController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
@@ -39,6 +41,12 @@ Route::post('/w/{tenant:slug}', [WerkenbijController::class, 'store'])
 
 Route::get('/privacy', fn () => Inertia::render('Public/Privacy'))->name('privacy');
 Route::get('/data-deletion', fn () => Inertia::render('Public/DataDeletion'))->name('data-deletion');
+
+Route::get('/demo/{prospect:pitch_token}', [ProspectDemoController::class, 'show'])->name('demo.show');
+Route::post('/demo/{prospect:pitch_token}/simulate', [ProspectDemoController::class, 'simulate'])
+    ->middleware('throttle:20,1')
+    ->name('demo.simulate');
+
 
 Route::middleware(['signed', 'throttle:60,1'])->group(function () {
     Route::get('/magic/leads/{lead}', [MagicLeadController::class, 'show'])->name('leads.magic-link');
@@ -79,6 +87,7 @@ Route::middleware(['auth', 'verified', 'superadmin'])->prefix('admin')->name('ad
     Route::post('/prospects/{prospect}/convert', [ProspectController::class, 'convert'])->name('prospects.convert');
     Route::post('/prospects/import-csv', [ProspectController::class, 'importCsv'])->name('prospects.import');
     Route::get('/prospects/export-csv', [ProspectController::class, 'exportCsv'])->name('prospects.export');
+    Route::post('/prospects/{prospect}/pitch', ProspectPitchController::class)->name('prospects.pitch');
 });
 
 require __DIR__.'/auth.php';

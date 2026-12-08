@@ -2,7 +2,7 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import { reactive, ref, watch } from 'vue';
-import { Download, Phone, Plus, Sparkles, Upload, UserCheck } from '@lucide/vue';
+import { Download, ExternalLink, Phone, Plus, Presentation, Sparkles, Upload, UserCheck } from '@lucide/vue';
 
 const props = defineProps({
     prospects: {
@@ -16,6 +16,10 @@ const props = defineProps({
     statuses: {
         type: Array,
         required: true,
+    },
+    blueprints: {
+        type: Array,
+        default: () => [],
     },
 });
 
@@ -82,6 +86,10 @@ watch(() => props.prospects.data, syncDrafts, { deep: true });
 
 function runAiAudit(prospectId) {
     router.post(route('admin.prospects.audit', prospectId), {}, { preserveScroll: true });
+}
+
+function generatePitch(prospectId) {
+    router.post(route('admin.prospects.pitch', prospectId), {}, { preserveScroll: true });
 }
 
 function submitCreate() {
@@ -182,6 +190,23 @@ function convertProspect(prospect) {
                 <div v-if="$page.props.flash?.success" class="rounded-lg bg-emerald-50 p-3 text-sm font-medium text-emerald-800">
                     {{ $page.props.flash.success }}
                 </div>
+                <div
+                    v-if="$page.props.flash?.generated_pitch"
+                    class="flex flex-col gap-2 rounded-xl border border-indigo-200 bg-indigo-50 p-4 text-sm text-indigo-950 sm:flex-row sm:items-center sm:justify-between"
+                >
+                    <div>
+                        <p class="font-semibold">Demo klaar voor {{ $page.props.flash.generated_pitch.company_name }}:</p>
+                        <p class="font-mono text-xs text-indigo-700">{{ $page.props.flash.generated_pitch.url }}</p>
+                    </div>
+                    <a
+                        :href="$page.props.flash.generated_pitch.url"
+                        target="_blank"
+                        class="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
+                    >
+                        <ExternalLink class="h-3.5 w-3.5" />
+                        Open Demo
+                    </a>
+                </div>
                 <div v-if="$page.props.errors?.convert" class="rounded-lg bg-rose-50 p-3 text-sm font-medium text-rose-800">
                     {{ $page.props.errors.convert }}
                 </div>
@@ -270,6 +295,24 @@ function convertProspect(prospect) {
                                 >
                                     Opslaan
                                 </button>
+
+                                <button
+                                    type="button"
+                                    @click="generatePitch(prospect.id)"
+                                    class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-indigo-300 bg-indigo-50 px-2.5 py-1.5 text-xs font-semibold text-indigo-800 hover:bg-indigo-100"
+                                >
+                                    <Presentation class="h-3.5 w-3.5" />
+                                    Demo
+                                </button>
+
+                                <a
+                                    v-if="prospect.pitch_token"
+                                    :href="route('demo.show', prospect.pitch_token)"
+                                    target="_blank"
+                                    class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50"
+                                >
+                                    <ExternalLink class="h-3.5 w-3.5" />
+                                </a>
 
                                 <button
                                     v-if="prospect.website_url"
