@@ -402,7 +402,7 @@ export const CONTACT_COPY = {
     headingLine1: '15 minuten aan tafel of aan de lijn.',
     headingLine2: 'Geen verkooppraatje.',
     paragraph:
-        'We bekijken samen welke vacatures vandaag openstaan in uw regio, wat dat u nu kost aan interim of gemiste werven, en tonen op uw eigen gsm hoe een kandidaat direct binnenkomt.',
+        'We bekijken samen welke vacatures vandaag openstaan in uw regio, wat dat u nu kost aan interim of gemiste werven, en tonen u live hoe het portaal en de werkenbij-pagina werken.',
     secondaryCtaLabel: 'Bel rechtstreeks',
     emailCopyLabel: 'Kopieer e-mailadres',
     emailCopiedLabel: 'E-mail gekopieerd',
@@ -436,8 +436,8 @@ export const CONTACT_COPY = {
         },
         {
             code: '02',
-            title: 'Live sms-test op uw eigen gsm',
-            detail: 'U ziet meteen hoe een aanvraag zonder cv en een directe link naar het dossier op uw eigen toestel binnenkomen.',
+            title: 'Korte demo van portaal en aanvraagstroom',
+            detail: 'We tonen u op uw scherm hoe een kandidaat zonder cv reageert en hoe u alle aanvragen en uitgaven in één portaal opvolgt.',
         },
         {
             code: '03',
