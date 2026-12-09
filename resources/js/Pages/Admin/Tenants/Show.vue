@@ -106,6 +106,23 @@ const assetForm = useForm({
     external_url: '',
 });
 
+const dbrForm = useForm({
+    file: null,
+    gdpr_legal_basis_confirmed: false,
+});
+
+function submitDbrImport() {
+    if (!dbrForm.file) {
+        return;
+    }
+
+    dbrForm.post(route('admin.tenants.dbr-import', props.tenant.id), {
+        forceFormData: true,
+        preserveScroll: true,
+        onSuccess: () => dbrForm.reset(),
+    });
+}
+
 function applyBlueprint() {
     blueprintForm.post(route('admin.tenants.apply-blueprint', props.tenant.id), { preserveScroll: true });
 }
@@ -566,6 +583,32 @@ Body:
                     <textarea v-model="updateForm.description" rows="2" required placeholder="Korte toelichting voor de klant..." class="w-full rounded-lg border-gray-300 text-sm" />
                     <button type="submit" class="rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700">
                         Update publiceren
+                    </button>
+                </form>
+
+                <!-- Day-1 Quick Win: Database Reactivation (DBR) -->
+                <form @submit.prevent="submitDbrImport" class="space-y-4 rounded-xl border border-emerald-100 bg-white p-6 shadow-sm">
+                    <div>
+                        <h3 class="text-base font-semibold text-gray-900">Day-1 Quick Win: Oude kandidaten heractiveren (CSV)</h3>
+                        <p class="text-xs text-gray-500">
+                            CSV-formaat: <code>full_name,email</code> (max. 200 rijen). Stuur een directe uitnodiging naar /w/{{ tenant.slug }} zonder de CRM-statistieken te vervuilen.
+                        </p>
+                    </div>
+                    <input
+                        type="file"
+                        accept=".csv,.txt"
+                        @change="dbrForm.file = $event.target.files?.[0] ?? null"
+                        class="block w-full text-xs text-gray-600"
+                    />
+                    <label class="flex items-start gap-2 text-xs text-gray-700">
+                        <input v-model="dbrForm.gdpr_legal_basis_confirmed" type="checkbox" class="mt-0.5 rounded border-gray-300 text-emerald-600" />
+                        <span>Ik bevestig dat deze kandidaten rechtsgeldige toestemming gaven voor hernieuwd contact (AVG/GDPR).</span>
+                    </label>
+                    <p v-if="dbrForm.errors.gdpr_legal_basis_confirmed" class="text-xs text-rose-600">
+                        {{ dbrForm.errors.gdpr_legal_basis_confirmed }}
+                    </p>
+                    <button type="submit" :disabled="dbrForm.processing || !dbrForm.file" class="rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-50">
+                        {{ dbrForm.processing ? 'Bezig met inplannen...' : 'Heractivatie inplannen' }}
                     </button>
                 </form>
             </div>

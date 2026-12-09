@@ -92,6 +92,7 @@ Route::middleware(['auth', 'verified', 'superadmin'])->prefix('admin')->name('ad
 
     Route::post('/tenants/{tenant}/apply-blueprint', [TenantFulfillmentController::class, 'applyBlueprint'])->name('tenants.apply-blueprint');
     Route::post('/tenants/{tenant}/assets', [TenantFulfillmentController::class, 'storeAsset'])->name('tenants.assets.store');
+    Route::post('/tenants/{tenant}/dbr-import', [TenantFulfillmentController::class, 'importDbr'])->name('tenants.dbr-import');
     Route::patch('/tenants/{tenant}/tasks/{task}', [TenantFulfillmentController::class, 'updateTask'])
         ->scopeBindings()
         ->name('tenants.tasks.update');
