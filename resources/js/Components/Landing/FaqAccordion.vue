@@ -1,35 +1,9 @@
 <script setup>
 import { ref } from 'vue';
 import { ChevronDown } from '@lucide/vue';
+import { FAQ_COPY } from '@/Data/landingCopy';
 
 const openIndex = ref(0);
-
-const faqs = [
-    {
-        question: 'Werkt Meta Ads echt voor dakwerkers, metselaars en chauffeurs C/CE?',
-        answer: 'Ja. Werkende vakmensen en chauffeurs zitten overdag op de werf of in de camion. Ze scrollen ’s avonds door Facebook en Instagram, niet door VDAB of Indeed. Met lokale campagnes bereiken we precies die passieve kandidaten.',
-    },
-    {
-        question: 'Krijg ik geen sollicitanten zonder de juiste attesten of rijbewijs?',
-        answer: 'Elke kandidaat doorloopt eerst ons mobiele formulier met gerichte vragen (bijvoorbeeld rijbewijs C/CE, Code 95, VCA of woonplaats). Zo ziet u meteen wie voldoet voor u terugbelt.',
-    },
-    {
-        question: 'Waarom werken jullie niet met een 6-maandencontract zoals andere bureaus?',
-        answer: 'Een systeem dat werkt heeft geen langdurige lock-in nodig. Na de opstart kan u maandelijks flexibel opzeggen zonder wurgcontract.',
-    },
-    {
-        question: 'Hoe werkt het advertentiebudget bij Meta?',
-        answer: 'U koppelt uw eigen betaalkaart in uw Meta Business Manager. Het mediabudget gaat rechtstreeks naar Meta — wij nemen geen marge op uw advertentiebudget.',
-    },
-    {
-        question: 'Is het systeem volledig in orde met de Belgische AVG/GDPR en Meta Lead Ads?',
-        answer: 'Ja. Kandidaten geven expliciete toestemming bij het indienen, gegevens worden automatisch gewist na 30 dagen bij afwijzing (tenzij gekozen voor de wervingsreserve van 6–12 maanden), en Meta Lead Ads-synchronisatie verloopt via een beveiligde koppeling.',
-    },
-    {
-        question: 'Hoe snel kunnen we live gaan?',
-        answer: 'Na onze kennismaking van 15 minuten en een korte briefing staan uw wervingspagina, sms-meldingen en eerste advertenties binnen enkele werkdagen live.',
-    },
-];
 
 const toggle = (index) => {
     openIndex.value = openIndex.value === index ? null : index;
@@ -42,20 +16,19 @@ const toggle = (index) => {
             <div class="grid gap-12 lg:grid-cols-12 lg:items-start">
                 <div class="lg:sticky lg:top-28 lg:col-span-5">
                     <div class="flex items-center gap-2.5 text-xs font-medium uppercase tracking-widest text-[#5A5955]">
-                        <span class="font-mono text-xs tabular-nums text-[#D9481E]">06</span>
-                        <span>Vragen</span>
+                        <span class="font-mono text-xs tabular-nums text-[#D9481E]">{{ FAQ_COPY.code }}</span>
+                        <span>{{ FAQ_COPY.eyebrow }}</span>
                     </div>
                     <h2 class="mt-4 font-display text-3xl font-medium leading-[1.06] tracking-[-0.03em] text-[#111214] sm:text-5xl">
-                        Veelgestelde
-                        <span class="block font-serif font-normal italic text-[#5A5955]">vragen.</span>
+                        {{ FAQ_COPY.heading }}
                     </h2>
                     <p class="mt-4 max-w-sm text-base leading-relaxed text-[#5A5955]">
-                        Duidelijke antwoorden over onze werkwijze, mediabudget en AVG-regels.
+                        {{ FAQ_COPY.subtitle }}
                     </p>
                 </div>
 
                 <div class="divide-y divide-[var(--line-hairline)] border-y border-[var(--line-hairline)] lg:col-span-7">
-                    <div v-for="(item, index) in faqs" :key="item.question">
+                    <div v-for="(item, index) in FAQ_COPY.items" :key="item.question">
                         <button
                             type="button"
                             class="flex w-full items-center justify-between gap-6 py-6 text-left"

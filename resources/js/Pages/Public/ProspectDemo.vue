@@ -50,7 +50,7 @@ const monthsOpen = ref(6);
 
 const DIRECT_EMPLOYER_MULTIPLIER = 1.70;
 const HOURS_PER_MONTH = 160;
-const KNOOPPUNT_MONTHLY_FEE = 850;
+const KNOOPPUNT_MONTHLY_FEE = 950;
 
 const monthlyExtraInterimCost = computed(() => {
     const diffPerHour = Math.max(0, interimMultiplier.value - DIRECT_EMPLOYER_MULTIPLIER) * hourlyWageEur.value;
@@ -295,7 +295,7 @@ function formatEuro(amount) {
                     </div>
 
                     <div class="mt-6 rounded-xl bg-emerald-500/10 p-4 text-xs text-emerald-200 ring-1 ring-emerald-500/30">
-                        Uw Knooppunt Hub-abonnement (€ 850/maand) is al terugverdiend in <strong>{{ paybackWeeks }}</strong> zodra u rechtstreeks aanwerft zonder interimkantoor.
+                        Uw Knooppunt Hub-abonnement (€ 950/maand) is al terugverdiend in <strong>{{ paybackWeeks }}</strong> zodra u rechtstreeks aanwerft zonder interimkantoor.
                     </div>
                 </div>
             </div>

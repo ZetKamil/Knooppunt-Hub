@@ -1,6 +1,7 @@
 <script setup>
 import { Link } from '@inertiajs/vue3';
 import BrandLogo from '@/Components/BrandLogo.vue';
+import { FOOTER_COPY } from '@/Data/landingCopy';
 
 defineProps({
     agency: {
@@ -17,7 +18,7 @@ defineProps({
                 <div class="md:col-span-5">
                     <BrandLogo variant="dark" :brand-name="agency.brand_name" />
                     <p class="mt-4 max-w-sm text-sm leading-relaxed text-[#A1A19D]">
-                        Directe wervingsmarketing en Speed-to-Lead infrastructuur voor bouw-, techniek- en transportbedrijven in West-Vlaanderen en Vlaanderen.
+                        {{ FOOTER_COPY.description }}
                     </p>
                     <p class="mt-4 text-sm font-medium text-[#F3F1EC]">
                         {{ agency.city }}
@@ -26,7 +27,7 @@ defineProps({
 
                 <div class="md:col-span-4">
                     <h2 class="text-xs font-medium uppercase tracking-widest text-[#A1A19D]">
-                        Bedrijfsgegevens
+                        {{ FOOTER_COPY.detailsHeading }}
                     </h2>
                     <dl class="mt-4 space-y-2 text-sm text-[#A1A19D]">
                         <div>
@@ -55,7 +56,7 @@ defineProps({
 
                 <div class="md:col-span-3">
                     <h2 class="text-xs font-medium uppercase tracking-widest text-[#A1A19D]">
-                        Contact &amp; Compliance
+                        {{ FOOTER_COPY.contactHeading }}
                     </h2>
                     <ul class="mt-4 space-y-2.5 text-sm">
                         <li>
@@ -79,7 +80,7 @@ defineProps({
                                 :href="route('privacy')"
                                 class="text-[#A1A19D] underline decoration-white/20 underline-offset-4 transition-colors hover:text-[#F3F1EC]"
                             >
-                                Privacyverklaring
+                                {{ FOOTER_COPY.privacyLabel }}
                             </Link>
                         </li>
                         <li>
@@ -87,7 +88,7 @@ defineProps({
                                 :href="route('data-deletion')"
                                 class="text-[#A1A19D] underline decoration-white/20 underline-offset-4 transition-colors hover:text-[#F3F1EC]"
                             >
-                                Gegevensverwijdering
+                                {{ FOOTER_COPY.dataDeletionLabel }}
                             </Link>
                         </li>
                     </ul>
@@ -96,7 +97,7 @@ defineProps({
 
             <div class="mt-12 border-t border-white/10 pt-8">
                 <p class="text-sm text-[#A1A19D]">
-                    &copy; <span class="font-mono text-xs tabular-nums">{{ new Date().getFullYear() }}</span> {{ agency.legal_name }}. Alle rechten voorbehouden.
+                    &copy; <span class="font-mono text-xs tabular-nums">{{ new Date().getFullYear() }}</span> {{ agency.legal_name }}. {{ FOOTER_COPY.rightsLabel }}
                 </p>
             </div>
         </div>

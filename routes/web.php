@@ -28,7 +28,6 @@ Route::get('/', function () {
             'vat_number' => config('knooppunt.vat_number'),
             'rpr_city' => config('knooppunt.rpr_city'),
             'city' => config('knooppunt.city'),
-            'founder_name' => config('knooppunt.founder_name'),
             'contact_email' => config('knooppunt.contact_email'),
             'privacy_email' => config('knooppunt.privacy_email'),
             'contact_phone' => config('knooppunt.contact_phone'),

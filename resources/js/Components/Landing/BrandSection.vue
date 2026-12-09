@@ -1,21 +1,5 @@
 <script setup>
-const pillars = [
-    {
-        code: '01',
-        title: 'Lokale focus',
-        description: 'West-Vlaanderen: bouw, techniek & transport',
-    },
-    {
-        code: '02',
-        title: 'Eigen technologie',
-        description: 'Zero-CV funnel + direct portaal, geen spreadsheets',
-    },
-    {
-        code: '03',
-        title: 'Volledige transparantie',
-        description: 'Geen 6 maanden lock-in, ad-budget op eigen kaart',
-    },
-];
+import { BRAND_COPY } from '@/Data/landingCopy';
 </script>
 
 <template>
@@ -24,31 +8,31 @@ const pillars = [
             <div class="grid gap-12 lg:grid-cols-12 lg:items-start">
                 <div class="lg:col-span-6">
                     <div class="flex items-center gap-2.5 text-xs font-medium uppercase tracking-widest text-[#5A5955]">
-                        <span class="font-mono text-xs tabular-nums text-[#D9481E]">01</span>
-                        <span>Knooppunt Hub</span>
+                        <span class="font-mono text-xs tabular-nums text-[#D9481E]">{{ BRAND_COPY.code }}</span>
+                        <span>{{ BRAND_COPY.eyebrow }}</span>
                     </div>
 
                     <h2 class="mt-4 font-display text-3xl font-medium leading-[1.05] tracking-[-0.03em] text-[#111214] sm:text-5xl">
-                        Gebouwd voor de werf en de weg.
-                        <span class="block font-serif font-normal italic text-[#5A5955]">
-                            Niet voor HR-bureaus.
+                        {{ BRAND_COPY.headingLine1 }}
+                        <span class="block font-serif font-normal italic tracking-[-0.015em] text-[#5A5955]">
+                            {{ BRAND_COPY.headingLine2 }}
                         </span>
                     </h2>
                 </div>
 
                 <div class="space-y-5 lg:col-span-6 lg:pt-8">
                     <p class="text-base leading-relaxed text-[#111214] sm:text-lg">
-                        Knooppunt Hub is opgezet voor Vlaamse KMO’s in de bouw, techniek en het transport die vaste mensen zoeken zonder uitzendkantoren te blijven betalen.
+                        {{ BRAND_COPY.paragraphs[0] }}
                     </p>
                     <p class="text-base leading-relaxed text-[#5A5955]">
-                        We combineren gerichte lokale Meta-campagnes met onze eigen technologie: een mobiele pre-kwalificatie zonder pdf-cv en een directe sms-koppeling naar uw gsm en portaal.
+                        {{ BRAND_COPY.paragraphs[1] }}
                     </p>
                 </div>
             </div>
 
             <div class="mt-16 grid divide-y divide-[var(--line-hairline)] border-y border-[var(--line-hairline)] lg:grid-cols-3 lg:divide-x lg:divide-y-0">
                 <div
-                    v-for="pillar in pillars"
+                    v-for="pillar in BRAND_COPY.pillars"
                     :key="pillar.code"
                     class="py-7 lg:px-8 lg:first:pl-0 lg:last:pr-0"
                 >

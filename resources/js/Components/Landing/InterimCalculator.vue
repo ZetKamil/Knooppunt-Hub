@@ -1,54 +1,61 @@
 <script setup>
 import { computed, ref } from 'vue';
-
-const sectors = [
-    {
-        id: 'bouw',
-        label: 'Bouw & Techniek (PC 124)',
-        interimMultiplier: 2.05,
-        directMultiplier: 1.70,
-    },
-    {
-        id: 'transport',
-        label: 'Transport C/CE (PC 140.03)',
-        interimMultiplier: 2.10,
-        directMultiplier: 1.70,
-    },
-];
+import { CALCULATOR_COPY } from '@/Data/landingCopy';
 
 const selectedSectorId = ref('bouw');
-const hiresCount = ref(2);
-const hourlyWage = ref(16);
+const hourlyWage = ref(CALCULATOR_COPY.sliders.hourlyWage.defaultValue);
+const workers = ref(CALCULATOR_COPY.sliders.workers.defaultValue);
+const months = ref(CALCULATOR_COPY.sliders.months.defaultValue);
 
 const activeSector = computed(
-    () => sectors.find((sector) => sector.id === selectedSectorId.value) ?? sectors[0],
+    () =>
+        CALCULATOR_COPY.sectors.find((sector) => sector.id === selectedSectorId.value) ??
+        CALCULATOR_COPY.sectors[0],
 );
 
-const monthlyHoursPerHire = 160;
-const estimatedAdBudget = 500;
-
-const monthlyInterimCost = computed(() =>
-    Math.round(hiresCount.value * hourlyWage.value * monthlyHoursPerHire * activeSector.value.interimMultiplier),
+const monthlyGrossPerWorker = computed(
+    () => hourlyWage.value * CALCULATOR_COPY.constants.monthlyHoursPerWorker,
 );
 
-const monthlyDirectWageCost = computed(() =>
-    Math.round(hiresCount.value * hourlyWage.value * monthlyHoursPerHire * activeSector.value.directMultiplier),
+const totalDirectWageCost = computed(() =>
+    Math.round(
+        workers.value *
+            months.value *
+            (monthlyGrossPerWorker.value * CALCULATOR_COPY.constants.directEmployerMultiplier),
+    ),
 );
 
-const monthlyDirectTotalCost = computed(() =>
-    monthlyDirectWageCost.value + estimatedAdBudget,
+const totalInterimCost = computed(() =>
+    Math.round(
+        workers.value *
+            months.value *
+            (monthlyGrossPerWorker.value * activeSector.value.interimMultiplier),
+    ),
 );
 
-const sixMonthSavings = computed(() =>
-    Math.max(0, (monthlyInterimCost.value - monthlyDirectTotalCost.value) * 6),
+const knooppuntCampaignCost = computed(() =>
+    Math.round(
+        workers.value *
+            CALCULATOR_COPY.constants.campaignMonthsPerWorker *
+            (CALCULATOR_COPY.constants.monthlyAgencyFeeEur +
+                CALCULATOR_COPY.constants.monthlyMetaBudgetEur),
+    ),
+);
+
+const totalKnooppuntCost = computed(
+    () => totalDirectWageCost.value + knooppuntCampaignCost.value,
+);
+
+const netSaving = computed(() =>
+    Math.max(0, totalInterimCost.value - totalKnooppuntCost.value),
 );
 
 const directRatioPercent = computed(() => {
-    if (monthlyInterimCost.value <= 0) {
+    if (totalInterimCost.value <= 0) {
         return 0;
     }
 
-    return Math.min(100, Math.round((monthlyDirectTotalCost.value / monthlyInterimCost.value) * 100));
+    return Math.min(100, Math.round((totalKnooppuntCost.value / totalInterimCost.value) * 100));
 });
 
 const formatEuro = (value) =>
@@ -56,6 +63,14 @@ const formatEuro = (value) =>
         style: 'currency',
         currency: 'EUR',
         maximumFractionDigits: 0,
+    }).format(value);
+
+const formatRate = (value) =>
+    new Intl.NumberFormat('nl-BE', {
+        style: 'currency',
+        currency: 'EUR',
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
     }).format(value);
 </script>
 
@@ -67,25 +82,28 @@ const formatEuro = (value) =>
                     <!-- Lewa kolumna: przełączniki i suwaki -->
                     <div class="lg:col-span-5">
                         <div class="flex items-center gap-2.5 text-xs font-medium uppercase tracking-widest text-[#5A5955]">
-                            <span class="font-mono text-xs tabular-nums text-[#D9481E]">04</span>
-                            <span>Rekenvoorbeeld</span>
+                            <span class="font-mono text-xs tabular-nums text-[#D9481E]">{{ CALCULATOR_COPY.code }}</span>
+                            <span>{{ CALCULATOR_COPY.eyebrow }}</span>
                         </div>
 
                         <h2 class="mt-4 font-display text-3xl font-medium leading-[1.08] tracking-[-0.03em] text-[#111214] sm:text-4xl">
-                            Wat kost een uitzendkantoor u over <span class="font-mono tabular-nums">6</span> maanden?
+                            {{ CALCULATOR_COPY.headingLine1 }}
+                            <span class="font-serif font-normal italic tracking-[-0.015em] text-[#5A5955]">
+                                {{ CALCULATOR_COPY.headingLine2 }}
+                            </span>
                         </h2>
 
                         <p class="mt-4 text-base leading-relaxed text-[#5A5955]">
-                            Vergelijk de maandelijkse loonkost via een klassiek interimkantoor met rechtstreekse aanwerving.
+                            {{ CALCULATOR_COPY.description }}
                         </p>
 
                         <div class="mt-8">
                             <span class="block text-sm font-medium text-[#111214]">
-                                Sector kiezen
+                                {{ CALCULATOR_COPY.sectorLabel }}
                             </span>
                             <div class="mt-3 flex flex-wrap gap-2.5">
                                 <button
-                                    v-for="sector in sectors"
+                                    v-for="sector in CALCULATOR_COPY.sectors"
                                     :key="sector.id"
                                     type="button"
                                     class="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium transition-colors"
@@ -107,20 +125,44 @@ const formatEuro = (value) =>
                         <div class="mt-8 space-y-6 border-t border-[var(--line-hairline)] pt-6">
                             <div>
                                 <div class="flex items-center justify-between text-sm">
-                                    <label for="calc-hires" class="font-medium text-[#111214]">
-                                        Aantal gezochte medewerkers
+                                    <label for="calc-wage" class="font-medium text-[#111214]">
+                                        {{ CALCULATOR_COPY.sliders.hourlyWage.label }}
                                     </label>
                                     <span class="font-mono text-sm font-medium tabular-nums text-[#D9481E]">
-                                        {{ hiresCount }}
+                                        {{ formatRate(hourlyWage) }}
                                     </span>
                                 </div>
                                 <input
-                                    id="calc-hires"
-                                    v-model.number="hiresCount"
+                                    id="calc-wage"
+                                    v-model.number="hourlyWage"
                                     type="range"
-                                    min="1"
-                                    max="5"
-                                    step="1"
+                                    :min="CALCULATOR_COPY.sliders.hourlyWage.min"
+                                    :max="CALCULATOR_COPY.sliders.hourlyWage.max"
+                                    :step="CALCULATOR_COPY.sliders.hourlyWage.step"
+                                    class="editorial-slider mt-3 w-full cursor-pointer"
+                                />
+                                <div class="mt-1.5 flex justify-between font-mono text-xs tabular-nums text-[#5A5955]">
+                                    <span>€ 18,00</span>
+                                    <span>€ 25,00</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex items-center justify-between text-sm">
+                                    <label for="calc-workers" class="font-medium text-[#111214]">
+                                        {{ CALCULATOR_COPY.sliders.workers.label }}
+                                    </label>
+                                    <span class="font-mono text-sm font-medium tabular-nums text-[#D9481E]">
+                                        {{ workers }}
+                                    </span>
+                                </div>
+                                <input
+                                    id="calc-workers"
+                                    v-model.number="workers"
+                                    type="range"
+                                    :min="CALCULATOR_COPY.sliders.workers.min"
+                                    :max="CALCULATOR_COPY.sliders.workers.max"
+                                    :step="CALCULATOR_COPY.sliders.workers.step"
                                     class="editorial-slider mt-3 w-full cursor-pointer"
                                 />
                                 <div class="mt-1.5 flex justify-between font-mono text-xs tabular-nums text-[#5A5955]">
@@ -131,73 +173,72 @@ const formatEuro = (value) =>
 
                             <div>
                                 <div class="flex items-center justify-between text-sm">
-                                    <label for="calc-wage" class="font-medium text-[#111214]">
-                                        Brutouurloon
+                                    <label for="calc-months" class="font-medium text-[#111214]">
+                                        {{ CALCULATOR_COPY.sliders.months.label }}
                                     </label>
                                     <span class="font-mono text-sm font-medium tabular-nums text-[#D9481E]">
-                                        €{{ hourlyWage }}
+                                        {{ months }} maanden
                                     </span>
                                 </div>
                                 <input
-                                    id="calc-wage"
-                                    v-model.number="hourlyWage"
+                                    id="calc-months"
+                                    v-model.number="months"
                                     type="range"
-                                    min="15"
-                                    max="24"
-                                    step="1"
+                                    :min="CALCULATOR_COPY.sliders.months.min"
+                                    :max="CALCULATOR_COPY.sliders.months.max"
+                                    :step="CALCULATOR_COPY.sliders.months.step"
                                     class="editorial-slider mt-3 w-full cursor-pointer"
                                 />
                                 <div class="mt-1.5 flex justify-between font-mono text-xs tabular-nums text-[#5A5955]">
-                                    <span>€15</span>
-                                    <span>€24</span>
+                                    <span>6 maanden</span>
+                                    <span>12 maanden</span>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Prawa kolumna: monumentalne liczby i pasek porównawczy -->
+                    <!-- Prawa kolumna: monumentalne liczby i pasek porównawczy na liniach 1px -->
                     <div class="flex flex-col justify-between gap-8 border-t border-[var(--line-hairline)] pt-8 lg:col-span-7 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
                         <div>
                             <p class="text-sm font-medium text-[#5A5955]">
-                                Geschatte besparing na <span class="font-mono text-xs tabular-nums text-[#111214]">6</span> maanden
+                                {{ CALCULATOR_COPY.results.netSavingLabel }}
+                                (<span class="font-mono text-xs tabular-nums text-[#111214]">{{ months }}</span> maanden ·
+                                <span class="font-mono text-xs tabular-nums text-[#111214]">{{ workers }}</span> functies)
                             </p>
                             <p class="mt-2 font-mono text-5xl font-medium tracking-tight tabular-nums text-[#111214] lg:text-6xl">
-                                {{ formatEuro(sixMonthSavings) }}
-                            </p>
-                            <p class="mt-2 text-sm text-[#5A5955]">
-                                Uw nieuwe vakmensen blijven rechtstreeks op uw eigen loonlijst.
+                                {{ formatEuro(netSaving) }}
                             </p>
                         </div>
 
                         <div class="grid divide-y divide-[var(--line-hairline)] border-y border-[var(--line-hairline)] sm:grid-cols-2 sm:divide-x sm:divide-y-0">
                             <div class="py-6 sm:pr-6">
                                 <p class="text-sm font-medium text-[#5A5955]">
-                                    Via klassiek interim
+                                    {{ CALCULATOR_COPY.results.interimColumnTitle }}
                                 </p>
                                 <p class="mt-1.5 font-mono text-2xl font-medium tabular-nums text-[#111214] sm:text-3xl">
-                                    {{ formatEuro(monthlyInterimCost) }}
+                                    {{ formatEuro(totalInterimCost) }}
                                 </p>
                                 <p class="mt-1 text-sm text-[#5A5955]">
-                                    per maand · coëfficiënt <span class="font-mono text-xs tabular-nums">{{ activeSector.interimMultiplier.toFixed(2) }}</span>×
+                                    coëff. <span class="font-mono text-xs tabular-nums">{{ activeSector.interimMultiplier.toFixed(2) }}x</span>
                                 </p>
                             </div>
 
                             <div class="py-6 sm:pl-6">
                                 <p class="text-sm font-medium text-[#D9481E]">
-                                    Eigen aanwerving (directe loonkost)
+                                    {{ CALCULATOR_COPY.results.knooppuntColumnTitle }}
                                 </p>
                                 <p class="mt-1.5 font-mono text-2xl font-medium tabular-nums text-[#111214] sm:text-3xl">
-                                    {{ formatEuro(monthlyDirectTotalCost) }}
+                                    {{ formatEuro(totalKnooppuntCost) }}
                                 </p>
                                 <p class="mt-1 text-sm text-[#5A5955]">
-                                    directe loonkost + <span class="font-mono text-xs tabular-nums">{{ formatEuro(estimatedAdBudget) }}</span> Meta-budget
+                                    {{ CALCULATOR_COPY.results.knooppuntColumnMeta }}
                                 </p>
                             </div>
                         </div>
 
                         <div>
                             <div class="flex items-center justify-between text-sm text-[#5A5955]">
-                                <span>Interim vs. Knooppunt Hub</span>
+                                <span>{{ CALCULATOR_COPY.results.barTitle }}</span>
                                 <span class="font-mono text-xs font-medium tabular-nums text-[#111214]">
                                     {{ directRatioPercent }}%
                                 </span>
@@ -215,8 +256,8 @@ const formatEuro = (value) =>
                                 </div>
                             </div>
 
-                            <p class="mt-5 text-sm text-[#5A5955]">
-                                Indicatief rekenmodel op basis van gangbare interimcoëfficiënten in Vlaanderen (excl. vaste samenwerking).
+                            <p class="mt-5 text-sm leading-relaxed text-[#5A5955]">
+                                {{ CALCULATOR_COPY.footnote }}
                             </p>
                         </div>
                     </div>

@@ -3,6 +3,7 @@ import { onMounted, onUnmounted, ref } from 'vue';
 import { Link } from '@inertiajs/vue3';
 import { Menu, X } from '@lucide/vue';
 import BrandLogo from '@/Components/BrandLogo.vue';
+import { NAV_COPY } from '@/Data/landingCopy';
 
 defineProps({
     canLogin: {
@@ -17,13 +18,6 @@ defineProps({
 
 const mobileMenuOpen = ref(false);
 const isScrolled = ref(false);
-
-const navLinks = [
-    { label: 'Aanpak', href: '#aanpak' },
-    { label: 'Rekenvoorbeeld', href: '#calculator' },
-    { label: 'Prijzen', href: '#prijzen' },
-    { label: 'FAQ', href: '#faq' },
-];
 
 const handleScroll = () => {
     isScrolled.value = window.scrollY > 12;
@@ -55,7 +49,7 @@ onUnmounted(() => {
 
             <nav class="hidden items-center gap-8 md:flex" aria-label="Hoofdnavigatie">
                 <a
-                    v-for="item in navLinks"
+                    v-for="item in NAV_COPY.links"
                     :key="item.href"
                     :href="item.href"
                     class="text-sm font-medium text-[var(--ink-muted)] transition-colors hover:text-[var(--ink-primary)]"
@@ -70,14 +64,14 @@ onUnmounted(() => {
                     :href="route('login')"
                     class="text-sm font-medium text-[var(--ink-muted)] transition-colors hover:text-[var(--ink-primary)]"
                 >
-                    Inloggen
+                    {{ NAV_COPY.loginLabel }}
                 </Link>
 
                 <a
-                    href="#contact"
+                    :href="NAV_COPY.ctaHref"
                     class="inline-flex items-center justify-center rounded-full bg-[#111214] px-5 py-2.5 text-sm font-medium text-[#F3F1EC] transition-colors hover:bg-[#26282C]"
                 >
-                    Plan kennismaking
+                    {{ NAV_COPY.ctaLabel }}
                 </a>
             </div>
 
@@ -99,7 +93,7 @@ onUnmounted(() => {
         >
             <nav class="flex flex-col gap-4" aria-label="Mobiele navigatie">
                 <a
-                    v-for="item in navLinks"
+                    v-for="item in NAV_COPY.links"
                     :key="item.href"
                     :href="item.href"
                     class="text-base font-medium text-[#111214]"
@@ -114,15 +108,15 @@ onUnmounted(() => {
                         :href="route('login')"
                         class="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[var(--line-hairline)] px-5 py-2.5 text-sm font-medium text-[#111214]"
                     >
-                        Inloggen
+                        {{ NAV_COPY.loginLabel }}
                     </Link>
 
                     <a
-                        href="#contact"
+                        :href="NAV_COPY.ctaHref"
                         class="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#111214] px-5 py-2.5 text-sm font-medium text-[#F3F1EC]"
                         @click="closeMobileMenu"
                     >
-                        Plan kennismaking
+                        {{ NAV_COPY.ctaLabel }}
                     </a>
                 </div>
             </nav>

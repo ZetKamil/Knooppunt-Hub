@@ -9,10 +9,10 @@ defineProps({
         default: () => ({
             brand_name: 'Knooppunt Hub',
             legal_name: 'Knooppunt Hub',
-            legal_form: 'Eenmanszaak / BV',
-            street_address: 'Roeselare, West-Vlaanderen',
-            kbo_number: 'KBO-nummer in aanvraag',
-            vat_number: 'BTW-nummer in aanvraag',
+            legal_form: 'Eenmanszaak',
+            street_address: 'Roeselare, West-Vlaanderen, België',
+            kbo_number: '0123.456.789',
+            vat_number: 'BE 0123.456.789',
             privacy_email: 'privacy@knooppunthub.be',
         }),
     },
@@ -54,15 +54,29 @@ defineProps({
                     </p>
                 </header>
 
-                <section class="space-y-2 text-base leading-relaxed text-[#5A5955]">
+                <section class="space-y-3 text-base leading-relaxed text-[#5A5955]">
                     <h2 class="font-display text-lg font-medium text-[#111214]">
-                        <span class="font-mono text-sm tabular-nums text-[#D9481E]">01</span> · Verwerkingsverantwoordelijke &amp; platform
+                        <span class="font-mono text-sm tabular-nums text-[#D9481E]">01</span> · Hoedanigheid &amp; rollen onder de AVG/GDPR
                     </h2>
                     <p>
                         Deze privacyverklaring is van toepassing op de diensten van
                         <strong class="font-medium text-[#111214]">{{ agency.legal_name }}</strong>
                         ({{ agency.legal_form }}, {{ agency.street_address }}, KBO: <span class="font-mono text-xs tabular-nums text-[#111214]">{{ agency.kbo_number }}</span>, BTW: <span class="font-mono text-xs tabular-nums text-[#111214]">{{ agency.vat_number }}</span>).
                     </p>
+                    <p>
+                        Onder de Belgische en Europese privacywetgeving (AVG/GDPR, onder toezicht van de Belgische Gegevensbeschermingsautoriteit — GBA/APD) treedt
+                        <strong class="font-medium text-[#111214]">{{ agency.legal_name }}</strong> op in twee duidelijk gescheiden rollen:
+                    </p>
+                    <ul class="list-disc space-y-1.5 pl-5">
+                        <li>
+                            <strong class="font-medium text-[#111214]">Verwerkingsverantwoordelijke:</strong>
+                            voor zakelijke contactgegevens van klanten (zaakvoerders, HR-verantwoordelijken) en bezoekers van onze eigen website.
+                        </li>
+                        <li>
+                            <strong class="font-medium text-[#111214]">Verwerker (met verwerkersovereenkomst):</strong>
+                            voor sollicitatiegegevens van kandidaten die worden ingezameld via een werkenbij-formulier of gesynchroniseerd via Meta Lead Ads namens de betrokken werkgever.
+                        </li>
+                    </ul>
                 </section>
 
                 <section class="space-y-2 text-base leading-relaxed text-[#5A5955]">
@@ -95,10 +109,25 @@ defineProps({
 
                 <section class="space-y-2 text-base leading-relaxed text-[#5A5955]">
                     <h2 class="font-display text-lg font-medium text-[#111214]">
-                        <span class="font-mono text-sm tabular-nums text-[#D9481E]">04</span> · Uw rechten &amp; gegevensverwijdering
+                        <span class="font-mono text-sm tabular-nums text-[#D9481E]">04</span> · Subverwerkers &amp; cookies
                     </h2>
                     <p>
-                        U heeft te allen tijde recht op inzage, correctie of verwijdering van uw persoonsgegevens. Raadpleeg
+                        Voor de technische werking van het portaal en directe meldingen schakelen wij uitsluitend strikt noodzakelijke
+                        subverwerkers in: applicatiehosting binnen de EU, onze sms- en transactionele e-mailgateway (Twilio / e-mailverzending)
+                        en de officiële koppeling met <strong class="font-medium text-[#111214]">Meta Platforms Ireland Ltd. (<code class="font-mono text-xs">leads_retrieval</code>)</strong>.
+                    </p>
+                    <p>
+                        Deze website en het klantenportaal plaatsen uitsluitend technisch noodzakelijke sessie- en beveiligingscookies
+                        (zoals Laravel CSRF- en authenticatiecookies). Er worden geen externe advertentietrackers geplaatst zonder voorafgaande toestemming.
+                    </p>
+                </section>
+
+                <section class="space-y-2 text-base leading-relaxed text-[#5A5955]">
+                    <h2 class="font-display text-lg font-medium text-[#111214]">
+                        <span class="font-mono text-sm tabular-nums text-[#D9481E]">05</span> · Uw rechten &amp; gegevensverwijdering
+                    </h2>
+                    <p>
+                        U hebt te allen tijde recht op inzage, correctie of verwijdering van uw persoonsgegevens. Raadpleeg
                         onze pagina voor
                         <Link :href="route('data-deletion')" class="font-medium text-[#111214] underline decoration-[#111214]/35 underline-offset-4 hover:decoration-[#111214]">
                             gegevensverwijdering

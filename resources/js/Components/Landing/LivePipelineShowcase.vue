@@ -1,60 +1,97 @@
 <script setup>
-import { ref } from 'vue';
-import { PhoneCall, ExternalLink, Check } from '@lucide/vue';
-
-const steps = [
-    {
-        id: 1,
-        code: '01',
-        title: 'SMS-alert na 18 seconden',
-        summary: 'Zodra een kandidaat verzendt, krijgt u direct een sms met antwoorden en belknop.',
-    },
-    {
-        id: 2,
-        code: '02',
-        title: 'Wachtwoordloze Magic Link',
-        summary: 'Open het volledige dossier met één tik op uw gsm zonder paswoord te zoeken.',
-    },
-    {
-        id: 3,
-        code: '03',
-        title: 'Statusbord: Nieuw → Aangenomen',
-        summary: 'Houd elke sollicitant overzichtelijk bij van eerste oproep tot contract.',
-    },
-    {
-        id: 4,
-        code: '04',
-        title: 'Transparant Klantenportaal',
-        summary: 'Live zicht op uw Meta-kaartuitgaven én een wekelijks logboek van onze acties.',
-    },
-];
+import { computed, onUnmounted, ref } from 'vue';
+import { Check, ExternalLink, Pause, PhoneCall, Play } from '@lucide/vue';
+import { SHOWCASE_COPY } from '@/Data/landingCopy';
 
 const activeStep = ref(1);
+const isPlaying = ref(false);
+let playbackTimer = null;
+
+const stepCounter = computed(() =>
+    `${String(activeStep.value).padStart(2, '0')} / ${String(SHOWCASE_COPY.steps.length).padStart(2, '0')}`,
+);
+
+const stopPlayback = () => {
+    if (playbackTimer !== null) {
+        clearInterval(playbackTimer);
+        playbackTimer = null;
+    }
+    isPlaying.value = false;
+};
 
 const selectStep = (stepId) => {
+    stopPlayback();
     activeStep.value = stepId;
 };
+
+const togglePlayback = () => {
+    if (isPlaying.value) {
+        stopPlayback();
+        return;
+    }
+
+    const prefersReducedMotion =
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) {
+        activeStep.value = (activeStep.value % SHOWCASE_COPY.steps.length) + 1;
+        return;
+    }
+
+    isPlaying.value = true;
+    playbackTimer = setInterval(() => {
+        activeStep.value = (activeStep.value % SHOWCASE_COPY.steps.length) + 1;
+    }, 4500);
+};
+
+onUnmounted(() => {
+    stopPlayback();
+});
 </script>
 
 <template>
-    <section id="live-demo" class="py-8">
+    <section id="live-systeem" class="py-8">
         <div class="mx-4 rounded-3xl border border-white/10 bg-[#111214] px-6 py-20 text-[#F3F1EC] sm:mx-6 sm:px-10 lg:mx-8 lg:px-14 lg:py-28">
             <div class="mx-auto max-w-7xl">
-                <div class="border-b border-white/10 pb-10">
-                    <div class="flex items-center gap-2.5 text-xs font-medium uppercase tracking-widest text-[#A1A19D]">
-                        <span class="font-mono text-xs tabular-nums text-[#D9481E]">02</span>
-                        <span>Zaakvoerder &amp; Portaal</span>
+                <div class="flex flex-col justify-between gap-6 border-b border-white/10 pb-10 lg:flex-row lg:items-end">
+                    <div class="max-w-3xl">
+                        <div class="flex items-center gap-2.5 text-xs font-medium uppercase tracking-widest text-[#A1A19D]">
+                            <span class="font-mono text-xs tabular-nums text-[#D9481E]">{{ SHOWCASE_COPY.code }}</span>
+                            <span>{{ SHOWCASE_COPY.eyebrow }}</span>
+                        </div>
+                        <h2 class="mt-4 font-display text-3xl font-medium leading-[1.06] tracking-[-0.03em] text-[#F3F1EC] sm:text-5xl">
+                            {{ SHOWCASE_COPY.headingLine1 }}
+                            <span class="font-serif font-normal italic tracking-[-0.015em] text-[#A1A19D]">
+                                {{ SHOWCASE_COPY.headingLine2 }}
+                            </span>
+                        </h2>
+                        <p class="mt-4 text-base leading-relaxed text-[#A1A19D]">
+                            {{ SHOWCASE_COPY.subtitle }}
+                        </p>
                     </div>
-                    <h2 class="mt-4 max-w-3xl font-display text-3xl font-medium leading-[1.06] tracking-[-0.03em] text-[#F3F1EC] sm:text-5xl">
-                        Wat u als zaakvoerder ziet
-                        <span class="font-serif font-normal italic text-[#A1A19D]">zodra iemand solliciteert.</span>
-                    </h2>
+
+                    <div class="flex shrink-0 items-center gap-4">
+                        <span class="font-mono text-xs tabular-nums text-[#A1A19D]">
+                            {{ stepCounter }}
+                        </span>
+                        <button
+                            type="button"
+                            class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-transparent px-4 py-2 text-xs font-medium text-[#F3F1EC] transition-colors hover:border-white/35"
+                            :aria-pressed="isPlaying"
+                            @click="togglePlayback"
+                        >
+                            <Pause v-if="isPlaying" class="h-3.5 w-3.5 text-[#D9481E]" />
+                            <Play v-else class="h-3.5 w-3.5 text-[#D9481E]" />
+                            <span>{{ isPlaying ? SHOWCASE_COPY.pauseLabel : SHOWCASE_COPY.playLabel }}</span>
+                        </button>
+                    </div>
                 </div>
 
                 <div class="mt-12 grid gap-10 lg:grid-cols-12 lg:items-start">
                     <div class="divide-y divide-white/10 border-y border-white/10 lg:col-span-5">
                         <button
-                            v-for="step in steps"
+                            v-for="step in SHOWCASE_COPY.steps"
                             :key="step.id"
                             type="button"
                             class="w-full border-l-2 py-5 pl-5 pr-4 text-left transition-colors"
@@ -99,187 +136,150 @@ const selectStep = (stepId) => {
                                 leave-from-class="opacity-100 translate-y-0"
                                 leave-to-class="opacity-0 -translate-y-1"
                             >
-                                <!-- 01: SMS-alert na 18 seconden -->
+                                <!-- 01: Formularz -->
                                 <div v-if="activeStep === 1" key="step-1" class="space-y-6">
                                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
                                         <span class="text-sm font-medium text-[#A1A19D]">
-                                            SMS naar zaakvoerder · Bouwbedrijf De Vos
+                                            {{ SHOWCASE_COPY.previews.step1.headerLeft }}
                                         </span>
-                                        <span class="text-sm font-medium text-[#D9481E]">
-                                            Afgeleverd in <span class="font-mono text-xs tabular-nums">00:18s</span>
+                                        <span class="font-mono text-xs font-medium tabular-nums text-[#D9481E]">
+                                            {{ SHOWCASE_COPY.previews.step1.status }}
                                         </span>
                                     </div>
 
                                     <div class="border border-white/10 bg-[#111214] p-6">
-                                        <p class="text-xs font-medium uppercase tracking-widest text-[#D9481E]">
-                                            Nieuwe gekwalificeerde kandidaat
-                                        </p>
-                                        <p class="mt-3 font-display text-xl font-medium text-[#F3F1EC]">
-                                            Pieter V. — Dakwerker (Roeselare)
-                                        </p>
-                                        <p class="mt-2 text-base leading-relaxed text-[#A1A19D]">
-                                            5+ jaar ervaring op hellende en platte daken · Rijbewijs B · Woont op <span class="font-mono text-sm tabular-nums text-[#F3F1EC]">8</span> km van het depot.
+                                        <p class="font-display text-xl font-medium text-[#F3F1EC]">
+                                            {{ SHOWCASE_COPY.previews.step1.candidate }}
                                         </p>
 
-                                        <div class="mt-6 flex flex-wrap items-center gap-4 border-t border-white/10 pt-5">
-                                            <span class="inline-flex items-center gap-2 rounded-full bg-[#D9481E] px-6 py-2.5 text-sm font-medium text-[#F3F1EC]">
-                                                <PhoneCall class="h-4 w-4" />
-                                                Bel nu (+32 478 12 •• ••)
-                                            </span>
-                                            <span class="text-sm text-[#A1A19D]">
-                                                Direct doorverbinden zonder app
-                                            </span>
+                                        <div class="mt-5 grid gap-3 sm:grid-cols-2">
+                                            <div
+                                                v-for="detail in SHOWCASE_COPY.previews.step1.details"
+                                                :key="detail.label"
+                                                class="border border-white/10 p-3.5"
+                                            >
+                                                <span class="block text-xs text-[#A1A19D]">{{ detail.label }}</span>
+                                                <span class="mt-1 block text-sm font-medium text-[#F3F1EC]">
+                                                    {{ detail.value }}
+                                                </span>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
 
-                                <!-- 02: Wachtwoordloze Magic Link -->
+                                <!-- 02: SMS Alert -->
                                 <div v-else-if="activeStep === 2" key="step-2" class="space-y-6">
                                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
                                         <span class="text-sm font-medium text-[#A1A19D]">
-                                            Dossier via eenmalige Magic Link
+                                            {{ SHOWCASE_COPY.previews.step2.headerLeft }}
                                         </span>
-                                        <span class="text-sm font-medium text-[#F3F1EC]">
-                                            Geen wachtwoord nodig
+                                        <span class="text-xs font-medium uppercase tracking-widest text-[#D9481E]">
+                                            {{ SHOWCASE_COPY.previews.step2.status }}
                                         </span>
                                     </div>
 
                                     <div class="border border-white/10 bg-[#111214] p-6">
-                                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
-                                            <div>
-                                                <p class="text-base font-medium text-[#F3F1EC]">
-                                                    Pieter V. · Sollicitatie #104
-                                                </p>
-                                                <p class="mt-0.5 text-sm text-[#A1A19D]">
-                                                    Beveiligde link · Geldig voor zaakvoerder
-                                                </p>
-                                            </div>
-                                            <span class="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3.5 py-1.5 text-xs font-medium text-[#F3F1EC]">
+                                        <p class="text-base leading-relaxed text-[#F3F1EC]">
+                                            {{ SHOWCASE_COPY.previews.step2.message }}
+                                        </p>
+
+                                        <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-white/10 pt-5">
+                                            <span class="inline-flex items-center gap-2 rounded-full bg-[#D9481E] px-5 py-2.5 text-sm font-medium text-[#F3F1EC]">
+                                                <PhoneCall class="h-4 w-4" />
+                                                {{ SHOWCASE_COPY.previews.step2.callButton }}
+                                            </span>
+                                            <span class="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-4 py-2.5 text-sm font-medium text-[#F3F1EC]">
                                                 <ExternalLink class="h-3.5 w-3.5 text-[#D9481E]" />
-                                                Direct geopend
-                                            </span>
-                                        </div>
-
-                                        <div class="mt-5 grid gap-3 sm:grid-cols-2">
-                                            <div class="border border-white/10 p-3.5">
-                                                <span class="block text-xs text-[#A1A19D]">Ervaring</span>
-                                                <span class="mt-1 block text-sm font-medium text-[#F3F1EC]">5+ jaar dakwerken</span>
-                                            </div>
-                                            <div class="border border-white/10 p-3.5">
-                                                <span class="block text-xs text-[#A1A19D]">AVG-bewaring</span>
-                                                <span class="mt-1 block text-sm font-medium text-[#F3F1EC]">Toestemming vastgelegd</span>
-                                            </div>
-                                        </div>
-
-                                        <div class="mt-5 flex flex-wrap gap-3">
-                                            <span class="rounded-full bg-[#F3F1EC] px-5 py-2 text-sm font-medium text-[#111214]">
-                                                Markeer als gebeld
-                                            </span>
-                                            <span class="rounded-full border border-white/20 px-5 py-2 text-sm font-medium text-[#F3F1EC]">
-                                                Notitie toevoegen
+                                                {{ SHOWCASE_COPY.previews.step2.secondaryButton }}
                                             </span>
                                         </div>
                                     </div>
                                 </div>
 
-                                <!-- 03: Statusbord (Nieuw -> Gebeld -> Aangenomen) -->
+                                <!-- 03: Magic Link & 4-kolumnowy pipeline -->
                                 <div v-else-if="activeStep === 3" key="step-3" class="space-y-6">
                                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
                                         <span class="text-sm font-medium text-[#A1A19D]">
-                                            Kandidatenpipeline · Knooppunt Hub
+                                            {{ SHOWCASE_COPY.previews.step3.headerLeft }}
                                         </span>
-                                        <span class="text-sm text-[#A1A19D]">
-                                            Geen losse Excel-bestanden
+                                        <span class="text-xs font-medium uppercase tracking-widest text-[#F3F1EC]">
+                                            {{ SHOWCASE_COPY.previews.step3.status }}
                                         </span>
                                     </div>
 
-                                    <div class="grid gap-4 sm:grid-cols-3">
-                                        <div class="border border-white/10 bg-[#111214] p-4">
-                                            <p class="text-sm font-medium text-[#A1A19D]">
-                                                Nieuw (<span class="font-mono text-xs tabular-nums text-[#F3F1EC]">2</span>)
+                                    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                                        <div
+                                            v-for="column in SHOWCASE_COPY.previews.step3.columns"
+                                            :key="column.label"
+                                            class="border bg-[#111214] p-4"
+                                            :class="column.highlight ? 'border-[#D9481E]' : 'border-white/10'"
+                                        >
+                                            <p
+                                                class="text-sm font-medium"
+                                                :class="column.highlight ? 'text-[#D9481E]' : 'text-[#A1A19D]'"
+                                            >
+                                                {{ column.label }}
                                             </p>
-                                            <div class="mt-3 space-y-2">
-                                                <div class="border border-white/10 bg-[#181A1D] p-3 text-sm text-[#F3F1EC]">
-                                                    Jonas M. · Izegem
-                                                </div>
-                                                <div class="border border-white/10 bg-[#181A1D] p-3 text-sm text-[#F3F1EC]">
-                                                    Kobe L. · Tielt
-                                                </div>
-                                            </div>
+                                            <p class="mt-2 font-mono text-2xl font-medium tabular-nums text-[#F3F1EC]">
+                                                {{ column.count }}
+                                            </p>
                                         </div>
+                                    </div>
 
-                                        <div class="border border-white/10 bg-[#111214] p-4">
-                                            <p class="text-sm font-medium text-[#A1A19D]">
-                                                Gebeld (<span class="font-mono text-xs tabular-nums text-[#F3F1EC]">1</span>)
-                                            </p>
-                                            <div class="mt-3 border border-white/10 bg-[#181A1D] p-3 text-sm text-[#F3F1EC]">
-                                                Bram D. · Gesprek do <span class="font-mono text-xs tabular-nums">16:30</span>
-                                            </div>
-                                        </div>
-
-                                        <div class="border border-[#D9481E] bg-[#111214] p-4">
-                                            <p class="text-sm font-medium text-[#D9481E]">
-                                                Aangenomen (<span class="font-mono text-xs tabular-nums">1</span>)
-                                            </p>
-                                            <div class="mt-3 border border-white/15 bg-[#181A1D] p-3 text-sm font-medium text-[#F3F1EC]">
-                                                Pieter V. · Vast contract
-                                            </div>
-                                        </div>
+                                    <div class="border border-white/15 bg-[#111214] p-5">
+                                        <p class="text-sm font-medium text-[#F3F1EC]">
+                                            {{ SHOWCASE_COPY.previews.step3.activeCard }}
+                                        </p>
                                     </div>
 
                                     <p class="text-sm leading-relaxed text-[#A1A19D]">
-                                        Afgewezen kandidaten worden automatisch verwijderd na <span class="font-mono text-xs tabular-nums text-[#F3F1EC]">30</span> dagen volgens de Belgische AVG-regels.
+                                        {{ SHOWCASE_COPY.previews.step3.retentionNote }}
                                     </p>
                                 </div>
 
-                                <!-- 04: Transparant Klantenportaal (uitgaven + logboek bureau) -->
+                                <!-- 04: Statystyki i weeklog -->
                                 <div v-else key="step-4" class="space-y-6">
                                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
                                         <span class="text-sm font-medium text-[#A1A19D]">
-                                            Klantenportaal · Budget &amp; Werklog
+                                            {{ SHOWCASE_COPY.previews.step4.headerLeft }}
                                         </span>
                                         <span class="inline-flex items-center gap-2 text-sm font-medium text-[#F3F1EC]">
                                             <span class="h-2 w-2 rounded-full bg-[#D9481E]" aria-hidden="true" />
-                                            Rechtstreeks op uw kaart
+                                            {{ SHOWCASE_COPY.previews.step4.status }}
                                         </span>
                                     </div>
 
                                     <div class="grid gap-4 sm:grid-cols-3">
-                                        <div class="border border-white/10 bg-[#111214] p-5">
-                                            <p class="text-sm text-[#A1A19D]">Uitgegeven op Meta</p>
-                                            <p class="mt-2 font-mono text-3xl font-medium tabular-nums text-[#F3F1EC]">€420</p>
-                                        </div>
-                                        <div class="border border-white/10 bg-[#111214] p-5">
-                                            <p class="text-sm text-[#A1A19D]">Kandidaten</p>
-                                            <p class="mt-2 font-mono text-3xl font-medium tabular-nums text-[#F3F1EC]">9</p>
-                                        </div>
-                                        <div class="border border-white/10 bg-[#111214] p-5">
-                                            <p class="text-sm text-[#A1A19D]">Kost / kandidaat</p>
-                                            <p class="mt-2 font-mono text-3xl font-medium tabular-nums text-[#D9481E]">€46,60</p>
+                                        <div
+                                            v-for="metric in SHOWCASE_COPY.previews.step4.metrics"
+                                            :key="metric.label"
+                                            class="border border-white/10 bg-[#111214] p-5"
+                                        >
+                                            <p class="text-sm text-[#A1A19D]">{{ metric.label }}</p>
+                                            <p
+                                                class="mt-2 font-mono text-3xl font-medium tabular-nums"
+                                                :class="metric.highlight ? 'text-[#D9481E]' : 'text-[#F3F1EC]'"
+                                            >
+                                                {{ metric.value }}
+                                            </p>
                                         </div>
                                     </div>
 
                                     <div class="border border-white/10 bg-[#111214] p-5">
                                         <p class="text-sm font-medium text-[#F3F1EC]">
-                                            Logboek van onze acties (deze week)
+                                            {{ SHOWCASE_COPY.previews.step4.logTitle }}
                                         </p>
-                                        <ul class="mt-3 space-y-2 text-sm text-[#A1A19D]">
-                                            <li class="flex items-center gap-2.5">
-                                                <Check class="h-4 w-4 shrink-0 text-[#D9481E]" />
-                                                <span>Nieuwe advertentietekst Dakwerker Roeselare live gezet</span>
-                                            </li>
-                                            <li class="flex items-center gap-2.5">
-                                                <Check class="h-4 w-4 shrink-0 text-[#D9481E]" />
-                                                <span>Doelgroep aangescherpt op straal <span class="font-mono text-xs tabular-nums text-[#F3F1EC]">20</span> km rond uw depot</span>
-                                            </li>
-                                        </ul>
+                                        <div class="mt-3 flex items-start gap-2.5 text-sm text-[#A1A19D]">
+                                            <Check class="mt-0.5 h-4 w-4 shrink-0 text-[#D9481E]" />
+                                            <span>{{ SHOWCASE_COPY.previews.step4.logEntry }}</span>
+                                        </div>
                                     </div>
                                 </div>
                             </Transition>
                         </div>
 
                         <p class="mt-4 text-sm text-[#A1A19D]">
-                            Voorbeeldscenario — „Bouwbedrijf De Vos (Roeselare)” is een fictief voorbeeld.
+                            {{ SHOWCASE_COPY.footnote }}
                         </p>
                     </div>
                 </div>

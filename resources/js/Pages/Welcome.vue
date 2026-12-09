@@ -1,5 +1,6 @@
 <script setup>
 import { Head } from '@inertiajs/vue3';
+import { META_COPY } from '@/Data/landingCopy';
 import SiteHeader from '@/Components/Landing/SiteHeader.vue';
 import HeroSection from '@/Components/Landing/HeroSection.vue';
 import BrandSection from '@/Components/Landing/BrandSection.vue';
@@ -27,10 +28,10 @@ defineProps({
     <div
         class="min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-primary)] antialiased selection:bg-[#111214] selection:text-[#F3F1EC]"
     >
-        <Head title="Knooppunt Hub — Vaste vakmensen zonder interimkosten">
+        <Head :title="META_COPY.title">
             <meta
                 name="description"
-                content="Directe wervingsmarketing en Speed-to-Lead infrastructuur voor bouw-, techniek- en transportbedrijven in West-Vlaanderen."
+                :content="META_COPY.description"
             />
         </Head>
 
@@ -42,9 +43,7 @@ defineProps({
         <main>
             <HeroSection />
             <BrandSection />
-            <div id="live-systeem">
-                <LivePipelineShowcase />
-            </div>
+            <LivePipelineShowcase />
             <ProcessSection />
             <InterimCalculator />
             <PricingSection />
