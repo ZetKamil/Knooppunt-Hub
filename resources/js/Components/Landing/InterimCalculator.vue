@@ -38,7 +38,7 @@ const knooppuntCampaignCost = computed(() =>
         workers.value *
             CALCULATOR_COPY.constants.campaignMonthsPerWorker *
             (CALCULATOR_COPY.constants.monthlyAgencyFeeEur +
-                CALCULATOR_COPY.constants.monthlyMetaBudgetEur),
+                CALCULATOR_COPY.constants.monthlyMediaBudgetEur),
     ),
 );
 
@@ -273,7 +273,7 @@ const formatRate = (value) =>
 
                                 <div>
                                     <div class="mb-1.5 flex items-center justify-between text-xs">
-                                        <span class="font-medium text-[#D9481E]">Knooppunt Hub (2 mnd campagne + Meta-budget)</span>
+                                        <span class="font-medium text-[#D9481E]">Knooppunt Hub (2 mnd campagne + mediabudget)</span>
                                         <span class="font-mono font-medium tabular-nums text-[#111214]">
                                             {{ formatEuro(knooppuntCampaignCost) }}
                                         </span>

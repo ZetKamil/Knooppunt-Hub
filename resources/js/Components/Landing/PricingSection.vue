@@ -63,7 +63,7 @@ import { PRICING_COPY } from '@/Data/landingCopy';
                     </div>
                 </div>
 
-                <!-- Kolumna 2: Mediabudget Meta -->
+                <!-- Kolumna 2: Mediabudget (Meta / Google) -->
                 <div class="flex flex-col justify-between p-8 sm:p-10 lg:pr-0">
                     <div>
                         <p class="text-xs font-medium uppercase tracking-widest text-[#4A4945]">

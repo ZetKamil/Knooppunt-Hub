@@ -6,7 +6,7 @@
 export const META_COPY = {
     title: 'Knooppunt Hub — Vaste vakmensen en chauffeurs C/CE uit uw regio',
     description:
-        'Werkende dakwerkers, techniekers en chauffeurs bereiken binnen 25 km via Meta, filteren zonder pdf-cv en rechtstreeks opvolgen via sms en klantenportaal.',
+        'Werkende dakwerkers, techniekers en chauffeurs bereiken binnen 25 km via Meta en Google, filteren zonder pdf-cv en rechtstreeks opvolgen via sms en klantenportaal.',
 };
 
 export const NAV_COPY = {
@@ -26,7 +26,7 @@ export const HERO_COPY = {
     headlineLine1: 'Vaste vakmensen en chauffeurs C/CE uit uw regio.',
     headlineLine2: 'Zonder interimmarge of contract van 6\u00A0maanden.',
     subtitle:
-        'Werkende dakwerkers, techniekers en chauffeurs zitten niet op VDAB met een pdf-cv. Wij bereiken hen binnen 25 km rond uw zaak via Meta, filteren in 45 seconden op ervaring en rijbewijs, en sturen hun nummer meteen naar uw gsm.',
+        'Werkende dakwerkers, techniekers en chauffeurs zitten niet op VDAB met een pdf-cv. Wij bereiken hen binnen 25 km rond uw zaak via gerichte online campagnes (Meta of Google), filteren in 45 seconden op ervaring en rijbewijs, en sturen hun nummer meteen naar uw gsm.',
     primaryCta: {
         label: 'Plan 15 min kennismaking →',
         href: '#contact',
@@ -37,7 +37,7 @@ export const HERO_COPY = {
     },
     facts: [
         'Maandelijks opzegbaar (7 dagen)',
-        'Ad-budget rechtstreeks op uw Meta-kaart',
+        'Mediabudget rechtstreeks via uw eigen kaart',
     ],
     cardHeader: 'VOORBEELD · KANDIDAAT OP GSM',
     tracks: {
@@ -122,13 +122,13 @@ export const BRAND_COPY = {
             code: '02',
             title: 'Eigen software, geen losse spreadsheets',
             description:
-                'Knooppunt Hub synchroniseert uw Meta Lead Ads rechtstreeks met een eigen klantenportaal: formulieren zonder cv, sms-alarm bij elke aanvraag en opvolging in één klik.',
+                'Knooppunt Hub synchroniseert aanvragen uit Meta Lead Ads, Google Ads en uw mobiele formulieren rechtstreeks met één klantenportaal: filteren zonder cv, sms-alarm bij elke aanvraag en opvolging in één klik.',
         },
         {
             code: '03',
             title: 'Open boekhouding vanaf dag één',
             description:
-                'Uw advertentiebudget gaat rechtstreeks van uw eigen kaart naar Meta. In uw portaal ziet u exact wat elke kandidaat kost en wat wij elke week hebben uitgevoerd.',
+                'Uw advertentiebudget gaat rechtstreeks van uw eigen kaart naar het gekozen platform (Meta of Google). In uw portaal ziet u exact wat elke kandidaat kost en wisselt u vlot van kanaal.',
         },
     ],
 };
@@ -170,7 +170,7 @@ export const SHOWCASE_COPY = {
             shortLabel: 'Rapport',
             title: 'Live zicht op kost per kandidaat & weekrapport',
             summary:
-                'Geen zwarte doos. U volgt realtime uw Meta-uitgaven, kost per kandidaat en krijgt elke maandag een helder weekrapport van de voorbije week.',
+                'Geen zwarte doos. U volgt realtime uw advertentie-uitgaven (Meta of Google), kost per kandidaat en krijgt elke maandag een helder weekrapport van de voorbije week.',
         },
     ],
     previews: {
@@ -213,9 +213,9 @@ export const SHOWCASE_COPY = {
         },
         step4: {
             headerLeft: 'Klantenportaal · Weekrapport',
-            status: 'Rechtstreeks op uw Meta-kaart',
+            status: 'Rechtstreeks via uw eigen kaart',
             metrics: [
-                { label: 'Meta-uitgaven', value: '€ 412', highlight: false },
+                { label: 'Advertentie-uitgaven', value: '€ 412', highlight: false },
                 { label: 'Gekwalificeerde kandidaten', value: '11', highlight: false },
                 { label: 'Kost per kandidaat', value: '€ 37,45', highlight: true },
             ],
@@ -243,7 +243,7 @@ export const PROCESS_COPY = {
             code: '02',
             title: 'Campagne & werkenbij-pagina live',
             description:
-                'Wij schrijven de advertenties in helder West-Vlaams, koppelen uw eigen Meta-advertentieaccount en zetten uw mobiele werkenbij-pagina live.',
+                'Wij schrijven de advertenties in helder West-Vlaams, koppelen uw eigen advertentieaccount (Meta en/of Google) en zetten uw mobiele werkenbij-pagina live.',
         },
         {
             code: '03',
@@ -307,17 +307,17 @@ export const CALCULATOR_COPY = {
         directEmployerMultiplier: 1.7,
         campaignMonthsPerWorker: 2,
         monthlyAgencyFeeEur: 950,
-        monthlyMetaBudgetEur: 500,
+        monthlyMediaBudgetEur: 500,
     },
     results: {
         netSavingLabel: 'Indicatieve nettobesparing',
         interimColumnTitle: 'Totale kost via interimkantoor',
         knooppuntColumnTitle: 'Directe loonkost (1,70x) + Knooppunt Hub',
-        knooppuntColumnMeta: '2 mnd campagne/functie (€ 950/mnd fee + € 500/mnd Meta)',
+        knooppuntColumnMeta: '2 mnd campagne/functie (€ 950/mnd fee + € 500/mnd mediabudget)',
         barTitle: 'Totale periodiekost: Interim vs. Knooppunt Hub',
     },
     footnote:
-        'Indicatief rekenmodel op basis van 160 werkuren/maand, directe loonkost (1,70x, excl. sectorale zegels/premies PC 124) en gemiddeld 2 maanden actieve campagne per vacature (€ 950/mnd fee + € 500/mnd Meta-budget). Exclusief btw.',
+        'Indicatief rekenmodel op basis van 160 werkuren/maand, directe loonkost (1,70x, excl. sectorale zegels/premies PC 124) en gemiddeld 2 maanden actieve campagne per vacature (€ 950/mnd fee + € 500/mnd mediabudget). Exclusief btw.',
 };
 
 export const PRICING_COPY = {
@@ -325,7 +325,7 @@ export const PRICING_COPY = {
     headingLine1: 'Eén vaste maandprijs.',
     headingLine2: 'Geen langlopend contract.',
     subtitle:
-        'Geen plaatsingsfee per aanwerving en geen halfjaarcontract. U ziet vooraf wat onze begeleiding kost en wat rechtstreeks naar Meta gaat.',
+        'Geen plaatsingsfee per aanwerving en geen halfjaarcontract. U ziet vooraf wat onze begeleiding kost en welk mediabudget u rechtstreeks inzet.',
     management: {
         badge: 'CAMPAGNEBEHEER & PORTAAL',
         price: '€ 950 / maand',
@@ -342,16 +342,16 @@ export const PRICING_COPY = {
         ctaHref: '#contact',
     },
     mediaBudget: {
-        badge: 'MEDIABUDGET (RECHTSTREEKS AAN META)',
+        badge: 'MEDIABUDGET (META EN/OF GOOGLE)',
         price: '€ 400 – € 600 / maand',
         priceNote: 'Rechtstreeks betaald met uw eigen bedrijfskaart',
         description:
-            'Uw klikbudget gaat zonder tussenpersoon rechtstreeks naar Meta (Facebook & Instagram) in uw eigen account.',
+            'Uw klikbudget gaat zonder tussenpersoon rechtstreeks naar uw gekozen advertentiekanalen (Meta, Google of beide) in uw eigen account.',
         features: [
-            'U bepaalt zelf het maandelijkse plafond in Meta Business Manager',
+            'U kiest zelf het kanaal (Meta, Google of allebei) en het maandbudget',
             '100% van uw mediabudget gaat naar zichtbaarheid in uw regio',
             'Wij rekenen geen toeslag of commissie op uw advertentiekosten',
-            'U blijft altijd eigenaar van uw advertentieaccount en data',
+            'U blijft altijd eigenaar van uw advertentieaccounts en data',
         ],
         ctaLabel: 'Bereken uw besparing ↑',
         ctaHref: '#calculator',
@@ -369,16 +369,16 @@ export const FAQ_COPY = {
     subtitle: 'Geen kleine lettertjes. Staat uw vraag er niet tussen? Bel ons rechtstreeks.',
     items: [
         {
-            question: 'Werkt Meta (Facebook & Instagram) echt voor ervaren dakwerkers en chauffeurs CE?',
-            answer: 'Ja, precies omdat zij niet actief op VDAB zoeken. Een vakman met een vaste job scrolt ’s avonds wél op zijn telefoon. Door hem aan te spreken op concrete zaken — type werven, eigen camionette, uren en loon in zijn eigen streek — reageert hij wél als hij zijn huidig bedrijf beu is.',
+            question: 'Werken Meta en Google echt voor ervaren dakwerkers en chauffeurs CE?',
+            answer: 'Ja, precies omdat we niet op één paard wedden. Vakmensen met een vaste job bereiken we ’s avonds via lokale Meta-campagnes; wie actief ander werk zoekt, vangen we op via Google Zoeken. In uw Knooppunt Hub-portaal ziet u welk kanaal het best oplevert en schakelen we vlot bij.',
         },
         {
-            question: 'Hoe werkt de koppeling met Meta Lead Ads en hoe filteren jullie op ervaring?',
-            answer: 'Knooppunt Hub werkt officieel met Meta Lead Ads (via Meta’s leads_retrieval API) én onze mobiele werkenbij-pagina. In plaats van vage open vragen gebruikt de campagne 3 gerichte selectievragen (zoals rijbewijs C/CE, jaren ervaring en woonplaats binnen 25 km). Elke aanvraag wordt realtime gesynchroniseerd met uw portaal en direct doorgestuurd via sms.',
+            question: 'Hoe werkt de koppeling met Meta Lead Ads en Google Ads, en hoe filteren jullie?',
+            answer: 'Knooppunt Hub werkt officieel met Meta Lead Ads (via Meta’s leads_retrieval API), Google Ads én onze mobiele werkenbij-pagina. In plaats van vage open vragen gebruikt elke campagne 3 gerichte selectievragen (zoals rijbewijs C/CE, jaren ervaring en woonplaats binnen 25 km). Elke aanvraag wordt realtime gesynchroniseerd met uw portaal en direct doorgestuurd via sms.',
         },
         {
-            question: 'Waarom betaal ik het advertentiebudget rechtstreeks aan Meta en niet aan jullie?',
-            answer: 'Bij veel bureaus betaalt u één pakketprijs en weet u niet hoeveel daarvan naar advertenties gaat en hoeveel in hun zak blijft. Door uw eigen kaart te koppelen in Meta Business Manager gaat 100% van uw mediabudget naar zichtbaarheid, en bent u zelf eigenaar van uw advertentieaccount en data.',
+            question: 'Waarom betaal ik het advertentiebudget rechtstreeks aan Meta of Google en niet aan jullie?',
+            answer: 'Bij veel bureaus betaalt u één pakketprijs en weet u niet hoeveel daarvan naar advertenties gaat en hoeveel in hun zak blijft. Door uw eigen betaalkaart te koppelen in uw advertentieaccount (Meta Business Manager of Google Ads) gaat 100% van uw mediabudget naar zichtbaarheid, en bent u zelf eigenaar van uw accounts en data.',
         },
         {
             question: 'Garanderen jullie ook dat ik effectief iemand aanneem?',
