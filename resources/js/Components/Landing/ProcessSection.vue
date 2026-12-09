@@ -6,10 +6,9 @@ import { PROCESS_COPY } from '@/Data/landingCopy';
     <section id="aanpak" class="border-t border-[var(--line-hairline)] bg-[var(--bg-canvas)] py-16 lg:py-20">
         <div class="mx-auto max-w-7xl px-6">
             <div class="max-w-3xl">
-                <div class="flex items-center gap-2.5 text-xs font-medium uppercase tracking-widest text-[#4A4945]">
-                    <span class="font-mono text-xs tabular-nums text-[#D9481E]">{{ PROCESS_COPY.code }}</span>
-                    <span>{{ PROCESS_COPY.eyebrow }}</span>
-                </div>
+                <p class="text-xs font-medium uppercase tracking-widest text-[#4A4945]">
+                    {{ PROCESS_COPY.eyebrow }}
+                </p>
                 <h2 class="mt-4 font-display text-3xl font-medium leading-[1.06] tracking-[-0.03em] text-[#111214] sm:text-5xl">
                     {{ PROCESS_COPY.headingLine1 }}
                     <span class="mt-1 block font-serif font-medium italic tracking-[-0.015em] text-[#454440]">

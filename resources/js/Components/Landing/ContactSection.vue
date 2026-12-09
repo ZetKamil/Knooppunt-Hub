@@ -19,10 +19,9 @@ const cleanPhoneHref = computed(() =>
         <div class="mx-auto max-w-7xl px-6">
             <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
                 <div class="lg:col-span-6">
-                    <div class="flex items-center gap-2.5 text-xs font-medium uppercase tracking-widest text-[#4A4945]">
-                        <span class="font-mono text-xs tabular-nums text-[#D9481E]">{{ CONTACT_COPY.code }}</span>
-                        <span>{{ CONTACT_COPY.eyebrow }}</span>
-                    </div>
+                    <p class="text-xs font-medium uppercase tracking-widest text-[#4A4945]">
+                        {{ CONTACT_COPY.eyebrow }}
+                    </p>
 
                     <h2 class="mt-4 font-display text-3xl font-medium leading-[1.04] tracking-[-0.03em] text-[#111214] sm:text-5xl">
                         {{ CONTACT_COPY.headingLine1 }}

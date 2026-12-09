@@ -7,10 +7,9 @@ import { BRAND_COPY } from '@/Data/landingCopy';
         <div class="mx-auto max-w-7xl px-6">
             <div class="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
                 <div class="lg:col-span-6">
-                    <div class="flex items-center gap-2.5 text-xs font-medium uppercase tracking-widest text-[#4A4945]">
-                        <span class="font-mono text-xs tabular-nums text-[#D9481E]">{{ BRAND_COPY.code }}</span>
-                        <span>{{ BRAND_COPY.eyebrow }}</span>
-                    </div>
+                    <p class="text-xs font-medium uppercase tracking-widest text-[#4A4945]">
+                        {{ BRAND_COPY.eyebrow }}
+                    </p>
 
                     <h2 class="mt-4 font-display text-3xl font-medium leading-[1.06] tracking-[-0.03em] text-[#111214] sm:text-5xl">
                         {{ BRAND_COPY.headingLine1 }}

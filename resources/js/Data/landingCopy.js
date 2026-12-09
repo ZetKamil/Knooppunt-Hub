@@ -22,7 +22,7 @@ export const NAV_COPY = {
 };
 
 export const HERO_COPY = {
-    eyebrow: 'WEST-VLAANDEREN · BOUW, TECHNIEK & TRANSPORT',
+    eyebrow: 'BOUW, TECHNIEK & TRANSPORT',
     headlineLine1: 'Vaste vakmensen en chauffeurs C/CE uit uw regio.',
     headlineLine2: 'Zonder interimmarge of contract van 6\u00A0maanden.',
     subtitle:
@@ -104,7 +104,6 @@ export const HERO_COPY = {
 };
 
 export const BRAND_COPY = {
-    code: '01',
     eyebrow: 'DE REALITEIT OP DE VLOER',
     headingLine1: 'Een lege camion of stilstaande werf kost meer dan een campagne.',
     headingLine2: 'Toch betalen KMO’s nog altijd de hoofdprijs aan interim.',
@@ -135,7 +134,6 @@ export const BRAND_COPY = {
 };
 
 export const SHOWCASE_COPY = {
-    code: '02',
     eyebrow: 'HET SYSTEEM IN DE PRAKTIJK',
     headingLine1: 'Wat er gebeurt zodra een vakman',
     headingLine2: 'op uw advertentie tikt.',
@@ -145,6 +143,7 @@ export const SHOWCASE_COPY = {
         {
             id: 1,
             code: '01',
+            shortLabel: 'Vragen',
             title: 'Kandidaat rondt 3 vragen af op gsm',
             summary:
                 'Geen pdf-cv dat niemand op zijn telefoon heeft staan. Enkel ervaring, rijbewijs, regio en telefoonnummer.',
@@ -152,6 +151,7 @@ export const SHOWCASE_COPY = {
         {
             id: 2,
             code: '02',
+            shortLabel: 'Sms',
             title: 'Direct sms-alarm op uw gsm',
             summary:
                 'U staat op de werf of zit op de baan. U krijgt meteen een sms met de 3 antwoorden en een directe belknop.',
@@ -159,22 +159,24 @@ export const SHOWCASE_COPY = {
         {
             id: 3,
             code: '03',
-            title: 'Opvolgen in 1 tik via Magic Link',
+            shortLabel: 'Portaal',
+            title: 'Opvolgen in 1 klik',
             summary:
                 'Geen wachtwoorden onthouden. Via uw persoonlijke link zet u de kandidaat op \'Gebeld\', \'Gesprek\' of \'Aangenomen\'.',
         },
         {
             id: 4,
             code: '04',
-            title: 'Live zicht op kost per kandidaat & weeklog',
+            shortLabel: 'Rapport',
+            title: 'Live zicht op kost per kandidaat & weekrapport',
             summary:
-                'Geen zwarte doos. U volgt realtime uw Meta-uitgaven, kost per kandidaat en ons wekelijks logboek met aanpassingen.',
+                'Geen zwarte doos. U volgt realtime uw Meta-uitgaven, kost per kandidaat en krijgt elke maandag een helder weekrapport van de voorbije week.',
         },
     ],
     previews: {
         step1: {
             headerLeft: 'Mobiele werkenbij-aanvraag',
-            status: 'NIEUWE AANVRAAG · 00:00s',
+            status: 'Nieuwe aanvraag',
             candidate: 'Tom Vermeulen — Dakwerker',
             details: [
                 { label: 'Ervaring', value: '6 jaar ervaring' },
@@ -187,7 +189,7 @@ export const SHOWCASE_COPY = {
         },
         step2: {
             headerLeft: 'Sms naar zaakvoerder · Bouwbedrijf De Vos',
-            status: 'SPEED-TO-LEAD · SMS ALERT',
+            status: 'Sms verzonden naar gsm',
             message:
                 'Nieuwe kandidaat Dakwerker: Tom Vermeulen (Izegem, 11 km). 6j ervaring, rijbewijs B.',
             callButton: 'Bel Tom nu (0472 84 •• ••)',
@@ -198,7 +200,7 @@ export const SHOWCASE_COPY = {
         },
         step3: {
             headerLeft: 'Kandidatenopvolging · Knooppunt Hub',
-            status: 'KLANTENPORTAAL · PIPELINE',
+            status: 'Kandidatenoverzicht',
             columns: [
                 { label: 'Nieuw', count: '2' },
                 { label: 'Gebeld', count: '4' },
@@ -210,16 +212,16 @@ export const SHOWCASE_COPY = {
                 'Afgewezen kandidaten worden automatisch na 30 dagen gewist volgens de Belgische AVG-regels.',
         },
         step4: {
-            headerLeft: 'Klantenportaal · Budget & Weeklog',
+            headerLeft: 'Klantenportaal · Weekrapport',
             status: 'Rechtstreeks op uw Meta-kaart',
             metrics: [
                 { label: 'Meta-uitgaven', value: '€ 412', highlight: false },
                 { label: 'Gekwalificeerde kandidaten', value: '11', highlight: false },
                 { label: 'Kost per kandidaat', value: '€ 37,45', highlight: true },
             ],
-            logTitle: 'Wekelijks activiteitenlogboek',
+            logTitle: 'Maandagrapport · Overzicht voorbije week',
             logEntry:
-                'Maandag 08:00 — Nieuwe foto vanaf de werf live gezet; 2 niet-relevante regio’s uitgesloten.',
+                'Maandag 08:00 — Weekrapport voorbije week verstuurd: 11 kandidaten binnengekomen, 4 gesprekken ingepland, gemiddeld € 37,45 per aanvraag.',
         },
     },
     footnote:
@@ -227,7 +229,6 @@ export const SHOWCASE_COPY = {
 };
 
 export const PROCESS_COPY = {
-    code: '03',
     eyebrow: 'WERKWIJZE',
     headingLine1: 'Van eerste gesprek tot eerste telefoontjes',
     headingLine2: 'binnen 5 tot 7 werkdagen.',
@@ -260,7 +261,6 @@ export const PROCESS_COPY = {
 };
 
 export const CALCULATOR_COPY = {
-    code: '04',
     eyebrow: 'REKENVOORBEELD',
     headingLine1: 'Wat kost een openstaande plek via interim',
     headingLine2: 'over meerdere maanden?',
@@ -321,55 +321,49 @@ export const CALCULATOR_COPY = {
 };
 
 export const PRICING_COPY = {
-    code: '05',
-    eyebrow: 'TARIEVEN & GARANTIE',
-    headingLine1: 'Vaste maandprijs.',
-    headingLine2: 'Geen 6 maanden lock-in.',
+    eyebrow: 'TARIEVEN',
+    headingLine1: 'Eén vaste maandprijs.',
+    headingLine2: 'Geen langlopend contract.',
     subtitle:
-        'U blijft omdat uw agenda met sollicitatiegesprekken volloopt, niet omdat u vastzit aan een halfjaarcontract.',
-    pilot: {
-        badge: 'FOUNDING PILOT · EERSTE 3 KMO’S',
-        price: '€ 495 – € 750',
-        priceNote: 'eenmalige startmaand (daarna € 850/mnd)',
-        description:
-            'Omdat we voor elke pilootklant aparte advertentiecreaties op de werf of op depot uitwerken, starten we met maximaal 3 West-Vlaamse KMO’s (€ 495 voor klant #1, € 650 voor #2, € 750 voor #3; de standaard setup van € 1.250 valt volledig weg) in ruil voor een korte referentie bij resultaat.',
-        features: [
-            'Volledige Meta-campagne + mobiele werkenbij-pagina zonder cv',
-            'Eigen Knooppunt Hub-portaal + sms-alerts bij elke aanvraag',
-            'Wekelijks activiteitenlogboek en maandagrapport',
-            'Maandelijks opzegbaar (7 dagen opzegtermijn)',
-        ],
-        ctaLabel: 'Vraag pilotplek aan →',
-        ctaHref: '#contact',
-    },
-    standard: {
-        badge: 'STANDAARD TRAJECT',
+        'Geen plaatsingsfee per aanwerving en geen halfjaarcontract. U ziet vooraf wat onze begeleiding kost en wat rechtstreeks naar Meta gaat.',
+    management: {
+        badge: 'CAMPAGNEBEHEER & PORTAAL',
         price: '€ 950 / maand',
-        priceNotePrefix: '+ ',
-        priceNoteAmount: '€ 1.250',
-        priceNoteSuffix: ' eenmalige setup',
+        priceNote: 'Excl. btw · maandelijks opzegbaar',
         description:
-            'Voor bouw-, installatie- en transportbedrijven die structureel eigen vakmensen of chauffeurs willen aantrekken zonder tussenpersonen.',
+            'Volledige uitwerking van uw lokale wervingscampagne en toegang tot het Knooppunt Hub-portaal.',
         features: [
-            'Maandelijks opzegbaar (7 dagen opzegtermijn voor de volgende maand)',
-            'Campagnebeheer, advertentieteksten & visuele creaties inbegrepen',
-            'Onbeperkt aantal gebruikers in uw klantenportaal',
-            'Volledige AVG/GDPR-afhandeling en automatische dataretentie (30 dagen)',
+            'Opmaak van advertenties en mobiele werkenbij-pagina zonder cv',
+            'Sms-melding en opvolglijst per kandidaat in uw eigen portaal',
+            'Wekelijkse bijsturing en overzicht van uw aanvragen',
+            'Maandelijks opzegbaar (7 dagen voor de volgende maand)',
         ],
         ctaLabel: 'Plan kennismaking →',
         ctaHref: '#contact',
     },
-    guarantee: {
-        title: 'Tweezijdige prestatiegarantie (SLA)',
+    mediaBudget: {
+        badge: 'MEDIABUDGET (RECHTSTREEKS AAN META)',
+        price: '€ 400 – € 600 / maand',
+        priceNote: 'Rechtstreeks betaald met uw eigen bedrijfskaart',
         description:
-            'Behalen we met uw afgesproken advertentiebudget (vanaf € 400/mnd) geen minimum van 5 gekwalificeerde lokale kandidaten in 30 dagen (of 8+ kandidaten vanaf € 600/mnd)? Dan draaien wij maand 2 aan € 0 agency fee. Enige voorwaarde: u belt elke nieuwe kandidaat binnen 24 uur op.',
+            'Uw klikbudget gaat zonder tussenpersoon rechtstreeks naar Meta (Facebook & Instagram) in uw eigen account.',
+        features: [
+            'U bepaalt zelf het maandelijkse plafond in Meta Business Manager',
+            '100% van uw mediabudget gaat naar zichtbaarheid in uw regio',
+            'Wij rekenen geen toeslag of commissie op uw advertentiekosten',
+            'U blijft altijd eigenaar van uw advertentieaccount en data',
+        ],
+        ctaLabel: 'Bereken uw besparing ↑',
+        ctaHref: '#calculator',
     },
-    mediaBudgetNote:
-        'Transparant mediabudget: uw advertentiebudget (€ 400 – € 600/mnd) betaalt u rechtstreeks met uw eigen kaart aan Meta. Wij rekenen 0% marge door op uw klikbudget.',
+    agreement: {
+        title: 'Realistische inschatting vooraf',
+        description:
+            'Tijdens een eerste gesprek bekijken we eerlijk of er in uw regio voldoende vakmensen bereikbaar zijn voor de gezochte functie. Levert de eerste maand onvoldoende reactie op, dan kan u zonder opzegvergoeding stoppen voor de volgende maand ingaat.',
+    },
 };
 
 export const FAQ_COPY = {
-    code: '06',
     eyebrow: 'VRAGEN',
     heading: 'Vragen die elke zaakvoerder eerst stelt.',
     subtitle: 'Geen kleine lettertjes. Staat uw vraag er niet tussen? Bel ons rechtstreeks.',
@@ -388,7 +382,7 @@ export const FAQ_COPY = {
         },
         {
             question: 'Garanderen jullie ook dat ik effectief iemand aanneem?',
-            answer: 'Nee — en elk bureau dat aanwervingen garandeert zonder uw loonvoorwaarden te kennen, verkoopt praatjes. Wij garanderen het aantal gekwalificeerde lokale kandidaten met een geldig telefoonnummer (5+ of 8+ per maand, anders maand 2 gratis). Of het klikt op gesprek en qua loon, beslist u zelf.',
+            answer: 'Nee — een bureau dat aanwervingen garandeert zonder uw loonvoorwaarden of werking te kennen, belooft iets wat het niet zelf in handen heeft. Wij zorgen voor een gerichte instroom van lokale kandidaten met hun contactgegevens en antwoorden op uw selectievragen. Of het klikt op gesprek en qua verloning, beslist u zelf.',
         },
         {
             question: 'Hoe zit het met de privacywetgeving (AVG/GDPR) en bewaartermijnen?',
@@ -402,7 +396,6 @@ export const FAQ_COPY = {
 };
 
 export const CONTACT_COPY = {
-    code: '07',
     eyebrow: 'KENNISMAKING',
     headingLine1: '15 minuten aan tafel of aan de lijn.',
     headingLine2: 'Geen verkooppraatje.',
@@ -420,7 +413,7 @@ export const CONTACT_COPY = {
         {
             code: '02',
             title: 'Live sms-test op uw eigen gsm',
-            detail: 'U ziet meteen hoe een kwalificatie zonder cv en een Magic Link op uw eigen toestel binnenkomen.',
+            detail: 'U ziet meteen hoe een aanvraag zonder cv en een directe link naar het dossier op uw eigen toestel binnenkomen.',
         },
         {
             code: '03',

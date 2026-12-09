@@ -94,10 +94,9 @@ const formatRate = (value) =>
                     <!-- Lewa kolumna: przełączniki i suwaki -->
                     <div class="flex flex-col justify-between lg:col-span-5">
                         <div>
-                            <div class="flex items-center gap-2.5 text-xs font-medium uppercase tracking-widest text-[#4A4945]">
-                                <span class="font-mono text-xs tabular-nums text-[#D9481E]">{{ CALCULATOR_COPY.code }}</span>
-                                <span>{{ CALCULATOR_COPY.eyebrow }}</span>
-                            </div>
+                            <p class="text-xs font-medium uppercase tracking-widest text-[#4A4945]">
+                                {{ CALCULATOR_COPY.eyebrow }}
+                            </p>
 
                             <h2 class="mt-4 font-display text-3xl font-medium leading-[1.08] tracking-[-0.03em] text-[#111214] sm:text-4xl">
                                 {{ CALCULATOR_COPY.headingLine1 }}

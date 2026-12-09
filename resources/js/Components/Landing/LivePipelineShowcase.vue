@@ -1,12 +1,24 @@
 <script setup>
-import { ref } from 'vue';
-import { ArrowRight, Check, ExternalLink, PhoneCall } from '@lucide/vue';
+import { computed, ref } from 'vue';
+import { ArrowLeft, ArrowRight, Check, ExternalLink, PhoneCall } from '@lucide/vue';
 import { SHOWCASE_COPY } from '@/Data/landingCopy';
 
 const activeStep = ref(1);
 
+const currentStep = computed(
+    () => SHOWCASE_COPY.steps.find((step) => step.id === activeStep.value) ?? SHOWCASE_COPY.steps[0],
+);
+
 const selectStep = (stepId) => {
     activeStep.value = stepId;
+};
+
+const prevStep = () => {
+    activeStep.value = activeStep.value <= 1 ? SHOWCASE_COPY.steps.length : activeStep.value - 1;
+};
+
+const nextStep = () => {
+    activeStep.value = (activeStep.value % SHOWCASE_COPY.steps.length) + 1;
 };
 </script>
 
@@ -16,10 +28,9 @@ const selectStep = (stepId) => {
             <div class="mx-auto max-w-7xl">
                 <div class="grid gap-6 border-b border-white/10 pb-8 lg:grid-cols-12 lg:items-end lg:gap-10">
                     <div class="lg:col-span-7">
-                        <div class="flex items-center gap-2.5 text-xs font-medium uppercase tracking-widest text-[#A1A19D]">
-                            <span class="font-mono text-xs tabular-nums text-[#D9481E]">{{ SHOWCASE_COPY.code }}</span>
-                            <span>{{ SHOWCASE_COPY.eyebrow }}</span>
-                        </div>
+                        <p class="text-xs font-medium uppercase tracking-widest text-[#A1A19D]">
+                            {{ SHOWCASE_COPY.eyebrow }}
+                        </p>
                         <h2 class="mt-4 font-display text-3xl font-medium leading-[1.06] tracking-[-0.03em] text-[#F3F1EC] sm:text-5xl">
                             {{ SHOWCASE_COPY.headingLine1 }}
                             <span class="mt-1 block font-serif font-medium italic tracking-[-0.015em] text-[#A1A19D]">
@@ -35,8 +46,9 @@ const selectStep = (stepId) => {
                     </div>
                 </div>
 
-                <div class="mt-10 grid gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-10">
-                    <div class="divide-y divide-white/10 border-y border-white/10 lg:col-span-5">
+                <div class="mt-8 grid gap-6 lg:mt-10 lg:grid-cols-12 lg:items-stretch lg:gap-10">
+                    <!-- Desktop: 4 klikalne kroki po lewej -->
+                    <div class="hidden divide-y divide-white/10 border-y border-white/10 lg:col-span-5 lg:block">
                         <button
                             v-for="step in SHOWCASE_COPY.steps"
                             :key="step.id"
@@ -84,6 +96,44 @@ const selectStep = (stepId) => {
                         </button>
                     </div>
 
+                    <!-- Mobile: poziomy pasek 4 kroków + opis aktywnego kroku (zero scrollowania) -->
+                    <div class="space-y-4 lg:hidden">
+                        <div class="grid grid-cols-4 gap-2" role="tablist" aria-label="Stappen in het systeem">
+                            <button
+                                v-for="step in SHOWCASE_COPY.steps"
+                                :key="step.id"
+                                type="button"
+                                class="rounded-xl border px-2 py-2.5 text-center transition-colors"
+                                :class="
+                                    activeStep === step.id
+                                        ? 'border-[#D9481E] bg-[#D9481E]/15 text-[#F3F1EC]'
+                                        : 'border-white/15 bg-white/[0.02] text-[#A1A19D] hover:border-white/30'
+                                "
+                                :aria-selected="activeStep === step.id"
+                                @click="selectStep(step.id)"
+                            >
+                                <span
+                                    class="block font-mono text-xs font-medium tabular-nums"
+                                    :class="activeStep === step.id ? 'text-[#D9481E]' : 'text-[#A1A19D]'"
+                                >
+                                    {{ step.code }}
+                                </span>
+                                <span class="mt-0.5 block truncate text-xs font-medium">
+                                    {{ step.shortLabel }}
+                                </span>
+                            </button>
+                        </div>
+
+                        <div class="border-l-2 border-l-[#D9481E] pl-4">
+                            <p class="font-display text-base font-medium text-[#F3F1EC]">
+                                {{ currentStep.title }}
+                            </p>
+                            <p class="mt-1 text-sm leading-relaxed text-[#D6D4CE]">
+                                {{ currentStep.summary }}
+                            </p>
+                        </div>
+                    </div>
+
                     <div class="flex flex-col justify-between lg:col-span-7">
                         <div class="flex min-h-[340px] flex-1 flex-col justify-between rounded-2xl border border-white/10 bg-[#181A1D] p-6 sm:p-8">
                             <Transition
@@ -102,8 +152,9 @@ const selectStep = (stepId) => {
                                             <span class="text-sm font-medium text-[#A1A19D]">
                                                 {{ SHOWCASE_COPY.previews.step1.headerLeft }}
                                             </span>
-                                            <span class="font-mono text-xs font-medium uppercase tracking-wider tabular-nums text-[#D9481E]">
-                                                {{ SHOWCASE_COPY.previews.step1.status }}
+                                            <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#111214] px-3 py-1 font-sans text-xs font-medium text-[#F3F1EC]">
+                                                <span class="h-1.5 w-1.5 rounded-full bg-[#D9481E]" aria-hidden="true" />
+                                                <span>{{ SHOWCASE_COPY.previews.step1.status }}</span>
                                             </span>
                                         </div>
 
@@ -143,8 +194,9 @@ const selectStep = (stepId) => {
                                             <span class="text-sm font-medium text-[#A1A19D]">
                                                 {{ SHOWCASE_COPY.previews.step2.headerLeft }}
                                             </span>
-                                            <span class="font-mono text-xs font-medium uppercase tracking-wider text-[#D9481E]">
-                                                {{ SHOWCASE_COPY.previews.step2.status }}
+                                            <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#111214] px-3 py-1 font-sans text-xs font-medium text-[#F3F1EC]">
+                                                <span class="h-1.5 w-1.5 rounded-full bg-[#D9481E]" aria-hidden="true" />
+                                                <span>{{ SHOWCASE_COPY.previews.step2.status }}</span>
                                             </span>
                                         </div>
 
@@ -185,8 +237,9 @@ const selectStep = (stepId) => {
                                             <span class="text-sm font-medium text-[#A1A19D]">
                                                 {{ SHOWCASE_COPY.previews.step3.headerLeft }}
                                             </span>
-                                            <span class="font-mono text-xs font-medium uppercase tracking-wider text-[#D9481E]">
-                                                {{ SHOWCASE_COPY.previews.step3.status }}
+                                            <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#111214] px-3 py-1 font-sans text-xs font-medium text-[#F3F1EC]">
+                                                <span class="h-1.5 w-1.5 rounded-full bg-[#D9481E]" aria-hidden="true" />
+                                                <span>{{ SHOWCASE_COPY.previews.step3.status }}</span>
                                             </span>
                                         </div>
 
@@ -228,9 +281,9 @@ const selectStep = (stepId) => {
                                             <span class="text-sm font-medium text-[#A1A19D]">
                                                 {{ SHOWCASE_COPY.previews.step4.headerLeft }}
                                             </span>
-                                            <span class="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-wider text-[#D9481E]">
+                                            <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#111214] px-3 py-1 font-sans text-xs font-medium text-[#F3F1EC]">
                                                 <span class="h-1.5 w-1.5 rounded-full bg-[#D9481E]" aria-hidden="true" />
-                                                {{ SHOWCASE_COPY.previews.step4.status }}
+                                                <span>{{ SHOWCASE_COPY.previews.step4.status }}</span>
                                             </span>
                                         </div>
 
@@ -262,6 +315,26 @@ const selectStep = (stepId) => {
                                     </div>
                                 </div>
                             </Transition>
+                        </div>
+
+                        <div class="mt-4 flex items-center justify-between gap-3 lg:hidden">
+                            <button
+                                type="button"
+                                class="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-xs font-medium text-[#F3F1EC] transition-colors hover:border-white/35"
+                                @click="prevStep"
+                            >
+                                <ArrowLeft class="h-3.5 w-3.5 text-[#D9481E]" />
+                                <span>Vorige stap</span>
+                            </button>
+
+                            <button
+                                type="button"
+                                class="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#D9481E] px-5 py-2 text-xs font-medium text-[#F3F1EC] transition-colors hover:bg-[#C13E18]"
+                                @click="nextStep"
+                            >
+                                <span>Volgende stap</span>
+                                <ArrowRight class="h-3.5 w-3.5" />
+                            </button>
                         </div>
 
                         <p class="mt-4 text-sm text-[#A1A19D]">
