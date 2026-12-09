@@ -13,18 +13,28 @@ use App\Http\Controllers\Magic\MagicLeadController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Public\ProspectDemoController;
 use App\Http\Controllers\Public\WerkenbijController;
-use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 Route::get('/', function () {
     return Inertia::render('Welcome', [
         'canLogin' => Route::has('login'),
-        'canRegister' => Route::has('register'),
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
+        'agency' => [
+            'brand_name' => config('knooppunt.brand_name'),
+            'legal_name' => config('knooppunt.legal_name'),
+            'legal_form' => config('knooppunt.legal_form'),
+            'street_address' => config('knooppunt.street_address'),
+            'kbo_number' => config('knooppunt.kbo_number'),
+            'vat_number' => config('knooppunt.vat_number'),
+            'rpr_city' => config('knooppunt.rpr_city'),
+            'city' => config('knooppunt.city'),
+            'founder_name' => config('knooppunt.founder_name'),
+            'contact_email' => config('knooppunt.contact_email'),
+            'privacy_email' => config('knooppunt.privacy_email'),
+            'contact_phone' => config('knooppunt.contact_phone'),
+        ],
     ]);
-});
+})->name('home');
 
 Route::get('/dashboard', DashboardController::class)
     ->middleware(['auth', 'verified'])
@@ -41,8 +51,24 @@ Route::post('/w/{tenant:slug}', [WerkenbijController::class, 'store'])
     ->middleware('throttle:15,1')
     ->name('werkenbij.store');
 
-Route::get('/privacy', fn () => Inertia::render('Public/Privacy'))->name('privacy');
-Route::get('/data-deletion', fn () => Inertia::render('Public/DataDeletion'))->name('data-deletion');
+Route::get('/privacy', fn () => Inertia::render('Public/Privacy', [
+    'agency' => [
+        'brand_name' => config('knooppunt.brand_name'),
+        'legal_name' => config('knooppunt.legal_name'),
+        'legal_form' => config('knooppunt.legal_form'),
+        'street_address' => config('knooppunt.street_address'),
+        'kbo_number' => config('knooppunt.kbo_number'),
+        'vat_number' => config('knooppunt.vat_number'),
+        'privacy_email' => config('knooppunt.privacy_email'),
+    ],
+]))->name('privacy');
+
+Route::get('/data-deletion', fn () => Inertia::render('Public/DataDeletion', [
+    'agency' => [
+        'brand_name' => config('knooppunt.brand_name'),
+        'privacy_email' => config('knooppunt.privacy_email'),
+    ],
+]))->name('data-deletion');
 
 Route::get('/demo/{prospect:pitch_token}', [ProspectDemoController::class, 'show'])->name('demo.show');
 Route::post('/demo/{prospect:pitch_token}/simulate', [ProspectDemoController::class, 'simulate'])
