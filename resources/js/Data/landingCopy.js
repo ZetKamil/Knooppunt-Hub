@@ -37,7 +37,7 @@ export const HERO_COPY = {
     },
     facts: [
         'Maandelijks opzegbaar (7 dagen)',
-        'Mediabudget rechtstreeks via uw eigen kaart',
+        'U bepaalt zelf uw maandbudget',
     ],
     cardHeader: 'VOORBEELD · KANDIDAAT OP GSM',
     tracks: {
@@ -128,7 +128,7 @@ export const BRAND_COPY = {
             code: '03',
             title: 'Open boekhouding vanaf dag één',
             description:
-                'Uw advertentiebudget gaat rechtstreeks van uw eigen kaart naar het gekozen platform (Meta of Google). In uw portaal ziet u exact wat elke kandidaat kost en wisselt u vlot van kanaal.',
+                'U bepaalt zelf het maandelijkse advertentiebudget voor Meta of Google. In uw portaal ziet u exact wat elke kandidaat kost en wisselt u vlot van kanaal.',
         },
     ],
 };
@@ -213,7 +213,7 @@ export const SHOWCASE_COPY = {
         },
         step4: {
             headerLeft: 'Klantenportaal · Weekrapport',
-            status: 'Rechtstreeks via uw eigen kaart',
+            status: 'Live budgetoverzicht',
             metrics: [
                 { label: 'Advertentie-uitgaven', value: '€ 412', highlight: false },
                 { label: 'Gekwalificeerde kandidaten', value: '11', highlight: false },
@@ -346,9 +346,9 @@ export const PRICING_COPY = {
     mediaBudget: {
         badge: 'MEDIABUDGET (META EN/OF GOOGLE)',
         price: '€ 400 – € 600 / maand',
-        priceNote: 'Rechtstreeks betaald met uw eigen bedrijfskaart',
+        priceNote: 'U bepaalt en beheert zelf het maandbudget',
         description:
-            'Uw klikbudget gaat zonder tussenpersoon rechtstreeks naar uw gekozen advertentiekanalen (Meta, Google of beide) in uw eigen account.',
+            'U bepaalt zelf hoeveel klikbudget u maandelijks inzet via Meta, Google of beide in uw eigen account — zonder verborgen toeslag.',
         features: [
             'U kiest zelf het kanaal (Meta, Google of allebei) en het maandbudget',
             '100% van uw mediabudget gaat naar zichtbaarheid in uw regio',
@@ -379,8 +379,8 @@ export const FAQ_COPY = {
             answer: 'Knooppunt Hub werkt officieel met Meta Lead Ads (via Meta’s leads_retrieval API), Google Ads én onze mobiele werkenbij-pagina zonder cv. In plaats van vage open vragen gebruikt elke campagne 3 gerichte selectievragen (zoals rijbewijs C/CE, jaren ervaring en woonplaats binnen 25 km). Elke aanvraag wordt realtime gesynchroniseerd met uw portaal en direct doorgestuurd via sms.',
         },
         {
-            question: 'Waarom betaal ik het advertentiebudget rechtstreeks aan Meta of Google en niet aan jullie?',
-            answer: 'Bij veel bureaus betaalt u één pakketprijs en weet u niet hoeveel daarvan naar advertenties gaat en hoeveel in hun zak blijft. Door uw eigen betaalkaart te koppelen in uw advertentieaccount (Meta Business Manager of Google Ads) gaat 100% van uw mediabudget naar zichtbaarheid, en bent u zelf eigenaar van uw accounts en data.',
+            question: 'Hoe werkt het advertentiebudget en wie bepaalt wat ik uitgeef?',
+            answer: 'U bepaalt vooraf volledig zelf uw maandbudget in uw advertentieaccount (Meta of Google), zonder verborgen marge of verrassingen. Zo gaat 100% van het afgesproken mediabudget naar lokaal bereik in uw regio en kan u het budget op elk moment aanpassen of pauzeren.',
         },
         {
             question: 'Garanderen jullie ook dat ik effectief iemand aanneem?',
@@ -403,8 +403,30 @@ export const CONTACT_COPY = {
     headingLine2: 'Geen verkooppraatje.',
     paragraph:
         'We bekijken samen welke vacatures vandaag openstaan in uw regio, wat dat u nu kost aan interim of gemiste werven, en tonen op uw eigen gsm hoe een kandidaat direct binnenkomt.',
-    primaryCtaLabel: 'Stuur een e-mail voor een afspraak →',
     secondaryCtaLabel: 'Bel rechtstreeks',
+    emailCopyLabel: 'Kopieer e-mailadres',
+    emailCopiedLabel: 'E-mail gekopieerd',
+    formTitle: 'Stuur uw aanvraag rechtstreeks door',
+    formSubtitle: 'Laat uw gegevens achter — u ontvangt binnen één werkdag een reactie.',
+    fields: {
+        ownerNameLabel: 'Uw naam',
+        ownerNamePlaceholder: 'Bijv. Marc De Vos',
+        companyNameLabel: 'Bedrijfsnaam',
+        companyNamePlaceholder: 'Bijv. Bouwbedrijf De Vos BV',
+        phoneLabel: 'Gsm of telefoon',
+        phonePlaceholder: 'Bijv. +32 470 12 34 56',
+        emailLabel: 'E-mailadres (optioneel)',
+        emailPlaceholder: 'info@uwbedrijf.be',
+        cityLabel: 'Regio / gemeente (optioneel)',
+        cityPlaceholder: 'Bijv. Roeselare, Kortrijk, Gent',
+        notesLabel: 'Je vraag of aanvraag',
+        notesPlaceholder:
+            'Vertel iets meer over uw bedrijf, uw situatie of welke vakmensen/chauffeurs u vandaag zoekt.',
+    },
+    submitLabel: 'Verstuur aanvraag →',
+    submittingLabel: 'Bezig met versturen...',
+    privacyNote: 'Uw gegevens worden uitsluitend gebruikt om uw aanvraag te beantwoorden.',
+    resetLabel: 'Nog een bericht sturen',
     agendaTitle: 'Wat we in 15 minuten overlopen',
     agendaItems: [
         {
@@ -420,7 +442,7 @@ export const CONTACT_COPY = {
         {
             code: '03',
             title: 'Concrete startdatum (5 tot 7 werkdagen)',
-            detail: 'U beslist nadien zelf of en wanneer u start — geen lock-in en geen opvolgmailings.',
+            detail: 'U beslist nadien zelf of en wanneer u start — geen verplichtingen en geen halfjaarcontract.',
         },
     ],
 };

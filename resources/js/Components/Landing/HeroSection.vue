@@ -7,8 +7,8 @@ const activeTrack = ref('bouw');
 const isSubmitted = ref(false);
 
 const selectedByTrack = ref({
-    bouw: ['ervaring', 'rijbewijs', 'woonplaats'],
-    transport: ['rijbewijs', 'ervaring', 'woonplaats'],
+    bouw: ['ervaring', 'rijbewijs'],
+    transport: ['rijbewijs', 'ervaring'],
 });
 
 const currentTrack = computed(() => HERO_COPY.tracks[activeTrack.value]);
@@ -28,6 +28,10 @@ const toggleCriterion = (id) => {
 };
 
 const submitSimulation = () => {
+    if (currentSelection.value.length === 0) {
+        return;
+    }
+
     isSubmitted.value = true;
 };
 
@@ -143,36 +147,65 @@ const resetSimulation = () => {
                             </div>
 
                             <div v-if="!isSubmitted" class="mt-4 space-y-2.5">
+                                <div class="flex items-center justify-between pb-1 text-xs text-[#A1A19D]">
+                                    <span>Tik de antwoorden aan om te testen:</span>
+                                    <span class="font-mono font-medium tabular-nums text-[#F3F1EC]">
+                                        {{ currentSelection.length }}/3 geselecteerd
+                                    </span>
+                                </div>
+
                                 <button
                                     v-for="item in currentTrack.criteria"
                                     :key="item.id"
                                     type="button"
-                                    class="flex w-full items-center justify-between rounded-xl border px-4 py-3 text-left transition-colors"
+                                    class="flex w-full cursor-pointer items-center justify-between gap-4 rounded-xl border px-4 py-3 text-left transition-all duration-150"
                                     :class="
                                         currentSelection.includes(item.id)
-                                            ? 'border-white/30 bg-white/[0.04] text-[#F3F1EC]'
-                                            : 'border-white/10 bg-transparent text-[#A1A19D] hover:border-white/25'
+                                            ? 'border-[#D9481E]/75 bg-[#D9481E]/[0.1] text-[#F3F1EC]'
+                                            : 'border-white/10 bg-[#181A1D]/60 text-[#A1A19D] hover:border-white/25 hover:bg-white/[0.03]'
                                     "
                                     :aria-pressed="currentSelection.includes(item.id)"
                                     @click="toggleCriterion(item.id)"
                                 >
                                     <div>
                                         <span class="block text-xs text-[#A1A19D]">{{ item.label }}:</span>
-                                        <span class="block text-sm font-medium text-[#F3F1EC]">{{ item.value }}</span>
+                                        <span
+                                            class="block text-sm font-medium transition-colors"
+                                            :class="currentSelection.includes(item.id) ? 'text-[#F3F1EC]' : 'text-[#A1A19D]'"
+                                        >
+                                            {{ item.value }}
+                                        </span>
                                     </div>
-                                    <Check
-                                        class="h-4 w-4 shrink-0"
-                                        :class="currentSelection.includes(item.id) ? 'text-[#D9481E]' : 'text-white/25'"
-                                    />
+                                    <span
+                                        class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border transition-colors"
+                                        :class="
+                                            currentSelection.includes(item.id)
+                                                ? 'border-[#D9481E] bg-[#D9481E] text-[#F3F1EC]'
+                                                : 'border-white/25 bg-transparent'
+                                        "
+                                        aria-hidden="true"
+                                    >
+                                        <Check v-if="currentSelection.includes(item.id)" class="h-3.5 w-3.5" :stroke-width="2.75" />
+                                    </span>
                                 </button>
 
                                 <div class="pt-2">
                                     <button
                                         type="button"
-                                        class="inline-flex min-h-[46px] w-full items-center justify-center rounded-full bg-[#D9481E] px-6 py-3 text-sm font-medium text-[#F3F1EC] transition-colors hover:bg-[#C13E18]"
+                                        :disabled="currentSelection.length === 0"
+                                        class="inline-flex min-h-[46px] w-full items-center justify-center rounded-full px-6 py-3 text-sm font-medium transition-colors"
+                                        :class="
+                                            currentSelection.length > 0
+                                                ? 'bg-[#D9481E] text-[#F3F1EC] hover:bg-[#C13E18]'
+                                                : 'cursor-not-allowed border border-white/15 bg-white/[0.04] text-[#A1A19D]'
+                                        "
                                         @click="submitSimulation"
                                     >
-                                        {{ HERO_COPY.submitButton }}
+                                        {{
+                                            currentSelection.length > 0
+                                                ? HERO_COPY.submitButton
+                                                : 'Selecteer minstens 1 antwoord om te testen'
+                                        }}
                                     </button>
                                 </div>
                             </div>

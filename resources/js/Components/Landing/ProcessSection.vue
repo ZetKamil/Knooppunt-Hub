@@ -21,10 +21,10 @@ import { PROCESS_COPY } from '@/Data/landingCopy';
                 <div
                     v-for="step in PROCESS_COPY.steps"
                     :key="step.code"
-                    class="grid gap-4 py-7 lg:grid-cols-12 lg:items-baseline lg:gap-8"
+                    class="grid gap-4 py-7 lg:grid-cols-12 lg:items-center lg:gap-8"
                 >
                     <div class="lg:col-span-1">
-                        <span class="font-mono text-2xl font-medium tabular-nums text-[#D9481E] sm:text-3xl">
+                        <span class="block font-mono text-2xl font-medium leading-none tabular-nums text-[#D9481E] sm:text-3xl">
                             {{ step.code }}
                         </span>
                     </div>

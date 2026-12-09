@@ -11,6 +11,7 @@ use App\Http\Controllers\Client\ReportScheduleController;
 use App\Http\Controllers\Contractor\TaskController as ContractorTaskController;
 use App\Http\Controllers\Magic\MagicLeadController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Public\AgencyContactController;
 use App\Http\Controllers\Public\ProspectDemoController;
 use App\Http\Controllers\Public\WerkenbijController;
 use Illuminate\Support\Facades\Route;
@@ -34,6 +35,10 @@ Route::get('/', function () {
         ],
     ]);
 })->name('home');
+
+Route::post('/contact', AgencyContactController::class)
+    ->middleware('throttle:5,1')
+    ->name('contact.store');
 
 Route::get('/dashboard', DashboardController::class)
     ->middleware(['auth', 'verified'])

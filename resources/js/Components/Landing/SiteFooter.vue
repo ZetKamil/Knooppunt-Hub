@@ -13,7 +13,7 @@ defineProps({
 
 <template>
     <footer class="border-t border-white/10 bg-[#111214] text-[#F3F1EC]">
-        <div class="mx-auto max-w-7xl px-6 py-16">
+        <div class="mx-auto max-w-7xl px-6 pt-14 pb-6">
             <div class="grid gap-10 md:grid-cols-12">
                 <div class="md:col-span-4">
                     <BrandLogo variant="dark" :brand-name="agency.brand_name" />
@@ -119,7 +119,7 @@ defineProps({
                 </div>
             </div>
 
-            <div class="mt-12 border-t border-white/10 pt-8">
+            <div class="mt-10 border-t border-white/10 pt-6">
                 <p class="text-sm text-[#A1A19D]">
                     &copy; <span class="font-mono text-xs tabular-nums">{{ new Date().getFullYear() }}</span> {{ agency.legal_name }}. {{ FOOTER_COPY.rightsLabel }}
                 </p>
