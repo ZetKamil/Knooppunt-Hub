@@ -3,10 +3,12 @@
 use App\Http\Controllers\Admin\ProspectController;
 use App\Http\Controllers\Admin\ProspectPitchController;
 use App\Http\Controllers\Admin\TenantController as AdminTenantController;
+use App\Http\Controllers\Admin\TenantFulfillmentController;
 use App\Http\Controllers\Admin\TenantOperationsController;
 use App\Http\Controllers\Client\DashboardController;
 use App\Http\Controllers\Client\LeadController as ClientLeadController;
 use App\Http\Controllers\Client\ReportScheduleController;
+use App\Http\Controllers\Contractor\TaskController as ContractorTaskController;
 use App\Http\Controllers\Magic\MagicLeadController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Public\ProspectDemoController;
@@ -46,7 +48,6 @@ Route::get('/demo/{prospect:pitch_token}', [ProspectDemoController::class, 'show
 Route::post('/demo/{prospect:pitch_token}/simulate', [ProspectDemoController::class, 'simulate'])
     ->middleware('throttle:20,1')
     ->name('demo.simulate');
-
 
 Route::middleware(['signed', 'throttle:60,1'])->group(function () {
     Route::get('/magic/leads/{lead}', [MagicLeadController::class, 'show'])->name('leads.magic-link');
@@ -88,6 +89,17 @@ Route::middleware(['auth', 'verified', 'superadmin'])->prefix('admin')->name('ad
     Route::post('/prospects/import-csv', [ProspectController::class, 'importCsv'])->name('prospects.import');
     Route::get('/prospects/export-csv', [ProspectController::class, 'exportCsv'])->name('prospects.export');
     Route::post('/prospects/{prospect}/pitch', ProspectPitchController::class)->name('prospects.pitch');
+
+    Route::post('/tenants/{tenant}/apply-blueprint', [TenantFulfillmentController::class, 'applyBlueprint'])->name('tenants.apply-blueprint');
+    Route::post('/tenants/{tenant}/assets', [TenantFulfillmentController::class, 'storeAsset'])->name('tenants.assets.store');
+    Route::patch('/tenants/{tenant}/tasks/{task}', [TenantFulfillmentController::class, 'updateTask'])
+        ->scopeBindings()
+        ->name('tenants.tasks.update');
+});
+
+Route::middleware(['auth', 'verified', 'contractor'])->prefix('contractor')->name('contractor.')->group(function () {
+    Route::get('/tasks', [ContractorTaskController::class, 'index'])->name('tasks.index');
+    Route::patch('/tasks/{task}', [ContractorTaskController::class, 'update'])->name('tasks.update');
 });
 
 require __DIR__.'/auth.php';

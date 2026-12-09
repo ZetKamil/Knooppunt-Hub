@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\Actions\Prospects;
 
+use App\Actions\Fulfillment\ApplyBlueprintToTenantAction;
 use App\Actions\Tenants\CreateTenantWithOwnerAction;
 use App\DTOs\CreateTenantData;
 use App\Enums\ProspectStatus;
+use App\Models\NicheBlueprint;
 use App\Models\Prospect;
 use App\Models\Tenant;
 use App\Models\User;
@@ -21,6 +23,7 @@ class ConvertProspectToTenantAction
 {
     public function __construct(
         private readonly CreateTenantWithOwnerAction $createTenantWithOwner,
+        private readonly ApplyBlueprintToTenantAction $applyBlueprint,
     ) {}
 
     /**
@@ -28,7 +31,7 @@ class ConvertProspectToTenantAction
      *
      * @return array{tenant: Tenant, owner: User, plain_api_key: string, temporary_password: string}
      */
-    public function execute(Prospect $prospect, ?string $ownerEmail = null): array
+    public function execute(Prospect $prospect, ?string $ownerEmail = null, ?NicheBlueprint $blueprint = null): array
     {
         if ($prospect->status === ProspectStatus::Converted) {
             throw new DomainException('Prospect is already converted to a tenant.');
@@ -54,9 +57,21 @@ class ConvertProspectToTenantAction
             notificationPhone: $prospect->phone,
         );
 
-        return DB::transaction(function () use ($prospect, $dto): array {
+        $resolvedBlueprint = $blueprint
+            ?? $prospect->nicheBlueprint
+            ?? NicheBlueprint::query()->where('is_active', true)->first();
+
+        return DB::transaction(function () use ($prospect, $dto, $resolvedBlueprint): array {
             $result = $this->createTenantWithOwner->execute($dto);
 
+            if ($resolvedBlueprint !== null) {
+                $this->applyBlueprint->execute($result['tenant'], $resolvedBlueprint, [
+                    'company_name' => $prospect->company_name,
+                    'city' => $prospect->city ?: 'West-Vlaanderen',
+                ]);
+            }
+
+            $prospect->converted_tenant_id = $result['tenant']->id;
             $prospect->status = ProspectStatus::Converted;
             $prospect->save();
 

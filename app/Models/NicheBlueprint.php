@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 #[Fillable([
     'slug',
+    'market_code',
     'name',
     'industry_keywords',
     'campaign_type',

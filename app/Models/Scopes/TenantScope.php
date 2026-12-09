@@ -27,6 +27,12 @@ class TenantScope implements Scope
 
         if ($user->isSuperAdmin()) {
             return;
+            if ($user->isContractor()) {
+                // Contractors must never read tenant-scoped client data via TenantScope.
+                $builder->whereRaw('1 = 0');
+
+                return;
+            }
         }
 
         $builder->where($model->qualifyColumn('tenant_id'), $user->tenant_id);

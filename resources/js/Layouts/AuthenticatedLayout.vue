@@ -34,12 +34,26 @@ const showingNavigationDropdown = ref(false);
                                 class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex"
                             >
                                 <NavLink
+                                    v-if="$page.props.auth.user?.role !== 'contractor'"
                                     :href="route('dashboard')"
                                     :active="route().current('dashboard')"
                                 >
                                     Dashboard
                                 </NavLink>
-                                <NavLink :href="route('leads.index')" :active="route().current('leads.*')">Leads</NavLink>
+                                <NavLink
+                                    v-if="$page.props.auth.user?.role !== 'contractor'"
+                                    :href="route('leads.index')"
+                                    :active="route().current('leads.*')"
+                                >
+                                    Leads
+                                </NavLink>
+                                <NavLink
+                                    v-if="$page.props.auth.user?.role === 'contractor'"
+                                    :href="route('contractor.tasks.index')"
+                                    :active="route().current('contractor.*')"
+                                >
+                                    Opdrachten
+                                </NavLink>
                                 <NavLink
                                     v-if="$page.props.auth.user?.tenant_id !== null"
                                     :href="route('settings.reports.edit')"
@@ -163,16 +177,25 @@ const showingNavigationDropdown = ref(false);
                 >
                     <div class="space-y-1 pb-3 pt-2">
                         <ResponsiveNavLink
+                            v-if="$page.props.auth.user?.role !== 'contractor'"
                             :href="route('dashboard')"
                             :active="route().current('dashboard')"
                         >
                             Dashboard
                         </ResponsiveNavLink>
                         <ResponsiveNavLink
+                            v-if="$page.props.auth.user?.role !== 'contractor'"
                             :href="route('leads.index')"
                             :active="route().current('leads.*')"
                         >
                             Leads
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            v-if="$page.props.auth.user?.role === 'contractor'"
+                            :href="route('contractor.tasks.index')"
+                            :active="route().current('contractor.*')"
+                        >
+                            Opdrachten
                         </ResponsiveNavLink>
                         <ResponsiveNavLink
                             v-if="$page.props.auth.user?.tenant_id !== null"

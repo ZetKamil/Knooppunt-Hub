@@ -284,6 +284,70 @@ class NicheBlueprintSeeder extends Seeder
                     'Special Ad Category: EMPLOYMENT gecontroleerd (straal >= 15 km)',
                 ],
             ],
+            [
+                'slug' => 'hgv-driver-uk',
+                'market_code' => 'UK',
+                'name' => 'HGV Class 1 / C+E Driver (UK)',
+                'industry_keywords' => ['hgv', 'lorry', 'haulage', 'uk driver', 'class 1'],
+                'campaign_type' => CampaignType::Recruitment->value,
+                'default_hourly_wage_cents' => 1800,
+                'default_interim_coeff_bps' => 185,
+                'default_interim_saving_cents' => 240_000,
+                'werkenbij_template' => [
+                    'job_title' => 'HGV Class 1 (C+E) Driver',
+                    'headline' => 'HGV Class 1 Drivers Wanted Near {{city}} (60-Sec Apply)',
+                    'subheadline' => 'Modern fleet, guaranteed hours, and direct permanent contract with {{company_name}}.',
+                    'primary_color' => '#0F172A',
+                    'benefits' => [
+                        'Competitive hourly rate + overtime & night-out allowance',
+                        'Assigned modern tractor unit starting from {{city}} depot',
+                        'Permanent PAYE contract — no agency middlemen',
+                    ],
+                    'questions' => [
+                        'Which licence & cards do you currently hold?',
+                        'Which shift pattern do you prefer?',
+                        'How soon can you start?',
+                    ],
+                    'chips' => [
+                        ['Class 1 (C+E) + CPC + Digi-Tacho', 'Class 2 (C) + CPC', 'ADR Certified'],
+                        ['Days (Home every night)', 'Tramping / Nights', 'Flexible'],
+                        ['Immediately', '1-2 weeks notice', 'Just exploring'],
+                    ],
+                ],
+                'ad_pack_template' => [
+                    'meta_primary_texts' => [
+                        "HGV Class 1 driver near {{city}}? Tired of agency shifts? {{company_name}} is hiring permanent drivers directly with assigned modern units and guaranteed hours.\n\nNo CV needed — answer 3 quick questions in 45 seconds and speak directly with our Transport Manager.",
+                    ],
+                    'meta_headlines' => [
+                        'HGV Class 1 Driver — {{city}}',
+                        'Permanent PAYE — No CV Needed',
+                    ],
+                    'meta_descriptions' => ['Apply on mobile in 45 seconds.'],
+                    'google_headlines' => [
+                        'HGV Class 1 Driver {{city}}',
+                        'Permanent PAYE Driver Jobs',
+                        'Apply In 45s — No CV',
+                    ],
+                    'google_descriptions' => ['HGV Class 1 drivers wanted near {{city}} at {{company_name}}. Modern fleet, permanent contract.'],
+                    'creative_brief' => [
+                        'formats' => ['1080x1080 (Feed)', '1080x1920 (Stories/Reels)'],
+                        'visual_direction' => 'Clean branded tractor-trailer unit at the {{city}} yard.',
+                        'overlay_text' => 'HGV CLASS 1 DRIVERS WANTED — {{city}} | PERMANENT PAYE',
+                    ],
+                ],
+                'followup_template' => [
+                    'whatsapp_templates' => [
+                        'Hi {{candidate_name}}, thanks for applying for the HGV role at {{company_name}}. Is your Driver CPC & Digi-Tacho card currently up to date?',
+                    ],
+                    'agency_updates' => [
+                        ['title' => 'UK HGV Recruitment Funnel Live', 'description' => 'Mobile zero-CV funnel and Meta Employment campaign prepared for {{city}}.'],
+                    ],
+                ],
+                'checklist_template' => [
+                    'Confirm UK Meta Special Ad Category: EMPLOYMENT (>= 15 miles / 25 km radius)',
+                    'Collect 3 fleet photos + test 3-second Speed-to-Lead alert',
+                ],
+            ],
         ];
 
         foreach ($blueprints as $data) {

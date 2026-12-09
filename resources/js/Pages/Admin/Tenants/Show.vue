@@ -1,7 +1,7 @@
 <script setup>
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
-import { AlertTriangle, ExternalLink, KeyRound, RefreshCw, ShieldCheck } from '@lucide/vue';
+import { AlertTriangle, CheckSquare, ClipboardCopy, ExternalLink, KeyRound, Layers, RefreshCw, ShieldCheck } from '@lucide/vue';
 
 const props = defineProps({
     tenant: {
@@ -15,6 +15,30 @@ const props = defineProps({
     agencyUpdates: {
         type: Array,
         required: true,
+    },
+    blueprints: {
+        type: Array,
+        default: () => [],
+    },
+    campaignPacks: {
+        type: Array,
+        default: () => [],
+    },
+    tasks: {
+        type: Array,
+        default: () => [],
+    },
+    assets: {
+        type: Array,
+        default: () => [],
+    },
+    contractors: {
+        type: Array,
+        default: () => [],
+    },
+    taskStatuses: {
+        type: Array,
+        default: () => [],
     },
     werkenbijUrl: {
         type: String,
@@ -68,6 +92,45 @@ const updateForm = useForm({
     title: '',
     description: '',
 });
+
+const blueprintForm = useForm({
+    niche_blueprint_id: props.tenant.niche_blueprint_id ?? (props.blueprints[0]?.id ?? ''),
+    city: props.tenant.custom_values?.city ?? 'Roeselare',
+    radius_km: Number(props.tenant.custom_values?.radius_km ?? 20),
+    job_title: props.tenant.werkenbij_config?.job_title ?? '',
+});
+
+const assetForm = useForm({
+    type: 'photo_raw',
+    label: '',
+    external_url: '',
+});
+
+function applyBlueprint() {
+    blueprintForm.post(route('admin.tenants.apply-blueprint', props.tenant.id), { preserveScroll: true });
+}
+
+function addAsset() {
+    assetForm.post(route('admin.tenants.assets.store', props.tenant.id), {
+        preserveScroll: true,
+        onSuccess: () => assetForm.reset('label', 'external_url'),
+    });
+}
+
+function updateTaskAssignment(taskId, assignedToUserId, status) {
+    router.patch(
+        route('admin.tenants.tasks.update', { tenant: props.tenant.id, task: taskId }),
+        {
+            assigned_to_user_id: assignedToUserId || null,
+            status,
+        },
+        { preserveScroll: true },
+    );
+}
+
+function copyText(text) {
+    navigator.clipboard?.writeText(text);
+}
 
 function saveTenant() {
     tenantForm
@@ -192,6 +255,123 @@ function publishAgencyUpdate() {
                         <p v-if="$page.props.flash.generated_secrets.temporary_password">
                             <strong>Tijdelijk wachtwoord eigenaar:</strong> {{ $page.props.flash.generated_secrets.temporary_password }}
                         </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                    <!-- 1-Click Blueprint Snapshot -->
+                    <form @submit.prevent="applyBlueprint" class="space-y-4 rounded-xl border border-indigo-100 bg-white p-6 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <h3 class="flex items-center gap-2 text-base font-semibold text-gray-900">
+                                <Layers class="h-4 w-4 text-indigo-600" />
+                                1-Klik Niche Blueprint ({{ tenant.market_code }})
+                            </h3>
+                        </div>
+                        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                            <select v-model="blueprintForm.niche_blueprint_id" required class="rounded-lg border-gray-300 text-sm sm:col-span-2">
+                                <option value="" disabled>Selecteer branche-blueprint</option>
+                                <option v-for="bp in blueprints" :key="bp.id" :value="bp.id">
+                                    [{{ bp.market_code }}] {{ bp.name }}
+                                </option>
+                            </select>
+                            <input v-model="blueprintForm.city" type="text" required placeholder="Stad / Regio" class="rounded-lg border-gray-300 text-sm" />
+                            <input v-model.number="blueprintForm.radius_km" type="number" min="10" max="150" placeholder="Straal (km)" class="rounded-lg border-gray-300 text-sm" />
+                        </div>
+                        <button type="submit" :disabled="blueprintForm.processing" class="rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700">
+                            Blueprint toepassen (&lt;5s setup)
+                        </button>
+                    </form>
+
+                    <!-- Client Assets Vault -->
+                    <form @submit.prevent="addAsset" class="space-y-4 rounded-xl bg-white p-6 shadow-sm ring-1 ring-gray-100">
+                        <h3 class="text-base font-semibold text-gray-900">Bestanden &amp; Media ({{ assets.length }})</h3>
+                        <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                            <select v-model="assetForm.type" class="rounded-lg border-gray-300 text-xs">
+                                <option value="photo_raw">Werffoto’s</option>
+                                <option value="video_raw">Video’s</option>
+                                <option value="logo">Logo</option>
+                                <option value="drive_link">Google Drive map</option>
+                            </select>
+                            <input v-model="assetForm.label" type="text" required placeholder="Label (bijv. Foto’s werf)" class="rounded-lg border-gray-300 text-xs" />
+                            <input v-model="assetForm.external_url" type="url" required placeholder="https://drive.google.com/..." class="rounded-lg border-gray-300 text-xs" />
+                        </div>
+                        <button type="submit" class="rounded-lg bg-gray-900 px-3 py-1.5 text-xs font-semibold text-white">
+                            Asset toevoegen
+                        </button>
+                        <ul v-if="assets.length > 0" class="space-y-1 text-xs">
+                            <li v-for="a in assets" :key="a.id" class="flex items-center justify-between">
+                                <a :href="a.external_url" target="_blank" class="text-indigo-600 underline">{{ a.label }} ({{ a.type }})</a>
+                            </li>
+                        </ul>
+                    </form>
+                </div>
+
+                <!-- Fulfillment Tasks Queue -->
+                <div v-if="tasks.length > 0" class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-gray-100">
+                    <h3 class="mb-4 flex items-center gap-2 text-base font-semibold text-gray-900">
+                        <CheckSquare class="h-4 w-4 text-emerald-600" />
+                        Fulfillment Checklist ({{ tasks.length }} stappen)
+                    </h3>
+                    <div class="divide-y divide-gray-100">
+                        <div v-for="task in tasks" :key="task.id" class="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-900">{{ task.sort_order }}. {{ task.title }}</p>
+                                <p class="text-xs text-gray-500">{{ task.instructions }}</p>
+                                <a v-if="task.deliverable_url" :href="task.deliverable_url" target="_blank" class="text-xs font-medium text-indigo-600 underline">
+                                    Oplevering bekijken &rarr;
+                                </a>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <select
+                                    :value="task.assigned_to_user_id ?? ''"
+                                    @change="updateTaskAssignment(task.id, $event.target.value ? Number($event.target.value) : null, task.status)"
+                                    class="rounded-lg border-gray-300 text-xs"
+                                >
+                                    <option value="">Niet toegewezen</option>
+                                    <option v-for="c in contractors" :key="c.id" :value="c.id">
+                                        {{ c.name }} ({{ c.contractor_specialty ?? c.role }})
+                                    </option>
+                                </select>
+                                <select
+                                    :value="task.status"
+                                    @change="updateTaskAssignment(task.id, task.assigned_to_user_id, $event.target.value)"
+                                    class="rounded-lg border-gray-300 text-xs"
+                                >
+                                    <option v-for="s in taskStatuses" :key="s.value" :value="s.value">{{ s.label }}</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Generated Campaign Pack (1-Click Copy) -->
+                <div v-if="campaignPacks.length > 0" class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-gray-100">
+                    <h3 class="mb-3 text-base font-semibold text-gray-900">Gegenereerd Advertentiepakket (1-Klik Kopiëren)</h3>
+                    <div v-if="campaignPacks[0].compliance_warnings?.length" class="mb-4 rounded-lg bg-amber-50 p-3 text-xs text-amber-900">
+                        <strong>Compliance Waarschuwingen:</strong>
+                        <ul class="mt-1 list-disc pl-4">
+                            <li v-for="(w, i) in campaignPacks[0].compliance_warnings" :key="i">{{ w }}</li>
+                        </ul>
+                    </div>
+                    <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                        <div class="space-y-2 rounded-lg bg-gray-50 p-4 text-xs">
+                            <p class="font-semibold text-gray-800">Meta Primary Texts (Employment):</p>
+                            <div v-for="(txt, idx) in campaignPacks[0].meta_ad_copy?.primary_texts ?? []" :key="idx" class="flex items-start justify-between gap-2 rounded bg-white p-2 ring-1 ring-gray-200">
+                                <p class="whitespace-pre-line text-gray-700">{{ txt }}</p>
+                                <button type="button" @click="copyText(txt)" class="shrink-0 rounded bg-gray-100 p-1 hover:bg-gray-200">
+                                    <ClipboardCopy class="h-3.5 w-3.5" />
+                                </button>
+                            </div>
+                        </div>
+                        <div class="space-y-2 rounded-lg bg-gray-50 p-4 text-xs">
+                            <p class="font-semibold text-gray-800">Google RSA Headlines &amp; Creative Brief:</p>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span v-for="(h, idx) in campaignPacks[0].google_ad_copy?.headlines ?? []" :key="idx" class="rounded bg-white px-2 py-1 ring-1 ring-gray-200">{{ h }}</span>
+                            </div>
+                            <p class="pt-2 text-gray-700">
+                                <strong>Brief:</strong> {{ campaignPacks[0].creative_brief?.visual_direction }}
+                            </p>
+                        </div>
                     </div>
                 </div>
 

@@ -7,10 +7,14 @@ namespace App\Http\Controllers\Admin;
 use App\Actions\Tenants\CreateTenantWithOwnerAction;
 use App\DTOs\CreateTenantData;
 use App\Enums\CampaignStatus;
+use App\Enums\FulfillmentTaskStatus;
+use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreTenantRequest;
 use App\Http\Requests\Admin\UpdateTenantRequest;
+use App\Models\NicheBlueprint;
 use App\Models\Tenant;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -91,11 +95,44 @@ class TenantController extends Controller
             ->limit(10)
             ->get();
 
+        $blueprints = NicheBlueprint::query()
+            ->select(['id', 'slug', 'market_code', 'name'])
+            ->where('is_active', true)
+            ->orderBy('market_code')
+            ->orderBy('name')
+            ->get();
+
+        $campaignPacks = $tenant->campaignPacks()
+            ->select(['id', 'tenant_id', 'campaign_id', 'niche_blueprint_id', 'status', 'meta_ad_copy', 'google_ad_copy', 'creative_brief', 'compliance_warnings'])
+            ->latest()
+            ->get();
+
+        $tasks = $tenant->fulfillmentTasks()
+            ->select(['id', 'tenant_id', 'assigned_to_user_id', 'task_type', 'title', 'instructions', 'status', 'sort_order', 'deliverable_url'])
+            ->with(['assignee:id,name'])
+            ->orderBy('sort_order')
+            ->get();
+
+        $assets = $tenant->assets()
+            ->select(['id', 'tenant_id', 'type', 'label', 'external_url'])
+            ->latest()
+            ->get();
+
+        $contractors = User::query()
+            ->select(['id', 'name', 'role', 'contractor_specialty'])
+            ->whereIn('role', [UserRole::SuperAdmin, UserRole::Contractor])
+            ->where('is_active', true)
+            ->orderBy('name')
+            ->get();
+
         return Inertia::render('Admin/Tenants/Show', [
             'tenant' => [
                 'id' => $tenant->id,
                 'name' => $tenant->name,
                 'slug' => $tenant->slug,
+                'market_code' => $tenant->market_code ?? 'BE',
+                'niche_blueprint_id' => $tenant->niche_blueprint_id,
+                'custom_values' => $tenant->custom_values,
                 'api_key_prefix' => $tenant->api_key_prefix,
                 'notification_email' => $tenant->notification_email,
                 'notification_phone' => $tenant->notification_phone,
@@ -108,6 +145,15 @@ class TenantController extends Controller
             ],
             'campaigns' => $campaigns,
             'agencyUpdates' => $agencyUpdates,
+            'blueprints' => $blueprints,
+            'campaignPacks' => $campaignPacks,
+            'tasks' => $tasks,
+            'assets' => $assets,
+            'contractors' => $contractors,
+            'taskStatuses' => collect(FulfillmentTaskStatus::cases())->map(fn (FulfillmentTaskStatus $s): array => [
+                'value' => $s->value,
+                'label' => $s->label(),
+            ])->all(),
             'werkenbijUrl' => route('werkenbij.show', $tenant->slug),
             'apiEndpoint' => url('/api/v1/leads'),
         ]);

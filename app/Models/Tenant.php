@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 #[Fillable([
     'name',
     'slug',
+    'market_code',
     'logo_path',
     'meta_ad_account_id',
     'fb_page_id',
@@ -69,5 +70,20 @@ class Tenant extends Model
     public function reportSchedule(): HasOne
     {
         return $this->hasOne(ReportSchedule::class);
+    }
+
+    public function assets(): HasMany
+    {
+        return $this->hasMany(TenantAsset::class);
+    }
+
+    public function campaignPacks(): HasMany
+    {
+        return $this->hasMany(TenantCampaignPack::class);
+    }
+
+    public function fulfillmentTasks(): HasMany
+    {
+        return $this->hasMany(FulfillmentTask::class);
     }
 }

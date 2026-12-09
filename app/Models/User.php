@@ -36,6 +36,16 @@ class User extends Authenticatable
         ];
     }
 
+    public function isClient(): bool
+    {
+        return $this->role === UserRole::Client;
+    }
+
+    public function isContractor(): bool
+    {
+        return $this->role === UserRole::Contractor;
+    }
+
     public function tenant(): BelongsTo
     {
         return $this->belongsTo(Tenant::class);

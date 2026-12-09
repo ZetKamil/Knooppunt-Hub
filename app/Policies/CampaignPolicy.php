@@ -14,7 +14,7 @@ class CampaignPolicy
 {
     public function viewAny(User $user): bool
     {
-        return $user->isSuperAdmin() || $user->tenant_id !== null;
+        return $user->isSuperAdmin() || ($user->isClient() && $user->tenant_id !== null);
     }
 
     public function view(User $user, Campaign $campaign): bool
