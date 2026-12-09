@@ -1,7 +1,7 @@
 <script setup>
 import { Link } from '@inertiajs/vue3';
 import BrandLogo from '@/Components/BrandLogo.vue';
-import { FOOTER_COPY } from '@/Data/landingCopy';
+import { FOOTER_COPY, NAV_COPY } from '@/Data/landingCopy';
 
 defineProps({
     agency: {
@@ -14,8 +14,8 @@ defineProps({
 <template>
     <footer class="border-t border-white/10 bg-[#111214] text-[#F3F1EC]">
         <div class="mx-auto max-w-7xl px-6 py-16">
-            <div class="grid gap-12 md:grid-cols-12">
-                <div class="md:col-span-5">
+            <div class="grid gap-10 md:grid-cols-12">
+                <div class="md:col-span-4">
                     <BrandLogo variant="dark" :brand-name="agency.brand_name" />
                     <p class="mt-4 max-w-sm text-sm leading-relaxed text-[#A1A19D]">
                         {{ FOOTER_COPY.description }}
@@ -25,7 +25,7 @@ defineProps({
                     </p>
                 </div>
 
-                <div class="md:col-span-4">
+                <div class="md:col-span-3">
                     <h2 class="text-xs font-medium uppercase tracking-widest text-[#A1A19D]">
                         {{ FOOTER_COPY.detailsHeading }}
                     </h2>
@@ -52,6 +52,30 @@ defineProps({
                             <dd>RPR: {{ agency.rpr_city }}</dd>
                         </div>
                     </dl>
+                </div>
+
+                <div class="md:col-span-2">
+                    <h2 class="text-xs font-medium uppercase tracking-widest text-[#A1A19D]">
+                        Navigatie
+                    </h2>
+                    <ul class="mt-4 space-y-2.5 text-sm">
+                        <li v-for="item in NAV_COPY.links" :key="item.href">
+                            <a
+                                :href="item.href"
+                                class="text-[#A1A19D] transition-colors hover:text-[#F3F1EC]"
+                            >
+                                {{ item.label }}
+                            </a>
+                        </li>
+                        <li>
+                            <Link
+                                :href="route('login')"
+                                class="text-[#F3F1EC] transition-colors hover:text-[#A1A19D]"
+                            >
+                                {{ NAV_COPY.loginLabel }}
+                            </Link>
+                        </li>
+                    </ul>
                 </div>
 
                 <div class="md:col-span-3">

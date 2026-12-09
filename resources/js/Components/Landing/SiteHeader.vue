@@ -27,42 +27,53 @@ const closeMobileMenu = () => {
     mobileMenuOpen.value = false;
 };
 
+const handleKeydown = (event) => {
+    if (event.key === 'Escape' && mobileMenuOpen.value) {
+        closeMobileMenu();
+    }
+};
+
 onMounted(() => {
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('keydown', handleKeydown);
 });
 
 onUnmounted(() => {
     window.removeEventListener('scroll', handleScroll);
+    window.removeEventListener('keydown', handleKeydown);
 });
 </script>
 
 <template>
     <header
         class="sticky top-0 z-40 border-b border-[var(--line-hairline)] transition-colors duration-200"
-        :class="isScrolled ? 'bg-[#F3F1EC]/85 backdrop-blur-md' : 'bg-transparent'"
+        :class="isScrolled ? 'bg-[#F3F1EC]/90 backdrop-blur-md' : 'bg-[var(--bg-canvas)]'"
     >
         <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-            <Link :href="route('home')" class="focus:outline-none">
+            <Link
+                :href="route('home')"
+                class="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9481E] focus-visible:ring-offset-4 focus-visible:ring-offset-[#F3F1EC]"
+            >
                 <BrandLogo variant="light" :brand-name="brandName" />
             </Link>
 
-            <nav class="hidden items-center gap-8 md:flex" aria-label="Hoofdnavigatie">
+            <nav class="hidden items-center md:flex md:gap-5 lg:gap-8" aria-label="Hoofdnavigatie">
                 <a
                     v-for="item in NAV_COPY.links"
                     :key="item.href"
                     :href="item.href"
-                    class="text-sm font-medium text-[var(--ink-muted)] transition-colors hover:text-[var(--ink-primary)]"
+                    class="text-sm font-medium text-[#4A4945] transition-colors hover:text-[#111214]"
                 >
                     {{ item.label }}
                 </a>
             </nav>
 
-            <div class="hidden items-center gap-6 md:flex">
+            <div class="hidden items-center md:flex md:gap-4 lg:gap-6">
                 <Link
                     v-if="canLogin"
                     :href="route('login')"
-                    class="text-sm font-medium text-[var(--ink-muted)] transition-colors hover:text-[var(--ink-primary)]"
+                    class="text-sm font-medium text-[#4A4945] transition-colors hover:text-[#111214]"
                 >
                     {{ NAV_COPY.loginLabel }}
                 </Link>
@@ -107,6 +118,7 @@ onUnmounted(() => {
                         v-if="canLogin"
                         :href="route('login')"
                         class="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[var(--line-hairline)] px-5 py-2.5 text-sm font-medium text-[#111214]"
+                        @click="closeMobileMenu"
                     >
                         {{ NAV_COPY.loginLabel }}
                     </Link>

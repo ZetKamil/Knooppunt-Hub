@@ -24,7 +24,7 @@ export const NAV_COPY = {
 export const HERO_COPY = {
     eyebrow: 'WEST-VLAANDEREN · BOUW, TECHNIEK & TRANSPORT',
     headlineLine1: 'Vaste vakmensen en chauffeurs C/CE uit uw regio.',
-    headlineLine2: 'Zonder interimmarge of contract van 6 maanden.',
+    headlineLine2: 'Zonder interimmarge of contract van 6\u00A0maanden.',
     subtitle:
         'Werkende dakwerkers, techniekers en chauffeurs zitten niet op VDAB met een pdf-cv. Wij bereiken hen binnen 25 km rond uw zaak via Meta, filteren in 45 seconden op ervaring en rijbewijs, en sturen hun nummer meteen naar uw gsm.',
     primaryCta: {
@@ -140,9 +140,7 @@ export const SHOWCASE_COPY = {
     headingLine1: 'Wat er gebeurt zodra een vakman',
     headingLine2: 'op uw advertentie tikt.',
     subtitle:
-        'Wie binnen het uur belt, spreekt de kandidaat nog voor een concurrent hem vastlegt. Klik door de 4 stappen of gebruik Afspelen.',
-    playLabel: 'Afspelen',
-    pauseLabel: 'Pauze',
+        'Wie binnen het uur belt, spreekt de kandidaat nog voor een concurrent hem vastlegt. Klik door de 4 stappen hieronder.',
     steps: [
         {
             id: 1,
@@ -184,6 +182,8 @@ export const SHOWCASE_COPY = {
                 { label: 'Regio', value: 'Woont op 11 km (Izegem)' },
                 { label: 'Privacy', value: 'AVG-toestemming geregistreerd' },
             ],
+            bottomStatusLeft: 'Telefoonnummer geverifieerd · Izegem',
+            bottomStatusRight: 'Klaar voor sms-alarm',
         },
         step2: {
             headerLeft: 'Sms naar zaakvoerder · Bouwbedrijf De Vos',
@@ -192,6 +192,9 @@ export const SHOWCASE_COPY = {
                 'Nieuwe kandidaat Dakwerker: Tom Vermeulen (Izegem, 11 km). 6j ervaring, rijbewijs B.',
             callButton: 'Bel Tom nu (0472 84 •• ••)',
             secondaryButton: 'Open fiche zonder wachtwoord',
+            previewNote: 'Voorbeeldweergave · rechtstreekse belknop op uw gsm',
+            bottomStatusLeft: 'Sms-aflevering bevestigd',
+            bottomStatusRight: 'Opvolging binnen 24 uur aanbevolen',
         },
         step3: {
             headerLeft: 'Kandidatenopvolging · Knooppunt Hub',
@@ -407,6 +410,24 @@ export const CONTACT_COPY = {
         'We bekijken samen welke vacatures vandaag openstaan in uw regio, wat dat u nu kost aan interim of gemiste werven, en tonen op uw eigen gsm hoe een kandidaat direct binnenkomt.',
     primaryCtaLabel: 'Stuur een e-mail voor een afspraak →',
     secondaryCtaLabel: 'Bel rechtstreeks',
+    agendaTitle: 'Wat we in 15 minuten overlopen',
+    agendaItems: [
+        {
+            code: '01',
+            title: 'Uw openstaande vacature & straal',
+            detail: 'We bekijken welke profielen u zoekt en binnen welke regio rond uw depot kandidaten haalbaar zijn.',
+        },
+        {
+            code: '02',
+            title: 'Live sms-test op uw eigen gsm',
+            detail: 'U ziet meteen hoe een kwalificatie zonder cv en een Magic Link op uw eigen toestel binnenkomen.',
+        },
+        {
+            code: '03',
+            title: 'Concrete startdatum (5 tot 7 werkdagen)',
+            detail: 'U beslist nadien zelf of en wanneer u start — geen lock-in en geen opvolgmailings.',
+        },
+    ],
 };
 
 export const FOOTER_COPY = {

@@ -37,55 +37,53 @@ const resetSimulation = () => {
 </script>
 
 <template>
-    <section class="bg-[var(--bg-canvas)] pb-24">
+    <section class="bg-[var(--bg-canvas)] pb-14 lg:pb-20">
         <div class="mx-auto max-w-7xl px-6">
-            <div class="pt-14 pb-12 lg:pt-20">
-                <div class="flex items-center gap-2.5 text-xs font-medium uppercase tracking-widest text-[var(--ink-muted)]">
+            <div class="pt-10 pb-8 lg:pt-14 lg:pb-10">
+                <div class="flex items-center gap-2.5 text-xs font-medium uppercase tracking-widest text-[#4A4945]">
                     <span class="h-2 w-2 rounded-full bg-[#D9481E]" aria-hidden="true" />
                     <span>{{ HERO_COPY.eyebrow }}</span>
                 </div>
 
-                <h1 class="mt-6 font-display text-[clamp(2.6rem,5.8vw,5.25rem)] font-medium leading-[0.98] tracking-[-0.04em] text-[#111214]">
+                <h1 class="mt-5 font-display text-[clamp(2.3rem,4.7vw,4.5rem)] font-medium leading-[1.02] tracking-[-0.035em] text-[#111214]">
                     <span class="block overflow-hidden pb-1">
                         <span class="hero-reveal-line block">
                             {{ HERO_COPY.headlineLine1 }}
                         </span>
                     </span>
                     <span class="block overflow-hidden pb-2">
-                        <span class="hero-reveal-line hero-reveal-line-delay block font-serif font-normal italic leading-[1.08] tracking-[-0.015em] text-[#5A5955]">
+                        <span class="hero-reveal-line hero-reveal-line-delay mt-1 block font-serif font-medium italic leading-[1.1] tracking-[-0.015em] text-[#454440]">
                             {{ HERO_COPY.headlineLine2 }}
                         </span>
                     </span>
                 </h1>
             </div>
 
-            <div class="grid gap-10 border-t border-[var(--line-hairline)] pt-10 lg:grid-cols-12 lg:gap-12">
-                <div class="flex flex-col justify-between gap-8 lg:col-span-5">
-                    <div>
-                        <p class="text-base leading-relaxed text-[#5A5955]">
-                            {{ HERO_COPY.subtitle }}
-                        </p>
+            <div class="grid gap-10 border-t border-[var(--line-hairline)] pt-8 lg:grid-cols-12 lg:items-start lg:gap-12">
+                <div class="flex flex-col justify-start lg:col-span-5">
+                    <p class="text-base leading-relaxed text-[#454440] sm:text-[17px]">
+                        {{ HERO_COPY.subtitle }}
+                    </p>
 
-                        <div class="mt-8 flex flex-wrap items-center gap-5">
-                            <a
-                                :href="HERO_COPY.primaryCta.href"
-                                class="inline-flex items-center justify-center rounded-full bg-[#111214] px-6 py-3 text-sm font-medium text-[#F3F1EC] transition-colors hover:bg-[#26282C]"
-                            >
-                                {{ HERO_COPY.primaryCta.label }}
-                            </a>
+                    <div class="mt-7 flex flex-wrap items-center gap-5">
+                        <a
+                            :href="HERO_COPY.primaryCta.href"
+                            class="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#111214] px-6 py-3 text-sm font-medium text-[#F3F1EC] transition-colors hover:bg-[#26282C]"
+                        >
+                            {{ HERO_COPY.primaryCta.label }}
+                        </a>
 
-                            <a
-                                :href="HERO_COPY.secondaryCta.href"
-                                class="text-sm font-medium text-[#111214] underline decoration-[#111214]/35 underline-offset-4 transition-colors hover:decoration-[#111214]"
-                            >
-                                {{ HERO_COPY.secondaryCta.label }}
-                            </a>
-                        </div>
+                        <a
+                            :href="HERO_COPY.secondaryCta.href"
+                            class="text-sm font-medium text-[#111214] underline decoration-[#111214]/40 underline-offset-4 transition-colors hover:decoration-[#111214]"
+                        >
+                            {{ HERO_COPY.secondaryCta.label }}
+                        </a>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-4 pt-2 text-xs font-medium text-[#5A5955]">
+                    <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[var(--line-hairline)] pt-5 text-xs font-medium text-[#454440]">
                         <span>{{ HERO_COPY.facts[0] }}</span>
-                        <span class="h-3.5 w-px bg-[var(--line-hairline)]" aria-hidden="true" />
+                        <span class="hidden h-3.5 w-px bg-[var(--line-hairline)] sm:inline-block" aria-hidden="true" />
                         <span>{{ HERO_COPY.facts[1] }}</span>
                     </div>
                 </div>
@@ -116,37 +114,40 @@ const resetSimulation = () => {
                             </div>
                         </div>
 
-                        <div class="mt-6">
-                            <div class="relative overflow-hidden border border-white/10 bg-[#181A1D] p-5">
+                        <div class="mt-5">
+                            <div class="relative overflow-hidden rounded-xl border border-white/10 bg-[#181A1D] p-5">
                                 <img
                                     :src="currentTrack.imageUrl"
                                     :alt="currentTrack.imageAlt"
-                                    class="absolute inset-0 h-full w-full object-cover opacity-20"
+                                    class="absolute inset-0 h-full w-full object-cover opacity-45"
                                     loading="lazy"
                                 />
-                                <div class="absolute inset-0 bg-[#111214]/75" aria-hidden="true" />
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-r from-[#111214]/95 via-[#111214]/75 to-[#111214]/40"
+                                    aria-hidden="true"
+                                />
 
                                 <div class="relative z-10 flex flex-wrap items-start justify-between gap-3">
                                     <div>
                                         <h2 class="font-display text-lg font-medium leading-snug tracking-[-0.02em] text-[#F3F1EC]">
                                             {{ currentTrack.adTitle }}
                                         </h2>
-                                        <p class="mt-1.5 text-sm text-[#A1A19D]">
+                                        <p class="mt-1.5 text-sm text-[#D6D4CE]">
                                             {{ currentTrack.adSubtitle }}
                                         </p>
                                     </div>
-                                    <span class="rounded-full border border-white/20 bg-[#111214]/80 px-3 py-1 text-xs font-medium text-[#F3F1EC]">
+                                    <span class="rounded-full border border-white/25 bg-[#111214]/85 px-3 py-1 text-xs font-medium text-[#F3F1EC]">
                                         {{ currentTrack.adTag }}
                                     </span>
                                 </div>
                             </div>
 
-                            <div v-if="!isSubmitted" class="mt-5 space-y-2.5">
+                            <div v-if="!isSubmitted" class="mt-4 space-y-2.5">
                                 <button
                                     v-for="item in currentTrack.criteria"
                                     :key="item.id"
                                     type="button"
-                                    class="flex w-full items-center justify-between border px-4 py-3 text-left transition-colors"
+                                    class="flex w-full items-center justify-between rounded-xl border px-4 py-3 text-left transition-colors"
                                     :class="
                                         currentSelection.includes(item.id)
                                             ? 'border-white/30 bg-white/[0.04] text-[#F3F1EC]'
@@ -165,10 +166,10 @@ const resetSimulation = () => {
                                     />
                                 </button>
 
-                                <div class="pt-3">
+                                <div class="pt-2">
                                     <button
                                         type="button"
-                                        class="inline-flex w-full min-h-[46px] items-center justify-center rounded-full bg-[#D9481E] px-6 py-3 text-sm font-medium text-[#F3F1EC] transition-colors hover:bg-[#C13E18]"
+                                        class="inline-flex min-h-[46px] w-full items-center justify-center rounded-full bg-[#D9481E] px-6 py-3 text-sm font-medium text-[#F3F1EC] transition-colors hover:bg-[#C13E18]"
                                         @click="submitSimulation"
                                     >
                                         {{ HERO_COPY.submitButton }}
@@ -178,7 +179,7 @@ const resetSimulation = () => {
 
                             <div
                                 v-else
-                                class="mt-5 border border-[#D9481E]/50 bg-[#181A1D] p-6"
+                                class="mt-4 rounded-xl border border-[#D9481E]/50 bg-[#181A1D] p-6"
                             >
                                 <div class="flex items-start gap-3">
                                     <Check class="mt-0.5 h-5 w-5 shrink-0 text-[#D9481E]" />

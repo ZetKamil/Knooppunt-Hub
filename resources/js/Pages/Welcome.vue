@@ -33,6 +33,10 @@ defineProps({
                 name="description"
                 :content="META_COPY.description"
             />
+            <meta property="og:title" :content="META_COPY.title" />
+            <meta property="og:description" :content="META_COPY.description" />
+            <meta property="og:type" content="website" />
+            <meta property="og:locale" content="nl_BE" />
         </Head>
 
         <SiteHeader
