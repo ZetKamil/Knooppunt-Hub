@@ -23,7 +23,7 @@ import { PRICING_COPY } from '@/Data/landingCopy';
             </div>
 
             <div class="mt-12 grid divide-y divide-[var(--line-hairline)] border-y border-[var(--line-hairline)] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
-                <!-- Kolumna 1: Beheer & Software -->
+                <!-- Kolumna 1: Campagnebeheer & Portaal + eenmalige opstart € 750 -->
                 <div class="flex flex-col justify-between p-8 sm:p-10 lg:pl-0">
                     <div>
                         <p class="text-xs font-medium uppercase tracking-widest text-[#D9481E]">
@@ -37,9 +37,14 @@ import { PRICING_COPY } from '@/Data/landingCopy';
                             {{ PRICING_COPY.management.priceNote }}
                         </p>
 
-                        <p class="mt-5 text-base leading-relaxed text-[#454440] lg:min-h-[60px]">
-                            {{ PRICING_COPY.management.description }}
-                        </p>
+                        <div class="mt-5 border-t border-[var(--line-hairline)] pt-4 lg:min-h-[104px]">
+                            <p class="font-display text-base font-medium text-[#111214]">
+                                {{ PRICING_COPY.management.setupTitle }}
+                            </p>
+                            <p class="mt-1 text-sm leading-relaxed text-[#454440]">
+                                {{ PRICING_COPY.management.setupDetail }}
+                            </p>
+                        </div>
 
                         <ul class="mt-6 space-y-3 border-t border-[var(--line-hairline)] pt-6 text-base text-[#111214]">
                             <li
@@ -77,9 +82,11 @@ import { PRICING_COPY } from '@/Data/landingCopy';
                             {{ PRICING_COPY.mediaBudget.priceNote }}
                         </p>
 
-                        <p class="mt-5 text-base leading-relaxed text-[#454440] lg:min-h-[60px]">
-                            {{ PRICING_COPY.mediaBudget.description }}
-                        </p>
+                        <div class="mt-5 border-t border-[var(--line-hairline)] pt-4 lg:min-h-[104px]">
+                            <p class="text-base leading-relaxed text-[#454440]">
+                                {{ PRICING_COPY.mediaBudget.description }}
+                            </p>
+                        </div>
 
                         <ul class="mt-6 space-y-3 border-t border-[var(--line-hairline)] pt-6 text-base text-[#111214]">
                             <li

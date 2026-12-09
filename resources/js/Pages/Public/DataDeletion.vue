@@ -6,10 +6,7 @@ import BrandLogo from '@/Components/BrandLogo.vue';
 defineProps({
     agency: {
         type: Object,
-        default: () => ({
-            brand_name: 'Knooppunt Hub',
-            privacy_email: 'privacy@knooppunthub.be',
-        }),
+        required: true,
     },
 });
 </script>
@@ -47,7 +44,7 @@ defineProps({
                 </header>
 
                 <p class="text-base leading-relaxed text-[#5A5955]">
-                    Wilt u uw persoonsgegevens (ingediend via een formulier op deze website of via Meta Lead Ads)
+                    Wilt u uw persoonsgegevens (ingediend via een mobiel werkenbij-formulier zonder cv, Google Ads of via Meta Lead Ads)
                     vroegtijdig laten verwijderen vóór het verstrijken van de standaard bewaartermijn van <span class="font-mono text-sm tabular-nums text-[#111214]">30</span> dagen?
                 </p>
 

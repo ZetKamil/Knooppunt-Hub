@@ -306,6 +306,7 @@ export const CALCULATOR_COPY = {
         monthlyHoursPerWorker: 160,
         directEmployerMultiplier: 1.7,
         campaignMonthsPerWorker: 2,
+        setupFeeEur: 750,
         monthlyAgencyFeeEur: 950,
         monthlyMediaBudgetEur: 500,
     },
@@ -313,29 +314,30 @@ export const CALCULATOR_COPY = {
         netSavingLabel: 'Indicatieve nettobesparing',
         interimColumnTitle: 'Totale kost via interimkantoor',
         knooppuntColumnTitle: 'Directe loonkost (1,70x) + Knooppunt Hub',
-        knooppuntColumnMeta: '2 mnd campagne/functie (€ 950/mnd fee + € 500/mnd mediabudget)',
+        knooppuntColumnMeta: '€ 750 opstart + 2 mnd campagne/functie (€ 950/mnd fee + € 500/mnd mediabudget)',
         barTitle: 'Totale periodiekost: Interim vs. Knooppunt Hub',
     },
     footnote:
-        'Indicatief rekenmodel op basis van 160 werkuren/maand, directe loonkost (1,70x, excl. sectorale zegels/premies PC 124) en gemiddeld 2 maanden actieve campagne per vacature (€ 950/mnd fee + € 500/mnd mediabudget). Exclusief btw.',
+        'Indicatief rekenmodel op basis van 160 werkuren/maand, directe loonkost (1,70x, excl. sectorale zegels/premies PC 124), € 750 eenmalige opstart en gemiddeld 2 maanden actieve campagne per vacature (€ 950/mnd fee + € 500/mnd mediabudget). Exclusief btw.',
 };
 
 export const PRICING_COPY = {
     eyebrow: 'TARIEVEN',
-    headingLine1: 'Eén vaste maandprijs.',
+    headingLine1: 'Heldere opstart en vaste maandprijs.',
     headingLine2: 'Geen langlopend contract.',
     subtitle:
-        'Geen plaatsingsfee per aanwerving en geen halfjaarcontract. U ziet vooraf wat onze begeleiding kost en welk mediabudget u rechtstreeks inzet.',
+        'Geen plaatsingsfee per aanwerving en geen halfjaarcontract. U ziet vooraf wat de opstart kost, wat onze maandelijkse begeleiding kost en welk mediabudget u rechtstreeks inzet.',
     management: {
         badge: 'CAMPAGNEBEHEER & PORTAAL',
         price: '€ 950 / maand',
         priceNote: 'Excl. btw · maandelijks opzegbaar',
-        description:
-            'Volledige uitwerking van uw lokale wervingscampagne en toegang tot het Knooppunt Hub-portaal.',
+        setupTitle: '+ € 750 eenmalige opstart & campagnebouw',
+        setupDetail:
+            'opmaak werkenbij-pagina zonder cv, advertenties voor Meta en/of Google, koppeling van uw accounts en activatie van uw portaal',
         features: [
-            'Opmaak van advertenties en mobiele werkenbij-pagina zonder cv',
+            'Opmaak van advertenties (Meta en/of Google) en mobiele werkenbij-pagina zonder cv',
             'Sms-melding en opvolglijst per kandidaat in uw eigen portaal',
-            'Wekelijkse bijsturing en overzicht van uw aanvragen',
+            'Wekelijkse bijsturing en helder maandagrapport van uw aanvragen',
             'Maandelijks opzegbaar (7 dagen voor de volgende maand)',
         ],
         ctaLabel: 'Plan kennismaking →',
@@ -374,7 +376,7 @@ export const FAQ_COPY = {
         },
         {
             question: 'Hoe werkt de koppeling met Meta Lead Ads en Google Ads, en hoe filteren jullie?',
-            answer: 'Knooppunt Hub werkt officieel met Meta Lead Ads (via Meta’s leads_retrieval API), Google Ads én onze mobiele werkenbij-pagina. In plaats van vage open vragen gebruikt elke campagne 3 gerichte selectievragen (zoals rijbewijs C/CE, jaren ervaring en woonplaats binnen 25 km). Elke aanvraag wordt realtime gesynchroniseerd met uw portaal en direct doorgestuurd via sms.',
+            answer: 'Knooppunt Hub werkt officieel met Meta Lead Ads (via Meta’s leads_retrieval API), Google Ads én onze mobiele werkenbij-pagina zonder cv. In plaats van vage open vragen gebruikt elke campagne 3 gerichte selectievragen (zoals rijbewijs C/CE, jaren ervaring en woonplaats binnen 25 km). Elke aanvraag wordt realtime gesynchroniseerd met uw portaal en direct doorgestuurd via sms.',
         },
         {
             question: 'Waarom betaal ik het advertentiebudget rechtstreeks aan Meta of Google en niet aan jullie?',
@@ -382,7 +384,7 @@ export const FAQ_COPY = {
         },
         {
             question: 'Garanderen jullie ook dat ik effectief iemand aanneem?',
-            answer: 'Nee — een bureau dat aanwervingen garandeert zonder uw loonvoorwaarden of werking te kennen, belooft iets wat het niet zelf in handen heeft. Wij zorgen voor een gerichte instroom van lokale kandidaten met hun contactgegevens en antwoorden op uw selectievragen. Of het klikt op gesprek en qua verloning, beslist u zelf.',
+            answer: 'Nee — elk bureau dat aanwervingen garandeert zonder uw loonvoorwaarden en bedrijfscultuur te kennen, verkoopt praatjes. Voor we starten maken we een realistische inschatting van de bereikbaarheid in uw regio. U krijgt realtime zicht op elke aanvraag en elke euro mediabudget, en levert de eerste maand onvoldoende reactie op, dan kan u zonder opzegvergoeding stoppen voor de volgende maand ingaat.',
         },
         {
             question: 'Hoe zit het met de privacywetgeving (AVG/GDPR) en bewaartermijnen?',
@@ -425,7 +427,7 @@ export const CONTACT_COPY = {
 
 export const FOOTER_COPY = {
     description:
-        'Directe wervingsmarketing en Speed-to-Lead infrastructuur voor bouw-, techniek- en transportbedrijven in West-Vlaanderen en Vlaanderen.',
+        'Directe wervingsmarketing en eigen rekruteringsportaal voor bouw-, techniek- en transportbedrijven in West-Vlaanderen en Vlaanderen.',
     detailsHeading: 'Bedrijfsgegevens',
     contactHeading: 'Contact & Compliance',
     privacyLabel: 'Privacyverklaring',

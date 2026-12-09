@@ -6,15 +6,7 @@ import BrandLogo from '@/Components/BrandLogo.vue';
 defineProps({
     agency: {
         type: Object,
-        default: () => ({
-            brand_name: 'Knooppunt Hub',
-            legal_name: 'Knooppunt Hub',
-            legal_form: 'Eenmanszaak',
-            street_address: 'Roeselare, West-Vlaanderen, België',
-            kbo_number: '0123.456.789',
-            vat_number: 'BE 0123.456.789',
-            privacy_email: 'privacy@knooppunthub.be',
-        }),
+        required: true,
     },
 });
 </script>
@@ -74,19 +66,20 @@ defineProps({
                         </li>
                         <li>
                             <strong class="font-medium text-[#111214]">Verwerker (met verwerkersovereenkomst):</strong>
-                            voor sollicitatiegegevens van kandidaten die worden ingezameld via een werkenbij-formulier of gesynchroniseerd via Meta Lead Ads namens de betrokken werkgever.
+                            voor sollicitatiegegevens van kandidaten die worden ingezameld via een mobiele werkenbij-pagina zonder cv, Google Ads of gesynchroniseerd via Meta Lead Ads namens de betrokken werkgever.
                         </li>
                     </ul>
                 </section>
 
                 <section class="space-y-2 text-base leading-relaxed text-[#5A5955]">
                     <h2 class="font-display text-lg font-medium text-[#111214]">
-                        <span class="font-mono text-sm tabular-nums text-[#D9481E]">02</span> · Welke gegevens verwerken wij (inclusief Meta Lead Ads)?
+                        <span class="font-mono text-sm tabular-nums text-[#D9481E]">02</span> · Welke gegevens verwerken wij (Meta Lead Ads &amp; Google Ads)?
                     </h2>
                     <p>
                         Via het Knooppunt Hub-platform verwerken wij sollicitatie- en contactgegevens (naam, telefoonnummer,
-                        e-mailadres en antwoorden op pre-kwalificatievragen) die worden ingediend via een wervingsformulier
-                        of gesynchroniseerd vanuit <strong class="font-medium text-[#111214]">Meta Lead Ads (<code class="font-mono text-xs">leads_retrieval</code>)</strong>
+                        e-mailadres en antwoorden op selectievragen) die worden ingediend via onze mobiele werkenbij-formulieren
+                        zonder cv, <strong class="font-medium text-[#111214]">Google Ads</strong> of gesynchroniseerd vanuit
+                        <strong class="font-medium text-[#111214]">Meta Lead Ads (<code class="font-mono text-xs">leads_retrieval</code>)</strong>
                         namens de werkgever waarbij u solliciteert.
                     </p>
                     <p>
@@ -114,7 +107,8 @@ defineProps({
                     <p>
                         Voor de technische werking van het portaal en directe meldingen schakelen wij uitsluitend strikt noodzakelijke
                         subverwerkers in: applicatiehosting binnen de EU, onze sms- en transactionele e-mailgateway (Twilio / e-mailverzending)
-                        en de officiële koppeling met <strong class="font-medium text-[#111214]">Meta Platforms Ireland Ltd. (<code class="font-mono text-xs">leads_retrieval</code>)</strong>.
+                        en de officiële koppelingen met <strong class="font-medium text-[#111214]">Meta Platforms Ireland Ltd. (<code class="font-mono text-xs">leads_retrieval</code>)</strong>
+                        en <strong class="font-medium text-[#111214]">Google Ireland Ltd. (Google Ads)</strong>.
                     </p>
                     <p>
                         Deze website en het klantenportaal plaatsen uitsluitend technisch noodzakelijke sessie- en beveiligingscookies

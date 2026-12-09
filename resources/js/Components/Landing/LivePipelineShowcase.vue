@@ -230,7 +230,7 @@ const nextStep = () => {
                                     </div>
                                 </div>
 
-                                <!-- 03: Magic Link & 4-kolumnowy pipeline -->
+                                <!-- 03: Persoonlijke link & 4-kolumnowy pipeline -->
                                 <div v-else-if="activeStep === 3" key="step-3" class="flex flex-1 flex-col justify-between space-y-5">
                                     <div class="space-y-5">
                                         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">

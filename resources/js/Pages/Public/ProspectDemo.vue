@@ -44,13 +44,16 @@ function submitSimulation() {
 
 // Interim Savings Calculator (Belgia PC 124 / PC 140.03)
 const openPositions = ref(2);
-const hourlyWageEur = ref(Number(((props.demo.hourly_wage_cents ?? 1850) / 100).toFixed(2)));
+const hourlyWageEur = ref(Number(((props.demo.hourly_wage_cents ?? 1950) / 100).toFixed(2)));
 const interimMultiplier = ref(Number(((props.demo.interim_coeff_bps ?? 210) / 100).toFixed(2)));
 const monthsOpen = ref(6);
 
 const DIRECT_EMPLOYER_MULTIPLIER = 1.70;
 const HOURS_PER_MONTH = 160;
+const KNOOPPUNT_SETUP_FEE = 750;
 const KNOOPPUNT_MONTHLY_FEE = 950;
+const MONTHLY_MEDIA_BUDGET = 500;
+const CAMPAIGN_MONTHS_PER_POSITION = 2;
 
 const monthlyExtraInterimCost = computed(() => {
     const diffPerHour = Math.max(0, interimMultiplier.value - DIRECT_EMPLOYER_MULTIPLIER) * hourlyWageEur.value;
@@ -58,14 +61,23 @@ const monthlyExtraInterimCost = computed(() => {
     return Math.round(diffPerHour * HOURS_PER_MONTH * openPositions.value);
 });
 
-const totalPeriodSaving = computed(() => monthlyExtraInterimCost.value * monthsOpen.value);
+const knooppuntCampaignCost = computed(
+    () =>
+        KNOOPPUNT_SETUP_FEE +
+        openPositions.value * CAMPAIGN_MONTHS_PER_POSITION * (KNOOPPUNT_MONTHLY_FEE + MONTHLY_MEDIA_BUDGET),
+);
+
+const totalPeriodSaving = computed(() =>
+    Math.max(0, monthlyExtraInterimCost.value * monthsOpen.value - knooppuntCampaignCost.value),
+);
 
 const paybackWeeks = computed(() => {
     if (monthlyExtraInterimCost.value <= 0) {
         return '—';
     }
 
-    const weeks = (KNOOPPUNT_MONTHLY_FEE / monthlyExtraInterimCost.value) * 4.3;
+    const totalMonthlyAndSetup = KNOOPPUNT_SETUP_FEE + KNOOPPUNT_MONTHLY_FEE + MONTHLY_MEDIA_BUDGET;
+    const weeks = (totalMonthlyAndSetup / monthlyExtraInterimCost.value) * 4.3;
 
     return weeks < 1 ? '< 1 week' : `${weeks.toFixed(1)} weken`;
 });
@@ -122,7 +134,7 @@ function formatEuro(amount) {
                 </div>
             </div>
 
-            <!-- TAB 1: Live Mobile Funnel + 3-Second Speed-to-Lead Simulator -->
+            <!-- TAB 1: Live Mobile Funnel + 3-seconden sms-simulator -->
             <div v-if="activeTab === 'funnel'" class="grid grid-cols-1 gap-6 lg:grid-cols-2">
                 <!-- Phone Frame -->
                 <div class="mx-auto w-full max-w-md rounded-3xl bg-white p-6 text-slate-900 shadow-2xl ring-8 ring-slate-800">
@@ -210,7 +222,7 @@ function formatEuro(amount) {
                             class="mt-4 rounded-xl border border-emerald-500/40 bg-emerald-950/60 p-4 text-sm text-emerald-100"
                         >
                             <p class="text-xs font-semibold uppercase tracking-wide text-emerald-400">
-                                Nieuw Speed-to-Lead Alarm ({{ simulated.triggered_at }})
+                                Nieuwe directe sms-melding ({{ simulated.triggered_at }})
                             </p>
                             <p class="mt-2 font-bold text-white">{{ simulated.full_name }}</p>
                             <p class="text-xs text-emerald-200">
@@ -225,7 +237,7 @@ function formatEuro(amount) {
                                     Bel nu ({{ simulated.phone }})
                                 </a>
                                 <span class="rounded-lg bg-slate-800 px-3 py-1.5 text-xs text-slate-300">
-                                    Open Magic Link (zonder wachtwoord)
+                                    Open persoonlijke link (zonder wachtwoord)
                                 </span>
                             </div>
                         </div>
@@ -295,7 +307,7 @@ function formatEuro(amount) {
                     </div>
 
                     <div class="mt-6 rounded-xl bg-emerald-500/10 p-4 text-xs text-emerald-200 ring-1 ring-emerald-500/30">
-                        Uw Knooppunt Hub-abonnement (€ 950/maand) is al terugverdiend in <strong>{{ paybackWeeks }}</strong> zodra u rechtstreeks aanwerft zonder interimkantoor.
+                        Uw opstart (€ 750) en campagne (€ 950/maand + € 500/maand mediabudget) zijn terugverdiend in <strong>{{ paybackWeeks }}</strong> zodra u rechtstreeks aanwerft zonder interimkantoor.
                     </div>
                 </div>
             </div>
